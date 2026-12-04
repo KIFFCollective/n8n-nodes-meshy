@@ -336,16 +336,6 @@ export const createFields: Record<string, INodeProperties[]> = {
 					description: 'Whether to remove baked lighting from textures',
 				},
 				{
-					displayName: 'Seed',
-					name: 'seed',
-					type: 'number',
-					default: 0,
-					description: 'RNG seed; randomized when 0',
-					typeOptions: {
-						minValue: 0,
-					},
-				},
-				{
 					displayName: 'Should Remesh',
 					name: 'shouldRemesh',
 					type: 'boolean',
@@ -440,6 +430,24 @@ export const createFields: Record<string, INodeProperties[]> = {
 						{
 							name: '8k',
 							value: '8k',
+						},
+					],
+				},
+				{
+					displayName: 'Thumbnail Resolution',
+					name: 'thumbnailResolution',
+					type: 'options',
+					default: 512,
+					description:
+						"The width and height, in pixels, of the task's preview images: `512` or `1024`. It applies to `thumbnail_url` and to any optional preview you request, such as `alpha_thumbnail_url`. Any other value returns `400`.",
+					options: [
+						{
+							name: '1024',
+							value: 1024,
+						},
+						{
+							name: '512',
+							value: 512,
 						},
 					],
 				},
@@ -547,6 +555,14 @@ export const createFields: Record<string, INodeProperties[]> = {
 					type: 'boolean',
 					default: false,
 					description: 'Whether to also make a preview image with a transparent background',
+				},
+				{
+					displayName: 'Auto Polycount',
+					name: 'autoPolycount',
+					type: 'boolean',
+					default: false,
+					description:
+						"Whether to let Meshy choose the face count from the input image, within meshy-t2.5's range. Only with `model_type: smart-topology` and `ai_model: meshy-t2.5`; any other ai_model, or `target_polycount` as well, returns 400. Without a recommendation the task uses meshy-t2.5's default face count.",
 				},
 				{
 					displayName: 'Auto Size',
@@ -856,6 +872,24 @@ export const createFields: Record<string, INodeProperties[]> = {
 						{
 							name: '8k',
 							value: '8k',
+						},
+					],
+				},
+				{
+					displayName: 'Thumbnail Resolution',
+					name: 'thumbnailResolution',
+					type: 'options',
+					default: 512,
+					description:
+						"The width and height, in pixels, of the task's preview images: `512` or `1024`. It applies to `thumbnail_url` and to any optional preview you request, such as `alpha_thumbnail_url`. Any other value returns `400`.",
+					options: [
+						{
+							name: '1024',
+							value: 1024,
+						},
+						{
+							name: '512',
+							value: 512,
 						},
 					],
 				},
@@ -1213,6 +1247,24 @@ export const createFields: Record<string, INodeProperties[]> = {
 					],
 				},
 				{
+					displayName: 'Thumbnail Resolution',
+					name: 'thumbnailResolution',
+					type: 'options',
+					default: 512,
+					description:
+						"The width and height, in pixels, of the task's preview images: `512` or `1024`. It applies to `thumbnail_url` and to any optional preview you request, such as `alpha_thumbnail_url`. Any other value returns `400`.",
+					options: [
+						{
+							name: '1024',
+							value: 1024,
+						},
+						{
+							name: '512',
+							value: 512,
+						},
+					],
+				},
+				{
 					displayName: 'Topology',
 					name: 'topology',
 					type: 'options',
@@ -1433,6 +1485,24 @@ export const createFields: Record<string, INodeProperties[]> = {
 						},
 					],
 				},
+				{
+					displayName: 'Thumbnail Resolution',
+					name: 'thumbnailResolution',
+					type: 'options',
+					default: 512,
+					description:
+						"The width and height, in pixels, of the task's preview images: `512` or `1024`. It applies to `thumbnail_url` and to any optional preview you request, such as `alpha_thumbnail_url`. Any other value returns `400`.",
+					options: [
+						{
+							name: '1024',
+							value: 1024,
+						},
+						{
+							name: '512',
+							value: 512,
+						},
+					],
+				},
 			],
 		},
 	],
@@ -1584,6 +1654,24 @@ export const createFields: Record<string, INodeProperties[]> = {
 						minValue: 100,
 						maxValue: 300000,
 					},
+				},
+				{
+					displayName: 'Thumbnail Resolution',
+					name: 'thumbnailResolution',
+					type: 'options',
+					default: 512,
+					description:
+						"The width and height, in pixels, of the task's preview images: `512` or `1024`. It applies to `thumbnail_url` and to any optional preview you request, such as `alpha_thumbnail_url`. Any other value returns `400`.",
+					options: [
+						{
+							name: '1024',
+							value: 1024,
+						},
+						{
+							name: '512',
+							value: 512,
+						},
+					],
 				},
 				{
 					displayName: 'Topology',
@@ -2825,7 +2913,7 @@ export const createFields: Record<string, INodeProperties[]> = {
 					type: 'number',
 					default: 1,
 					description:
-						'Planned print height in millimeters, rounded to a whole mm. GLB input only (a .glb model_url or any input_task_id). Mutually exclusive with intended_print_longest_side_mm.',
+						"Planned print height in millimeters, rounded to a whole mm. GLB input only (a .glb model_url or any input_task_id). Mutually exclusive with intended_print_longest_side_mm. Meshy also checks the print's longest side, calculated from the model's proportions at this height, which must be from 1 to 1000 mm.",
 					typeOptions: {
 						minValue: 1,
 						maxValue: 1000,
@@ -2867,6 +2955,24 @@ export const createFields: Record<string, INodeProperties[]> = {
 						},
 					],
 				},
+				{
+					displayName: 'Thumbnail Resolution',
+					name: 'thumbnailResolution',
+					type: 'options',
+					default: 512,
+					description:
+						"The width and height, in pixels, of the task's preview images: `512` or `1024`. It applies to `thumbnail_url` and to any optional preview you request, such as `alpha_thumbnail_url`. Any other value returns `400`.",
+					options: [
+						{
+							name: '1024',
+							value: 1024,
+						},
+						{
+							name: '512',
+							value: 512,
+						},
+					],
+				},
 			],
 		},
 	],
@@ -2890,7 +2996,7 @@ export const createFields: Record<string, INodeProperties[]> = {
 					type: 'number',
 					default: 1,
 					description:
-						'Planned print height in millimeters, rounded to a whole mm. GLB input only (a .glb model_url or any input_task_id). Mutually exclusive with intended_print_longest_side_mm.',
+						"Planned print height in millimeters, rounded to a whole mm. GLB input only (a .glb model_url or any input_task_id). Mutually exclusive with intended_print_longest_side_mm. Meshy also checks the print's longest side, calculated from the model's proportions at this height, which must be from 1 to 1000 mm.",
 					typeOptions: {
 						minValue: 1,
 						maxValue: 1000,
@@ -3031,12 +3137,6 @@ export const bodyFields: Record<string, BodyField[]> = {
 			top: false,
 		},
 		{
-			param: 'seed',
-			api: 'seed',
-			kind: 'number',
-			top: false,
-		},
-		{
 			param: 'originAt',
 			api: 'origin_at',
 			kind: 'options',
@@ -3110,6 +3210,12 @@ export const bodyFields: Record<string, BodyField[]> = {
 			kind: 'boolean',
 			top: false,
 		},
+		{
+			param: 'thumbnailResolution',
+			api: 'thumbnail_resolution',
+			kind: 'options',
+			top: false,
+		},
 	],
 	imageTo3d: [
 		{
@@ -3141,6 +3247,12 @@ export const bodyFields: Record<string, BodyField[]> = {
 			param: 'targetPolycount',
 			api: 'target_polycount',
 			kind: 'number',
+			top: false,
+		},
+		{
+			param: 'autoPolycount',
+			api: 'auto_polycount',
+			kind: 'boolean',
 			top: false,
 		},
 		{
@@ -3281,6 +3393,12 @@ export const bodyFields: Record<string, BodyField[]> = {
 			param: 'alphaThumbnail',
 			api: 'alpha_thumbnail',
 			kind: 'boolean',
+			top: false,
+		},
+		{
+			param: 'thumbnailResolution',
+			api: 'thumbnail_resolution',
+			kind: 'options',
 			top: false,
 		},
 	],
@@ -3430,6 +3548,12 @@ export const bodyFields: Record<string, BodyField[]> = {
 			kind: 'boolean',
 			top: false,
 		},
+		{
+			param: 'thumbnailResolution',
+			api: 'thumbnail_resolution',
+			kind: 'options',
+			top: false,
+		},
 	],
 	retexture: [
 		{
@@ -3499,6 +3623,12 @@ export const bodyFields: Record<string, BodyField[]> = {
 			kind: 'boolean',
 			top: false,
 		},
+		{
+			param: 'thumbnailResolution',
+			api: 'thumbnail_resolution',
+			kind: 'options',
+			top: false,
+		},
 	],
 	remesh: [
 		{
@@ -3559,6 +3689,12 @@ export const bodyFields: Record<string, BodyField[]> = {
 			param: 'alphaThumbnail',
 			api: 'alpha_thumbnail',
 			kind: 'boolean',
+			top: false,
+		},
+		{
+			param: 'thumbnailResolution',
+			api: 'thumbnail_resolution',
+			kind: 'options',
 			top: false,
 		},
 	],
@@ -3932,6 +4068,12 @@ export const bodyFields: Record<string, BodyField[]> = {
 			param: 'alphaThumbnail',
 			api: 'alpha_thumbnail',
 			kind: 'boolean',
+			top: false,
+		},
+		{
+			param: 'thumbnailResolution',
+			api: 'thumbnail_resolution',
+			kind: 'options',
 			top: false,
 		},
 		{

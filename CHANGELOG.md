@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Updated to Meshy's latest OpenAPI spec.
+- Text to 3D no longer has the **Seed** field, because Meshy removed `seed` from the API. Saved workflows that set Seed will stop sending it.
+- New **Thumbnail Resolution** field (512 or 1024 pixels) under Additional Fields for Text to 3D, Image to 3D, Multi-Image to 3D, Retexture, Remesh and Print: Repair.
+- New **Auto Polycount** field for Image to 3D. Meshy picks the face count from the image. It only works with Smart Topology and meshy-t2.5.
+- Longer description for the print height field on Print: Repair and Print: Analyze.
+
 ## 0.2.0 (2026-11-22)
 
 - Create has a new **Stop After** setting: Task Created (default, same as before), Task Finished or File Downloaded. One Meshy node can now create a task, wait for it and download the file.
