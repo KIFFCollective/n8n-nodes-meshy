@@ -1,19 +1,24 @@
 {
-	"id": "018c425b-b2c6-727e-d333-3c1887i9h791",
+	"id": "0199a8f6-3d27-7c2e-9b41-6e0c5d2f8a13",
 	"type": "animate",
 	"status": "SUCCEEDED",
-	"created_at": 1747032440896,
 	"progress": 100,
-	"started_at": 1747032441210,
-	"finished_at": 1747032457530,
-	"expires_at": 1747291657530,
-	"task_error": null,
+	"created_at": 1790640079880,
+	"started_at": 1790640079888,
+	"finished_at": 1790640084741,
+	"expires_at": 1790899284741,
+	"preceding_tasks": 0,
 	"consumed_credits": 3,
-	"result": {
-		"animation_glb_url": "https://assets.meshy.ai/***/tasks/018c425b-b2c6-727e-d333-3c1887i9h791/output/Animation_Reaping_Swing_withSkin.glb?Expires=...",
-		"animation_fbx_url": "https://assets.meshy.ai/***/tasks/018c425b-b2c6-727e-d333-3c1887i9h791/output/Animation_Reaping_Swing_withSkin.fbx?Expires=...",
-		"processed_usdz_url": "https://assets.meshy.ai/***/tasks/018c425b-b2c6-727e-d333-3c1887i9h791/output/processed.usdz?Expires=...",
-		"processed_armature_fbx_url": "https://assets.meshy.ai/***/tasks/018c425b-b2c6-727e-d333-3c1887i9h791/output/processed_armature.fbx?Expires=...",
-		"processed_animation_fps_fbx_url": "https://assets.meshy.ai/***/tasks/018c425b-b2c6-727e-d333-3c1887i9h791/output/processed_60fps.fbx?Expires=..."
+	"task_error": null,
+	"input": {
+		"rig_task_id": "018a210d-8ba4-705c-b111-1f1776f7f578",
+		"action_id": 28
+	},
+	"output": {
+		"animation_glb_url": "https://assets.meshy.ai/***/output/Animation_Big_Wave_Hello_withSkin.glb?Expires=***",
+		"animation_fbx_url": "https://assets.meshy.ai/***/output/Animation_Big_Wave_Hello_withSkin.fbx?Expires=***",
+		"processed_usdz_url": null,
+		"processed_armature_fbx_url": null,
+		"processed_animation_fps_fbx_url": null
 	}
 }

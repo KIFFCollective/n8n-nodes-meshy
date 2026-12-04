@@ -1,4 +1,5 @@
-// Generates the create-operation fields for every Meshy family from openapi.yaml.
+// Generates the create-operation fields for every Meshy family from openapi.yaml
+// (the Meshy API v2 spec).
 // Output: nodes/Meshy/generated/fields.ts (committed; CI fails if it drifts).
 //
 // Run: npm run generate            (uses docs/vendor/openapi.yaml)
@@ -102,6 +103,9 @@ function cleanDescription(text: string | undefined): string {
 	const flat = text
 		.replace(/\s+/g, ' ')
 		.replace(/\s*—\s*/g, ', ')
+		// n8n's lint wants angle brackets encoded in descriptions.
+		.replace(/</g, '&lt;')
+		.replace(/>/g, '&gt;')
 		.trim();
 	const sentences = flat.split(/(?<=\.)\s+(?=[A-Z`])/).filter((s) => !AGENT_SENTENCE.test(s));
 	let out = '';
@@ -115,7 +119,8 @@ function cleanDescription(text: string | undefined): string {
 const BOOLEAN_DESCRIPTIONS: Record<string, string> = {
 	turbo: 'Whether to use turbo (fast) mode',
 	enable_tsr: 'Whether to use the fast-mode TSR option. Only has an effect with turbo.',
-	optimize_texture_seams: 'Whether to optimize texture seams in fast mode. Only has an effect with turbo.',
+	optimize_texture_seams:
+		'Whether to optimize texture seams in fast mode. Only has an effect with turbo.',
 	alpha_thumbnail: 'Whether to also make a preview image with a transparent background',
 };
 
@@ -124,7 +129,8 @@ function polishDescription(api: string, kind: Kind, text: string): string {
 	let out = text.trim();
 	if (kind === 'boolean') {
 		if (BOOLEAN_DESCRIPTIONS[api]) out = BOOLEAN_DESCRIPTIONS[api];
-		else if (!/^Whether/.test(out)) out = `Whether to ${out.charAt(0).toLowerCase()}${out.slice(1)}`;
+		else if (!/^Whether/.test(out))
+			out = `Whether to ${out.charAt(0).toLowerCase()}${out.slice(1)}`;
 	}
 	if (/^[a-z]/.test(out)) out = out.charAt(0).toUpperCase() + out.slice(1);
 	if (out.replace('e.g.', '').split('. ').length === 1 && out.endsWith('.')) out = out.slice(0, -1);
@@ -195,7 +201,7 @@ function buildProperty(
 	if (description.toLowerCase() === displayName(api).toLowerCase()) description = '';
 	const prop: Record<string, unknown> = {
 		displayName: displayName(api),
-		name: camel(api),
+		name: override?.param ?? camel(api),
 		type: N8N_TYPE[kind],
 		default: defaultFor(kind, s, override),
 	};
@@ -227,7 +233,7 @@ function buildProperty(
 
 function bodyField(api: string, s: Schema, top: boolean, override?: FieldOverride): BodyField {
 	const kind = kindOf(s) as Kind;
-	const field: BodyField = { param: camel(api), api, kind, top };
+	const field: BodyField = { param: override?.param ?? camel(api), api, kind, top };
 	if (override?.allowCustom) field.allowCustom = true;
 	if (kind === 'object') {
 		field.children = Object.entries(s.properties ?? {})
@@ -250,6 +256,14 @@ for (const family of FAMILIES) {
 	const schema = schemas[family.requestSchema];
 	if (!schema) throw new Error(`Schema ${family.requestSchema} not found in openapi.yaml`);
 	const overrides = FIELD_OVERRIDES[family.value] ?? {};
+	// An override for a field the spec no longer has is a sign the spec changed under us.
+	for (const api of Object.keys(overrides)) {
+		if (!schema.properties?.[api]) {
+			throw new Error(
+				`FIELD_OVERRIDES.${family.value}.${api}: ${family.requestSchema} has no such field`,
+			);
+		}
+	}
 	const owned = sourceFields(family);
 	const required = new Set(schema.required ?? []);
 	const show = { resource: [family.value], operation: ['create'] };
@@ -272,15 +286,16 @@ for (const family of FAMILIES) {
 			prop.displayOptions = { show: { ...show, ...(override?.show ?? {}) } };
 			top.push(prop);
 			if (override?.allowCustom) {
+				const param = override.param ?? camel(api);
 				top.push({
 					displayName: `Custom ${displayName(api)}`,
-					name: `custom${camel(api).charAt(0).toUpperCase()}${camel(api).slice(1)}`,
+					name: `custom${param.charAt(0).toUpperCase()}${param.slice(1)}`,
 					type: 'string',
 					required: true,
 					default: '',
 					placeholder: 'e.g. meshy-7.1',
 					description: 'Any model name Meshy accepts',
-					displayOptions: { show: { ...show, [camel(api)]: ['__custom'] } },
+					displayOptions: { show: { ...show, ...(override.show ?? {}), [param]: ['__custom'] } },
 				});
 			}
 		} else {

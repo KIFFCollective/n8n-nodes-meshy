@@ -32,11 +32,18 @@ export interface DownloadSource {
 	raw?: IDataObject;
 }
 
+/** Relief's depth map: in `output` on v2, at the top level on v1. */
+function depthMapUrl(raw: IDataObject | undefined): string | undefined {
+	const output = raw?.output as IDataObject | null | undefined;
+	const url = output?.depth_map_url ?? raw?.depth_map_url;
+	return typeof url === 'string' && url ? url : undefined;
+}
+
 export function pickUrl(task: DownloadSource, format: DownloadFormat, imageIndex = 0): string {
 	let url: string | undefined | null;
 	if (format === 'thumbnail') url = task.thumbnail_url;
 	else if (format === 'image') url = task.image_urls?.[imageIndex];
-	else if (format === 'depth_map') url = task.raw?.depth_map_url as string | undefined;
+	else if (format === 'depth_map') url = depthMapUrl(task.raw);
 	else url = task.model_urls?.[format];
 
 	if (!url) {

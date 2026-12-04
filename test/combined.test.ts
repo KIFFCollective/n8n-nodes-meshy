@@ -1,5 +1,5 @@
 import type { IDataObject, IExecuteFunctions, INodeExecutionData } from 'n8n-workflow';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Meshy } from '../nodes/Meshy/Meshy.node';
 import { loadFixture } from './fixtures';
 import { fakeNode } from './helpers';
@@ -26,7 +26,13 @@ function fakeApi(fixture: IDataObject, opts: FakeOptions = {}) {
 				const n = created++;
 				const custom = opts.createResponse?.(n);
 				if (custom) return { ...custom, headers: {} };
-				return { statusCode: 202, body: { result: `task-${n}` }, headers: {} };
+				const id = `task-${n}`;
+				// v2 create: the task object, plus Retry-After for the first poll.
+				return {
+					statusCode: 202,
+					body: { id, type: fixture.type, status: 'PENDING', input: {}, output: null },
+					headers: { 'retry-after': '5' },
+				};
 			}
 			if (opts.failGet) return { statusCode: 500, body: { message: 'boom' }, headers: {} };
 			const id = path.split('/').pop()!;
@@ -73,7 +79,11 @@ function run(
 			}),
 		},
 	} as unknown as IExecuteFunctions;
-	return new Meshy().execute.call(ctx).then(([out]) => out);
+	// The node waits Retry-After seconds between polls. Timers are fake in these tests,
+	// so run them until the node is done.
+	const pending = new Meshy().execute.call(ctx).then(([out]) => out);
+	pending.catch(() => {});
+	return vi.runAllTimersAsync().then(() => pending);
 }
 
 const textTo3d = {
@@ -87,6 +97,13 @@ const textTo3d = {
 };
 
 describe('Create with Stop After', () => {
+	beforeEach(() => {
+		vi.useFakeTimers();
+	});
+	afterEach(() => {
+		vi.useRealTimers();
+	});
+
 	it('Task Created (default) is unchanged: one POST, id returned', async () => {
 		const api = fakeApi(loadFixture('text-to-3d', 'get'));
 		// textTo3d has no stopAfter, like a workflow saved before 0.2.0.
@@ -205,21 +222,14 @@ describe('Create with Stop After', () => {
 	});
 
 	it('never creates twice after poll errors (5xx)', async () => {
-		vi.useFakeTimers();
-		try {
-			const api = fakeApi(loadFixture('text-to-3d', 'get'), { failGet: true });
-			const pending = run({ ...textTo3d, stopAfter: 'finished' }, api, { items: 2 }).catch(
-				(e: Error & { description?: string }) => e,
-			);
-			await vi.runAllTimersAsync();
-			const error = (await pending) as Error & { description?: string };
-			expect(error.message).toMatch(/server error/);
-			expect(api.creates()).toBe(2);
-			expect(error.description).toContain('task-0');
-			expect(error.description).toContain('task-1');
-		} finally {
-			vi.useRealTimers();
-		}
+		const api = fakeApi(loadFixture('text-to-3d', 'get'), { failGet: true });
+		const error = (await run({ ...textTo3d, stopAfter: 'finished' }, api, { items: 2 }).catch(
+			(e: Error & { description?: string }) => e,
+		)) as Error & { description?: string };
+		expect(error.message).toMatch(/server error/);
+		expect(api.creates()).toBe(2);
+		expect(error.description).toContain('task-0');
+		expect(error.description).toContain('task-1');
 	});
 
 	it('does not retry a create that got a 5xx, and lists earlier tasks', async () => {
@@ -267,16 +277,25 @@ describe('Create with Stop After', () => {
 	it('queues creates when Meshy reports the task slot limit', async () => {
 		const api = fakeApi(loadFixture('text-to-3d', 'get'), {
 			createResponse: (n) =>
-				n === 1 ? { statusCode: 429, body: { message: 'NoMorePendingTasks' } } : undefined,
+				n === 1
+					? {
+							statusCode: 429,
+							body: {
+								type: 'rate_limited',
+								code: 'pending_task_limit_reached',
+								message: 'Too many tasks',
+							},
+						}
+					: undefined,
 		});
 		const out = await run({ ...textTo3d, stopAfter: 'finished' }, api, { items: 2 });
 		expect(out.map((o) => o.json.id)).toEqual(['task-0', 'task-2']);
 		expect(api.calls).toEqual([
 			'POST /v2/text-to-3d',
 			'POST /v2/text-to-3d',
-			'GET /v2/text-to-3d/task-0',
+			'GET /v2/tasks/task-0',
 			'POST /v2/text-to-3d',
-			'GET /v2/text-to-3d/task-2',
+			'GET /v2/tasks/task-2',
 		]);
 	});
 

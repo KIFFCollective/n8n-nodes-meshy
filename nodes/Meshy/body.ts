@@ -1,5 +1,5 @@
 import type { IDataObject } from 'n8n-workflow';
-import { getFamily, type SourceMode } from './families';
+import { getFamily, LEGACY_FIELDS, V1_DEFAULTS, type SourceMode } from './families';
 import { bodyFields, type BodyField } from './generated/fields';
 
 /** Images over this size are rejected by Meshy, so fail early with a clear message. */
@@ -133,12 +133,54 @@ async function applySource(
 	}
 }
 
+/** First node version built on Meshy API v2 defaults. Version 1 keeps v1 behaviour. */
+export const V2_NODE_VERSION = 1.1;
+
+/** True when a saved legacy value would change the result, so it cannot be ignored. */
+function isSet(value: unknown): boolean {
+	if (value === undefined || value === null || value === false || value === '') return false;
+	if (typeof value === 'number') return value !== 0;
+	return true;
+}
+
+/**
+ * Node version 1 was built on Meshy API v1. Map its settings onto v2 so saved
+ * workflows get the same result, and stop before any credits are spent when a
+ * setting has no v2 equivalent.
+ */
+function applyV1Compat(familyValue: string, body: IDataObject, additional: IDataObject): void {
+	for (const field of LEGACY_FIELDS[familyValue] ?? []) {
+		if (field.removed && isSet(additional[field.param])) {
+			throw new InputError(`"${field.displayName}" is set. ${field.removed}`);
+		}
+	}
+	if (familyValue === 'retexture' && additional.enableOriginalUv === true && !body.uv_mode) {
+		body.uv_mode = 'preserve';
+	}
+	if (familyValue === 'textToImage' || familyValue === 'imageToImage') {
+		// v1 kept the background unless asked to remove it; v2 removes it by default.
+		// Multi-view images are always transparent, and v2 rejects "opaque" with them.
+		if (additional.removeBackground === true) body.background = 'transparent';
+		else if (body.generate_multi_view !== true) body.background = 'opaque';
+	}
+	for (const [api, value] of Object.entries(V1_DEFAULTS[familyValue] ?? {})) {
+		if (body[api] === undefined) body[api] = value as IDataObject[keyof IDataObject];
+	}
+}
+
 export async function buildCreateBody(
 	familyValue: string,
 	reader: ParamReader,
+	nodeVersion = V2_NODE_VERSION,
 ): Promise<IDataObject> {
 	const body: IDataObject = {};
 	await applySource(familyValue, body, reader);
+
+	// Text to 3D: One Call sends no `mode`. Preview and refine are deprecated by Meshy.
+	if (familyValue === 'textTo3d') {
+		const mode = reader.get('mode');
+		if (mode === 'preview' || mode === 'refine') body.mode = mode;
+	}
 
 	const additional = (reader.get('additionalFields') as IDataObject | null) ?? {};
 	for (const field of bodyFields[familyValue] ?? []) {
@@ -155,5 +197,12 @@ export async function buildCreateBody(
 	) {
 		delete body.action_id;
 	}
+
+	// Retexture's texture model field keeps its v1 name (aiModel), where "latest" was a choice.
+	// The newest texture model is Meshy 7.
+	if (familyValue === 'retexture' && body.texture_model === 'latest')
+		body.texture_model = 'meshy-7';
+
+	if (nodeVersion < V2_NODE_VERSION) applyV1Compat(familyValue, body, additional);
 	return body;
 }

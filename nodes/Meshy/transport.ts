@@ -45,26 +45,66 @@ export function retryAfterSeconds(headers: MeshyResponse['headers']): number | u
 	return Number.isFinite(seconds) && seconds >= 0 ? seconds : undefined;
 }
 
-/** Plain-language summaries for the status codes users actually hit. */
-export function describeError(statusCode: number, apiMessage: string, isCreate: boolean): string {
-	const msg = apiMessage.toLowerCase();
+/** The parts of a Meshy error body this node reads. */
+export interface MeshyError {
+	/** v2 error code, such as `parameter_unknown`. Empty for v1-style bodies. */
+	code: string;
+	/** v2 error category, such as `invalid_input`. */
+	type: string;
+	message: string;
+	docUrl: string;
+}
+
+/**
+ * Reads an error body. v2 sends {type, code, message, doc_url}. Text to 3D sends only
+ * {message} when it rejects a request before reading the API key, and v1 sent
+ * {message} with codes such as "NoMorePendingTasks" at the start of the message.
+ */
+export function parseError(body: JsonObject): MeshyError {
+	const str = (v: unknown) => (typeof v === 'string' ? v : '');
+	return {
+		code: str(body.code),
+		type: str(body.type),
+		message: str(body.message),
+		docUrl: str(body.doc_url),
+	};
+}
+
+/** Plain-language summaries for the errors users actually hit. */
+export function describeError(statusCode: number, error: MeshyError, isCreate: boolean): string {
+	const { code } = error;
+	const msg = error.message.toLowerCase();
 	if (statusCode === 401)
 		return 'Meshy rejected the API key. Check the key in the Meshy credential.';
-	if (statusCode === 402 || msg.includes('insufficient') || msg.includes('credit')) {
-		return 'Not enough Meshy credits, or your plan does not include this API.';
+	if (code === 'plan_upgrade_required') return 'Your Meshy plan does not include this request.';
+	if (
+		statusCode === 402 ||
+		code === 'insufficient_credits' ||
+		code === 'credit_limit_reached' ||
+		msg.includes('insufficient') ||
+		(!code && msg.includes('credit'))
+	) {
+		return 'Not enough Meshy credits, a credit limit was reached, or your plan does not include this API.';
 	}
+	if (code.startsWith('moderation_blocked'))
+		return 'Meshy content moderation blocked the input or the task files.';
+	if (code === 'ip_not_authorized')
+		return "Meshy refused the request because it came from outside the API key's IP allowlist.";
 	if (statusCode === 403)
 		return 'Meshy refused the request. Content moderation, an IP allowlist, or your plan can cause this.';
 	if (statusCode === 404)
-		return 'Meshy could not find this task or resource. Check the ID and the resource type.';
+		return 'Meshy could not find this task or resource. Check the ID. Deleted tasks and tasks past their retention period are gone.';
 	if (statusCode === 409) {
 		return 'The task is already running, so Meshy will not cancel it. Only PENDING tasks can be canceled.';
 	}
 	if (statusCode === 422)
-		return 'Meshy could not process the input (for example, pose estimation failed).';
+		return 'Meshy could not process the input (for example, the model cannot be rigged).';
 	if (statusCode === 429) {
-		if (msg.startsWith('nomorependingtasks') || msg.startsWith('nomoreconcurrenttasks')) {
-			return 'Too many Meshy tasks are running at once. Wait for one to finish, then try again.';
+		if (isPendingLimit(statusCode, error)) {
+			return 'Too many Meshy tasks are queued or running. Wait for one to finish, then try again.';
+		}
+		if (code === 'concurrent_task_limit_reached' || msg.startsWith('nomoreconcurrenttasks')) {
+			return 'No Meshy credits are left, and the tasks that can run without credits are all in use. Wait for one to finish, or top up.';
 		}
 		return isCreate
 			? 'Meshy rate limit reached. The create call was not retried, because a retry could create a second task.'
@@ -75,6 +115,8 @@ export function describeError(statusCode: number, apiMessage: string, isCreate: 
 			? 'Meshy had a server error. The create call was not retried. Check recent tasks with Get Many before trying again, because the task may exist.'
 			: 'Meshy had a server error. Try again shortly.';
 	}
+	if (code === 'parameter_unknown')
+		return 'Meshy does not accept one of the parameters. The details say which one.';
 	if (statusCode === 400) return 'Meshy rejected the request parameters.';
 	return `Meshy returned HTTP ${statusCode}.`;
 }
@@ -82,10 +124,14 @@ export function describeError(statusCode: number, apiMessage: string, isCreate: 
 /**
  * The 429 Meshy sends when the plan's limit on PENDING or IN_PROGRESS tasks is full.
  * Meshy checks this limit before it creates a task, so no task exists and no credits
- * were charged. `NoMoreConcurrentTasks` is not included: it means no credits are left.
+ * were charged. `concurrent_task_limit_reached` is not included: it means no credits are left.
  */
-export function isPendingLimit(statusCode: number, apiMessage: string): boolean {
-	return statusCode === 429 && apiMessage.toLowerCase().startsWith('nomorependingtasks');
+export function isPendingLimit(statusCode: number, error: MeshyError): boolean {
+	if (statusCode !== 429) return false;
+	return (
+		error.code === 'pending_task_limit_reached' ||
+		error.message.toLowerCase().startsWith('nomorependingtasks')
+	);
 }
 
 /** Thrown for the concurrent task limit, so a batch create can wait and try again safely. */
@@ -120,7 +166,7 @@ export async function meshyRequest<T = unknown>(
 		if (statusCode < 400) return response;
 
 		const body = errorBody(response.body);
-		const apiMessage = String(body.message ?? '');
+		const error = parseError(body);
 		const retryAfter = retryAfterSeconds(response.headers ?? {});
 
 		const canRetry =
@@ -133,11 +179,17 @@ export async function meshyRequest<T = unknown>(
 			continue;
 		}
 
-		const code = body.code ? ` (code: ${String(body.code)})` : '';
-		const ErrorClass = isPendingLimit(statusCode, apiMessage) ? PendingLimitError : NodeApiError;
+		const details = [
+			error.message ? `Meshy says: ${error.message}` : '',
+			error.code ? `(code: ${error.code})` : '',
+			error.docUrl ? `See ${error.docUrl}` : '',
+		]
+			.filter(Boolean)
+			.join(' ');
+		const ErrorClass = isPendingLimit(statusCode, error) ? PendingLimitError : NodeApiError;
 		throw new ErrorClass(this.getNode(), body, {
-			message: describeError(statusCode, apiMessage, Boolean(options.isCreate)),
-			description: apiMessage ? `Meshy says: ${apiMessage}${code}` : undefined,
+			message: describeError(statusCode, error, Boolean(options.isCreate)),
+			description: details || undefined,
 			httpCode: String(statusCode),
 			itemIndex: options.itemIndex,
 		});

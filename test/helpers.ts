@@ -5,7 +5,7 @@ export const fakeNode: INode = {
 	id: 'test-node',
 	name: 'Meshy',
 	type: 'n8n-nodes-meshy.meshy',
-	typeVersion: 1,
+	typeVersion: 1.1,
 	position: [0, 0],
 	parameters: {},
 };

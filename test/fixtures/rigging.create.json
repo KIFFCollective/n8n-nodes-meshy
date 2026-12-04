@@ -1,3 +1,18 @@
 {
-	"result": "018b314a-a1b5-716d-c222-2f1776f7f579"
+	"id": "0199a8f6-3d27-7c2e-9b41-6e0c5d2f8a13",
+	"type": "rig",
+	"status": "PENDING",
+	"progress": 0,
+	"created_at": 1790640079880,
+	"started_at": null,
+	"finished_at": null,
+	"expires_at": null,
+	"preceding_tasks": 1,
+	"consumed_credits": 5,
+	"task_error": null,
+	"input": {
+		"input_task_id": "018a210d-8ba4-705c-b111-1f1776f7f578",
+		"height_meters": 1.8
+	},
+	"output": null
 }

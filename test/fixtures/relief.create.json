@@ -1,3 +1,18 @@
 {
-	"result": "0199c3d2-5a7e-7b14-9e2f-3c8d1a6b4f20"
+	"id": "0199c3d2-5a7e-7b14-9e2f-3c8d1a6b4f20",
+	"type": "relief",
+	"name": null,
+	"status": "PENDING",
+	"progress": 0,
+	"created_at": 1790640079880,
+	"started_at": null,
+	"finished_at": null,
+	"expires_at": null,
+	"preceding_tasks": 1,
+	"consumed_credits": 20,
+	"task_error": null,
+	"input": {
+		"image_url": "https://docs.meshy.ai/images/api/quick-start/source-photo.webp"
+	},
+	"output": null
 }

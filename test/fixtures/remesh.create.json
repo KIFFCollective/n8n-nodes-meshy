@@ -1,3 +1,20 @@
 {
-	"result": "0193bfc5-ee4f-73f8-8525-44b398884ce9"
+	"id": "018a210d-8ba4-705c-b111-1f1776f7f578",
+	"type": "remesh",
+	"status": "PENDING",
+	"progress": 0,
+	"created_at": 1790640079880,
+	"started_at": null,
+	"finished_at": null,
+	"expires_at": null,
+	"preceding_tasks": 3,
+	"consumed_credits": 5,
+	"task_error": null,
+	"input": {
+		"model_url": "https://cdn.meshy.ai/model/example_model_2.glb",
+		"topology": "quad",
+		"target_polycount": 10000,
+		"target_formats": ["obj", "fbx"]
+	},
+	"output": null
 }

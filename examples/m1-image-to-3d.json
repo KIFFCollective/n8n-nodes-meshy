@@ -16,7 +16,7 @@
 			"id": "meshy-image-to-3d-glb-1",
 			"name": "Create Image to 3D",
 			"type": "n8n-nodes-meshy.meshy",
-			"typeVersion": 1,
+			"typeVersion": 1.1,
 			"position": [
 				240,
 				0
@@ -42,7 +42,7 @@
 			"id": "meshy-image-to-3d-glb-2",
 			"name": "Wait for Model",
 			"type": "n8n-nodes-meshy.meshy",
-			"typeVersion": 1,
+			"typeVersion": 1.1,
 			"position": [
 				480,
 				0
@@ -64,7 +64,7 @@
 			"id": "meshy-image-to-3d-glb-3",
 			"name": "Download GLB",
 			"type": "n8n-nodes-meshy.meshy",
-			"typeVersion": 1,
+			"typeVersion": 1.1,
 			"position": [
 				720,
 				0
