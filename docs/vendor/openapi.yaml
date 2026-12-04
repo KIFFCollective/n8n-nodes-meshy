@@ -5,6 +5,10 @@ info:
   termsOfService: https://www.meshy.ai/terms-of-use
   summary: AI-powered 3D asset generation REST API.
   description: >
+    This is the API v1 specification. API v1 is deprecated: every v1 endpoint
+    that has a v2 version stops working on March 15, 2027. For new integrations,
+    use the API v2 specification at https://docs.meshy.ai/api/v2/openapi.yaml.
+
     The Meshy API lets you programmatically generate 3D models, textures, images,
     and character rigs/animations.
 
@@ -13,7 +17,7 @@ info:
     vinyl figure, brick figure, lamp, keycap, collapsible fidget, fidget pixel) and
     the Text to Motion API are documented only on their pages at
     https://docs.meshy.ai/api/creative-lab-keychain and https://docs.meshy.ai/api/text-to-motion
-    (see https://docs.meshy.ai/llms.txt for the full index); they are not part of this file.
+    (see https://docs.meshy.ai/api/v1/llms.txt for the full v1 index); they are not part of this file.
 
     **Authentication.** All requests require an API key sent as a Bearer token:
     `Authorization: Bearer msy_YOUR_API_KEY`. Create keys at
@@ -68,6 +72,8 @@ tags:
     description: Generate a UV layout for a model.
   - name: Rigging
     description: Rig a humanoid or quadruped model with a skeleton.
+  - name: Rigging Check
+    description: Find out before rigging whether Meshy can rig and animate a model.
   - name: Animation
     description: Apply a library animation to a rigged model.
   - name: Text to Image
@@ -802,6 +808,95 @@ paths:
                 items: { $ref: '#/components/schemas/RiggingTask' }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '429': { $ref: '#/components/responses/TooManyRequests' }
+  /v1/rigging/check:
+    post:
+      tags: [Rigging Check]
+      operationId: createRiggingCheckTask
+      summary: Create a Rigging Check task
+      description: >
+        Creates a task that checks whether Meshy can rig and animate the model
+        of one of your SUCCEEDED API tasks, and which `animation_type` it fits,
+        from the task's preview image. Read the answer in the task's `result`
+        when it is SUCCEEDED. The check is optional: a Rigging task doesn't
+        read it.
+      parameters:
+        - { $ref: '#/components/parameters/Metadata' }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/RiggingCheckRequest' }
+      responses:
+        '202': { $ref: '#/components/responses/TaskCreated' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '402': { $ref: '#/components/responses/PaymentRequired' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+    get:
+      tags: [Rigging Check]
+      operationId: listRiggingCheckTasks
+      summary: List Rigging Check tasks
+      parameters:
+        - { $ref: '#/components/parameters/PageNum' }
+        - { $ref: '#/components/parameters/PageSize' }
+        - { $ref: '#/components/parameters/SortBy' }
+      responses:
+        '200':
+          description: A page of tasks, newest first by default.
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/RiggingCheckTask' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+  /v1/rigging/check/{id}:
+    parameters:
+      - { $ref: '#/components/parameters/TaskId' }
+    get:
+      tags: [Rigging Check]
+      operationId: getRiggingCheckTask
+      summary: Retrieve a Rigging Check task
+      responses:
+        '200':
+          description: The task.
+          headers:
+            Retry-After: { $ref: '#/components/headers/PollRetryAfter' }
+            X-RateLimit-Limit: { $ref: '#/components/headers/XRateLimitLimit' }
+            X-RateLimit-Remaining: { $ref: '#/components/headers/XRateLimitRemaining' }
+            X-RateLimit-Reset: { $ref: '#/components/headers/XRateLimitReset' }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RiggingCheckTask' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+    delete:
+      tags: [Rigging Check]
+      operationId: deleteRiggingCheckTask
+      summary: Delete a Rigging Check task
+      description: >
+        Deleting a PENDING task refunds its credit. An IN_PROGRESS task returns
+        `409` and keeps running.
+      responses:
+        '200': { $ref: '#/components/responses/TaskDeleted' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+  /v1/rigging/check/{id}/stream:
+    parameters:
+      - { $ref: '#/components/parameters/TaskId' }
+    get:
+      tags: [Rigging Check]
+      operationId: streamRiggingCheckTask
+      summary: Stream a Rigging Check task (SSE)
+      responses:
+        '200': { $ref: '#/components/responses/TaskStream' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
   /v1/rigging/{id}:
     parameters:
       - { $ref: '#/components/parameters/TaskId' }
@@ -1965,7 +2060,6 @@ components:
           type: boolean
           deprecated: true
           description: Deprecated; use `pose_mode`.
-        seed: { type: integer, format: int64, minimum: 0, description: RNG seed; randomized when 0. }
         origin_at:
           type: string
           enum: [bottom, center]
@@ -2004,6 +2098,7 @@ components:
         auto_size: { type: boolean, default: false, description: Auto-estimate real-world size. }
         experimental: { $ref: '#/components/schemas/ExperimentalParams' }
         alpha_thumbnail: { type: boolean, default: false, description: Opt in to a transparent-background preview. }
+        thumbnail_resolution: { type: integer, enum: [512, 1024], default: 512, description: 'The width and height, in pixels, of the task''s preview images: `512` or `1024`. It applies to `thumbnail_url` and to any optional preview you request, such as `alpha_thumbnail_url`. Any other value returns `400`.' }
       required: [mode]
 
     ImageTo3DRequest:
@@ -2046,6 +2141,16 @@ components:
             Target polygon count. Defaults to 30000. Smart Topology models use
             their own range and default: meshy-t2 accepts 100 to 15000 (default
             4000); meshy-t2.5 accepts 100 to 30000 (default 15000).
+        auto_polycount:
+          type: [boolean, 'null']
+          default: false
+          description: >
+            Let Meshy choose the face count from the input image, within
+            meshy-t2.5's range. Only with `model_type: smart-topology` and
+            `ai_model: meshy-t2.5`; any other ai_model, or `target_polycount`
+            as well, returns 400. Without a recommendation the task uses
+            meshy-t2.5's default face count. The task object's
+            `target_polycount` shows the face count the task used.
         should_remesh:
           type: [boolean, 'null']
           description: Remesh after the draft stage. Default depends on model.
@@ -2144,6 +2249,7 @@ components:
         multi_view_thumbnails: { type: boolean, default: false, description: Render front/right/back/left thumbnails (single image only). }
         experimental: { $ref: '#/components/schemas/ExperimentalParams' }
         alpha_thumbnail: { type: boolean, default: false, description: Opt in to a transparent-background preview. }
+        thumbnail_resolution: { type: integer, enum: [512, 1024], default: 512, description: 'The width and height, in pixels, of the task''s preview images: `512` or `1024`. It applies to `thumbnail_url` and to any optional preview you request, such as `alpha_thumbnail_url`. Any other value returns `400`.' }
 
     MultiImageTo3DRequest:
       type: object
@@ -2279,6 +2385,7 @@ components:
           description: 'Deprecated; equivalent to texture_resolution: 4k.'
         multi_view_thumbnails: { type: boolean, default: false, description: Render front/right/back/left thumbnails. }
         alpha_thumbnail: { type: boolean, default: false, description: Opt in to a transparent-background preview. }
+        thumbnail_resolution: { type: integer, enum: [512, 1024], default: 512, description: 'The width and height, in pixels, of the task''s preview images: `512` or `1024`. It applies to `thumbnail_url` and to any optional preview you request, such as `alpha_thumbnail_url`. Any other value returns `400`.' }
 
     RetextureRequest:
       type: object
@@ -2342,6 +2449,7 @@ components:
           deprecated: true
           description: 'Deprecated; equivalent to texture_resolution: 4k.'
         alpha_thumbnail: { type: boolean, default: false, description: Opt in to a transparent-background preview. }
+        thumbnail_resolution: { type: integer, enum: [512, 1024], default: 512, description: 'The width and height, in pixels, of the task''s preview images: `512` or `1024`. It applies to `thumbnail_url` and to any optional preview you request, such as `alpha_thumbnail_url`. Any other value returns `400`.' }
 
     RemeshRequest:
       type: object
@@ -2389,6 +2497,7 @@ components:
           default: false
           description: Only re-export formats (no remesh). When true, sizing/topology/polycount are ignored.
         alpha_thumbnail: { type: boolean, default: false, description: Opt in to a transparent-background preview. }
+        thumbnail_resolution: { type: integer, enum: [512, 1024], default: 512, description: 'The width and height, in pixels, of the task''s preview images: `512` or `1024`. It applies to `thumbnail_url` and to any optional preview you request, such as `alpha_thumbnail_url`. Any other value returns `400`.' }
 
     ConvertRequest:
       type: object
@@ -2767,6 +2876,7 @@ components:
         input_task_id: { type: string, description: Prior task whose model to repair. }
         model_url: { type: string, description: Model as an http(s) URL or data URI. }
         alpha_thumbnail: { type: boolean, default: false, description: Opt in to a transparent-background preview. }
+        thumbnail_resolution: { type: integer, enum: [512, 1024], default: 512, description: 'The width and height, in pixels, of the task''s preview images: `512` or `1024`. It applies to `thumbnail_url` and to any optional preview you request, such as `alpha_thumbnail_url`. Any other value returns `400`.' }
         printer_type:
           type: string
           enum: [fdm, sla, full_color]
@@ -2775,7 +2885,7 @@ components:
           type: number
           minimum: 1
           maximum: 1000
-          description: 'Planned print height in millimeters, rounded to a whole mm. GLB input only (a .glb model_url or any input_task_id). Mutually exclusive with intended_print_longest_side_mm.'
+          description: 'Planned print height in millimeters, rounded to a whole mm. GLB input only (a .glb model_url or any input_task_id). Mutually exclusive with intended_print_longest_side_mm. Meshy also checks the print''s longest side, calculated from the model''s proportions at this height, which must be from 1 to 1000 mm. For a model wider or deeper than it is tall, a height near 1000 mm can fail even though it is within range. To make the longest side close to 1000 mm, use intended_print_longest_side_mm.'
         intended_print_longest_side_mm:
           type: number
           minimum: 1
@@ -2796,7 +2906,7 @@ components:
           type: number
           minimum: 1
           maximum: 1000
-          description: 'Planned print height in millimeters, rounded to a whole mm. GLB input only (a .glb model_url or any input_task_id). Mutually exclusive with intended_print_longest_side_mm.'
+          description: 'Planned print height in millimeters, rounded to a whole mm. GLB input only (a .glb model_url or any input_task_id). Mutually exclusive with intended_print_longest_side_mm. Meshy also checks the print''s longest side, calculated from the model''s proportions at this height, which must be from 1 to 1000 mm. For a model wider or deeper than it is tall, a height near 1000 mm can fail even though it is within range. To make the longest side close to 1000 mm, use intended_print_longest_side_mm.'
         intended_print_longest_side_mm:
           type: number
           minimum: 1
@@ -2853,6 +2963,7 @@ components:
         hd_texture: { type: [boolean, 'null'], deprecated: true, description: 'Deprecated; see texture_resolution.' }
         texture_resolution: { type: string, description: 'Texture tier (e.g. 4k, 8k).' }
         consumed_credits: { type: [integer, 'null'], description: Credits consumed. }
+        target_polycount: { type: integer, description: 'Image to 3D Smart Topology tasks (meshy-t2, meshy-t2.5) only: the face count the task generates at (the one sent, the one auto_polycount picked, or the model default); present in every status. Omitted for other tasks.' }
         prompt_ignored: { type: boolean, description: 'True when a by_parts / by_color print/split prompt named no parts and Meshy split the model automatically instead; present from PENDING on. Omitted for auto tasks, when the prompt was followed, and for other task types.' }
         depth_map_url: { type: string, description: 'relief only: the 16-bit grayscale PNG depth map the relief model is built from (brighter is higher; relative heights, not millimeters; about 1 to 2 MB); empty until the task succeeds, or if none was produced. Omitted for other task types.' }
         part_count: { type: integer, description: 'Number of printable parts a print/split produced; formats that support scene objects carry one object per part, stl fuses them into one solid. Degenerate slivers are removed before export and not counted. Omitted for other task types.' }
@@ -2918,7 +3029,6 @@ components:
         mode: { type: string, description: Legacy preview/refine phase; omitted for one-call fused tasks. }
         name: { type: string }
         model_type: { type: string }
-        seed: { type: integer, format: int64 }
         art_style: { type: string }
         texture_richness: { type: string }
         prompt: { type: string }
@@ -2972,6 +3082,95 @@ components:
         consumed_credits: { type: [integer, 'null'] }
       required: [id, status, created_at, progress]
 
+    RiggingCheckRequest:
+      type: object
+      description: Rigging Check request.
+      properties:
+        input_task_id:
+          type: string
+          description: >
+            The ID of one of your SUCCEEDED API tasks that has a preview image,
+            for example a Text to 3D, Image to 3D, Remesh, or Retexture task.
+      required: [input_task_id]
+    RiggingCheckTask:
+      type: object
+      description: A Rigging Check task (`type` is `rig-check`).
+      properties:
+        id: { type: string }
+        type: { type: string }
+        status: { $ref: '#/components/schemas/TaskStatus' }
+        progress: { type: integer, minimum: 0, maximum: 100 }
+        created_at: { type: integer, format: int64, description: Creation time (epoch ms). }
+        started_at: { type: integer, format: int64 }
+        finished_at: { type: integer, format: int64 }
+        expires_at: { type: integer, format: int64 }
+        preceding_tasks: { type: integer }
+        task_error:
+          oneOf:
+            - { $ref: '#/components/schemas/TaskError' }
+            - { type: 'null' }
+          description: >
+            Set when the task FAILED: the model's preview image was blocked by
+            content moderation, or Meshy couldn't check the model. Meshy
+            refunds the credit of a failed task.
+        result:
+          oneOf:
+            - { $ref: '#/components/schemas/RiggingCheck' }
+            - { type: 'null' }
+          description: The answer. Present on success.
+        consumed_credits:
+          type: [integer, 'null']
+          description: 1, or 0 for a FAILED task, whose credit Meshy refunds.
+      required: [id, status, created_at, progress]
+    RiggingCheck:
+      type: object
+      description: Whether Meshy can rig and animate the model, and why not.
+      properties:
+        riggable:
+          type: boolean
+          description: >
+            `true` when the model has one character, a humanoid or a
+            four-legged animal, standing (a four-legged animal on all four
+            legs), with its limbs clear of the body, on no base, facing the
+            front, with at most 380,000 triangles (a quad counts as 2).
+        animation_type:
+          type: string
+          enum: [biped, quadruped, other]
+          description: >
+            The kind of character the model is, even when `riggable` is false.
+            `biped` and `quadruped` are the values a Rigging task takes as
+            `animation_type`; Rigging doesn't support `other`.
+        animatable:
+          type: boolean
+          description: >
+            Whether the Animation API can animate the model after you rig it.
+            Never true when `riggable` is false.
+        reasons:
+          type: array
+          description: >
+            Why `riggable` or `animatable` is false, in a fixed order. Empty
+            when both are true.
+          items: { $ref: '#/components/schemas/RiggingCheckReason' }
+      required: [riggable, animation_type, animatable, reasons]
+    RiggingCheckReason:
+      type: object
+      description: One reason the model doesn't fit.
+      properties:
+        code:
+          type: string
+          description: >
+            What's wrong, for code to act on: `not_a_character`,
+            `unsupported_body_type`, `multiple_subjects`, `has_base`,
+            `not_standing`, `limbs_not_separated`, `facing_away`, or
+            `too_many_faces`. Meshy may add codes, so treat an unknown code
+            as a reason the model doesn't fit.
+        message:
+          type: string
+          description: >
+            The same reason as a sentence for a person, with how to fix the
+            model. For `too_many_faces` it gives the triangle count and the
+            Remesh settings to use. The wording can change.
+      required: [code, message]
     RiggingTask:
       type: object
       description: A Rigging task.
