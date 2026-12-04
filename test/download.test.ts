@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { assertSafeUrl, fileNameFor, mimeFor, pickUrl } from '../nodes/Meshy/download';
 import { normalizeTask } from '../nodes/Meshy/normalize';
-import { loadFixture } from './fixtures';
+import { loadFixture, loadV1Fixture } from './fixtures';
 
 const imageTask = normalizeTask(loadFixture('image-to-3d', 'get'), 'imageTo3d', 'model');
 
 describe('pickUrl', () => {
 	it('returns the URL for a produced format', () => {
 		expect(pickUrl(imageTask, 'glb')).toContain('model.glb');
-		expect(pickUrl(imageTask, 'pre_remeshed_glb')).toContain('pre_remeshed_model.glb');
+		expect(pickUrl(imageTask, 'fbx')).toContain('.fbx');
 		expect(pickUrl(imageTask, 'thumbnail')).toContain('preview.png');
 	});
 
@@ -18,13 +18,15 @@ describe('pickUrl', () => {
 
 	it('picks image outputs by index', () => {
 		const t2i = normalizeTask(loadFixture('text-to-image', 'get'), 'textToImage', 'image');
-		expect(pickUrl(t2i, 'image', 0)).toContain('image.png');
+		expect(pickUrl(t2i, 'image', 0)).toMatch(/^https:\/\/assets\.meshy\.ai\//);
 		expect(() => pickUrl(t2i, 'image', 5)).toThrow(/no "image" output/);
 	});
 
-	it('reads the relief depth map from the raw task', () => {
+	it('reads the relief depth map from output, and from a v1 task', () => {
 		const relief = normalizeTask(loadFixture('relief', 'get'), 'relief', 'model');
 		expect(pickUrl(relief, 'depth_map')).toMatch(/^https:/);
+		const v1 = normalizeTask(loadV1Fixture('relief'), 'relief', 'model');
+		expect(pickUrl(v1, 'depth_map')).toMatch(/^https:/);
 	});
 });
 

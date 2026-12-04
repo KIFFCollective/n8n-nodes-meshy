@@ -51,7 +51,7 @@ export class MeshyApi implements ICredentialType {
 	test: ICredentialTestRequest = {
 		request: {
 			baseURL: 'https://api.meshy.ai/openapi',
-			url: '/v1/balance',
+			url: '/v2/balance',
 			method: 'GET',
 		},
 	};

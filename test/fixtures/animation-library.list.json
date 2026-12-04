@@ -1,0 +1,20 @@
+[
+	{
+		"action_id": 28,
+		"name": "Big Wave Hello",
+		"key": "Big_Wave_Hello",
+		"category": "DailyActions",
+		"sub_category": "Interacting",
+		"preview_url": "https://cdn.meshy.ai/webapp-assets/feature-demo/animation/preview/biped/Big_Wave_Hello.gif",
+		"rig_type": "biped"
+	},
+	{
+		"action_id": 290,
+		"name": "Wave One Hand",
+		"key": "Wave_One_Hand",
+		"category": "DailyActions",
+		"sub_category": "Interacting",
+		"preview_url": "https://cdn.meshy.ai/webapp-assets/feature-demo/animation/preview/biped/Wave_One_Hand.gif",
+		"rig_type": "biped"
+	}
+]

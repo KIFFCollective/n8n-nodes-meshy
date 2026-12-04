@@ -16,7 +16,7 @@
 			"id": "meshy-image-to-animated-fbx-1",
 			"name": "Create Image to 3D",
 			"type": "n8n-nodes-meshy.meshy",
-			"typeVersion": 1,
+			"typeVersion": 1.1,
 			"position": [
 				240,
 				0
@@ -43,7 +43,7 @@
 			"id": "meshy-image-to-animated-fbx-2",
 			"name": "Wait for Model",
 			"type": "n8n-nodes-meshy.meshy",
-			"typeVersion": 1,
+			"typeVersion": 1.1,
 			"position": [
 				480,
 				0
@@ -65,7 +65,7 @@
 			"id": "meshy-image-to-animated-fbx-3",
 			"name": "Remesh",
 			"type": "n8n-nodes-meshy.meshy",
-			"typeVersion": 1,
+			"typeVersion": 1.1,
 			"position": [
 				720,
 				0
@@ -93,7 +93,7 @@
 			"id": "meshy-image-to-animated-fbx-4",
 			"name": "Wait for Remesh",
 			"type": "n8n-nodes-meshy.meshy",
-			"typeVersion": 1,
+			"typeVersion": 1.1,
 			"position": [
 				960,
 				0
@@ -115,7 +115,7 @@
 			"id": "meshy-image-to-animated-fbx-5",
 			"name": "Rig",
 			"type": "n8n-nodes-meshy.meshy",
-			"typeVersion": 1,
+			"typeVersion": 1.1,
 			"position": [
 				1200,
 				0
@@ -137,7 +137,7 @@
 			"id": "meshy-image-to-animated-fbx-6",
 			"name": "Wait for Rig",
 			"type": "n8n-nodes-meshy.meshy",
-			"typeVersion": 1,
+			"typeVersion": 1.1,
 			"position": [
 				1440,
 				0
@@ -159,7 +159,7 @@
 			"id": "meshy-image-to-animated-fbx-7",
 			"name": "Animate",
 			"type": "n8n-nodes-meshy.meshy",
-			"typeVersion": 1,
+			"typeVersion": 1.1,
 			"position": [
 				1680,
 				0
@@ -181,7 +181,7 @@
 			"id": "meshy-image-to-animated-fbx-8",
 			"name": "Wait for Animation",
 			"type": "n8n-nodes-meshy.meshy",
-			"typeVersion": 1,
+			"typeVersion": 1.1,
 			"position": [
 				1920,
 				0
@@ -203,7 +203,7 @@
 			"id": "meshy-image-to-animated-fbx-9",
 			"name": "Download FBX",
 			"type": "n8n-nodes-meshy.meshy",
-			"typeVersion": 1,
+			"typeVersion": 1.1,
 			"position": [
 				2160,
 				0

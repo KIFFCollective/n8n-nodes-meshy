@@ -31,7 +31,7 @@
 			"id": "meshy-run-task-sub-workflow--1",
 			"name": "Create Task",
 			"type": "n8n-nodes-meshy.meshy",
-			"typeVersion": 1,
+			"typeVersion": 1.1,
 			"position": [
 				240,
 				0
@@ -53,7 +53,7 @@
 			"id": "meshy-run-task-sub-workflow--2",
 			"name": "Wait for Task",
 			"type": "n8n-nodes-meshy.meshy",
-			"typeVersion": 1,
+			"typeVersion": 1.1,
 			"position": [
 				480,
 				0
@@ -76,7 +76,7 @@
 			"id": "meshy-run-task-sub-workflow--3",
 			"name": "Download File",
 			"type": "n8n-nodes-meshy.meshy",
-			"typeVersion": 1,
+			"typeVersion": 1.1,
 			"position": [
 				720,
 				0

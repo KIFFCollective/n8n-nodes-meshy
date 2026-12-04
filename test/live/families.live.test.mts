@@ -1,4 +1,4 @@
-// Opt-in live smoke test of the families the pipeline test does not cover. About 40 credits.
+// Opt-in live smoke test of the families the pipeline test does not cover. About 45 credits.
 // Needs the pipeline test to have run first (it reuses its image to 3D and remesh tasks).
 // Run: MESHY_LIVE=1 npx vitest run test/live/families.live.test.mts
 import { describe, expect, it } from 'vitest';
@@ -13,6 +13,18 @@ function needs(...keys: string[]) {
 }
 
 describe.skipIf(!LIVE)('live families smoke test', () => {
+	it('text to 3D: one call, mesh only', { timeout: 30 * MIN }, async () => {
+		const done = await createAndWait('textTo3dOneCall', 5, 'textTo3d', {
+			mode: 'oneCall',
+			prompt: 'a small wooden treasure chest',
+			aiModel: 'meshy-6-lite',
+			additionalFields: { shouldTexture: false },
+		});
+		expect(done.json).toMatchObject({ status: 'SUCCEEDED', type: 'text-to-3d' });
+		expect(done.json.model_urls).toHaveProperty('glb');
+	});
+
+	// Preview and refine are deprecated and stop working on 15 March 2027. Remove this then.
 	it('text to 3D: preview then refine, download GLB', { timeout: 30 * MIN }, async () => {
 		const preview = await createAndWait('textTo3dPreview', 5, 'textTo3d', {
 			mode: 'preview',

@@ -1,3 +1,18 @@
 {
-	"result": "0193bfc5-ee4f-73f8-8525-44b398884ce9"
+	"id": "0199a8f6-3d27-7c2e-9b41-6e0c5d2f8a13",
+	"type": "print-multi-color",
+	"status": "PENDING",
+	"progress": 0,
+	"created_at": 1790640079880,
+	"started_at": null,
+	"finished_at": null,
+	"expires_at": null,
+	"preceding_tasks": 1,
+	"consumed_credits": 10,
+	"task_error": null,
+	"input": {
+		"model_url": "https://cdn.meshy.ai/model/example_model_2.glb",
+		"max_colors": 6
+	},
+	"output": null
 }

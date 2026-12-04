@@ -54,11 +54,18 @@ export class NotStartedError extends Error {
 	}
 }
 
+/** What a create returns: the task ID, and the 202 task object and Retry-After when Meshy sent them. */
+export interface BatchCreated {
+	taskId: string;
+	task?: IDataObject;
+	retryAfterSeconds?: number;
+}
+
 export interface BatchOptions {
 	/** Number of jobs. Jobs are numbered 0 to count - 1. */
 	count: number;
-	/** Creates the task for a job and returns its ID. Called at most once per job unless it throws a pending-limit error. */
-	create: (job: number) => Promise<string>;
+	/** Creates the task for a job. Called at most once per job unless it throws a pending-limit error. */
+	create: (job: number) => Promise<BatchCreated>;
 	fetch: (job: number, taskId: string) => Promise<PollResult>;
 	/** True for the error Meshy returns before creating anything when the plan's task slots are full. */
 	isPendingLimit: (error: unknown) => boolean;
@@ -83,7 +90,14 @@ export async function runBatch(options: BatchOptions): Promise<BatchResult> {
 	const queue = Array.from({ length: options.count }, (_, job) => job);
 	const running = new Map<
 		number,
-		{ taskId: string; status: string; errors: number; task?: IDataObject }
+		{
+			taskId: string;
+			status: string;
+			errors: number;
+			task?: IDataObject;
+			/** Seconds to wait before the first poll, from the create response. Cleared after one round. */
+			firstPollAfter?: number;
+		}
 	>();
 	const created: CreatedTask[] = [];
 	const stop = (cause: unknown, job?: number): BatchResult => ({
@@ -113,8 +127,21 @@ export async function runBatch(options: BatchOptions): Promise<BatchResult> {
 				continue;
 			}
 			queue.shift();
-			running.set(job, { taskId: res.value, status: 'PENDING', errors: 0 });
-			created.push({ job, taskId: res.value, status: 'PENDING' });
+			const { taskId, task, retryAfterSeconds } = res.value;
+			const status = String(task?.status ?? '') || 'PENDING';
+			created.push({ job, taskId, status });
+			// Some tasks are final at once, for example a printability analysis Meshy already had.
+			if (task && isTerminal(status)) {
+				outcomes[job] = { kind: 'done', taskId, task };
+				continue;
+			}
+			running.set(job, {
+				taskId,
+				status,
+				errors: 0,
+				task,
+				firstPollAfter: retryAfterSeconds ?? DEFAULT_RETRY_AFTER_SECONDS,
+			});
 		}
 		if (!running.size && !queue.length) break;
 
@@ -122,6 +149,13 @@ export async function runBatch(options: BatchOptions): Promise<BatchResult> {
 		let delayMs: number | undefined;
 		freed = false;
 		for (const [job, entry] of running) {
+			// A task just created is not polled before the wait its create response asked for.
+			if (entry.firstPollAfter !== undefined) {
+				const ms = entry.firstPollAfter * 1000;
+				entry.firstPollAfter = undefined;
+				delayMs = delayMs === undefined ? ms : Math.min(delayMs, ms);
+				continue;
+			}
 			const res = await attempt(() => options.fetch(job, entry.taskId));
 			if (!res.ok) {
 				entry.errors++;

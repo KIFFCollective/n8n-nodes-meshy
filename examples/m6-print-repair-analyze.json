@@ -16,7 +16,7 @@
 			"id": "meshy-repair-and-analyze-for-3d-printing-1",
 			"name": "Repair",
 			"type": "n8n-nodes-meshy.meshy",
-			"typeVersion": 1,
+			"typeVersion": 1.1,
 			"position": [
 				240,
 				0
@@ -42,7 +42,7 @@
 			"id": "meshy-repair-and-analyze-for-3d-printing-2",
 			"name": "Wait for Repair",
 			"type": "n8n-nodes-meshy.meshy",
-			"typeVersion": 1,
+			"typeVersion": 1.1,
 			"position": [
 				480,
 				0
@@ -64,7 +64,7 @@
 			"id": "meshy-repair-and-analyze-for-3d-printing-3",
 			"name": "Analyze",
 			"type": "n8n-nodes-meshy.meshy",
-			"typeVersion": 1,
+			"typeVersion": 1.1,
 			"position": [
 				720,
 				0
@@ -86,7 +86,7 @@
 			"id": "meshy-repair-and-analyze-for-3d-printing-4",
 			"name": "Wait for Analysis",
 			"type": "n8n-nodes-meshy.meshy",
-			"typeVersion": 1,
+			"typeVersion": 1.1,
 			"position": [
 				960,
 				0

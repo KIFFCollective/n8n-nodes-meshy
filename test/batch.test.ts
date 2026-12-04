@@ -26,7 +26,7 @@ function fakeMeshy({ slots = Infinity, pollsToFinish = 1, retryAfter = 5 } = {})
 			const id = `t${next++}`;
 			polls.set(id, 0);
 			log.push(`create ${job}`);
-			return id;
+			return { taskId: id, task: { id, status: 'PENDING' }, retryAfterSeconds: retryAfter };
 		}),
 		fetch: vi.fn(async (_job: number, id: string) => {
 			const count = (polls.get(id) ?? 0) + 1;
@@ -62,8 +62,35 @@ describe('runBatch', () => {
 	it('takes about as long as one task, not the sum', async () => {
 		const { options, clock } = fakeMeshy({ pollsToFinish: 3, retryAfter: 5 });
 		await runBatch({ ...options, count: 10 });
-		// Three poll rounds, two sleeps of 5 seconds between them.
-		expect(clock()).toBe(10_000);
+		// The create's Retry-After before the first poll, then three poll rounds with
+		// two sleeps of 5 seconds between them.
+		expect(clock()).toBe(15_000);
+	});
+
+	it('waits the Retry-After of the create response before the first poll', async () => {
+		const { options, log, clock } = fakeMeshy({ pollsToFinish: 1, retryAfter: 5 });
+		options.create = vi.fn(async (job: number) => {
+			log.push(`create ${job}`);
+			return {
+				taskId: `t${job}`,
+				task: { id: `t${job}`, status: 'PENDING' },
+				retryAfterSeconds: 15,
+			};
+		});
+		const { outcomes } = await runBatch({ ...options, count: 1 });
+		expect(outcomes[0].kind).toBe('done');
+		expect(clock()).toBe(15_000);
+		expect(log).toEqual(['create 0', 'poll t0']);
+	});
+
+	it('does not poll a task that the create response says is already final', async () => {
+		const { options } = fakeMeshy();
+		const task = { id: 't9', status: 'SUCCEEDED', output: { printability: {} } };
+		options.create = vi.fn(async () => ({ taskId: 't9', task }));
+		const { outcomes } = await runBatch({ ...options, count: 1 });
+		expect(outcomes[0]).toEqual({ kind: 'done', taskId: 't9', task });
+		expect(options.fetch).not.toHaveBeenCalled();
+		expect(options.sleep).not.toHaveBeenCalled();
 	});
 
 	it('queues creates when the plan has no free task slot, and never double-creates', async () => {

@@ -1,0 +1,23 @@
+{
+	"id": "018a210d-8ba4-705c-b111-1f1776f7f578",
+	"type": "convert",
+	"status": "FAILED",
+	"progress": 0,
+	"created_at": 1790911760868,
+	"started_at": 1790911760873,
+	"finished_at": 1790911770684,
+	"expires_at": null,
+	"preceding_tasks": 0,
+	"consumed_credits": 0,
+	"task_error": {
+		"type": "invalid_input",
+		"code": "invalid_input",
+		"message": "No valid objects found in uploaded model. The file may be empty or contain no importable geometry.",
+		"doc_url": "https://docs.meshy.ai/en/api/v2/errors#invalid-input"
+	},
+	"input": {
+		"model_url": "https://example.com/model.glb",
+		"target_formats": ["fbx"]
+	},
+	"output": null
+}

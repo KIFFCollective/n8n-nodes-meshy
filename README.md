@@ -1,6 +1,6 @@
 # n8n-nodes-meshy
 
-This is an n8n community node for the [Meshy](https://www.meshy.ai) API. It lets you generate 3D models, textures, rigs, animations and images from your n8n workflows.
+This is an n8n community node for the [Meshy](https://www.meshy.ai) API. It lets you generate 3D models, textures, rigs, animations and images from your n8n workflows. It uses Meshy API v2.
 
 This package is **unofficial**. It is not made or supported by Meshy.
 
@@ -11,8 +11,9 @@ This package is **unofficial**. It is not made or supported by Meshy.
 These items are not verified yet, or are not covered:
 
 - Get Usage needs a Studio or Enterprise team key. It is not tested live.
-- Meshy's docs say `Retry-After` is sent while a task is PENDING or IN_PROGRESS. The node uses it when present and waits 5 seconds when it is absent. Live tasks finished too quickly to observe the header.
-- Creative Lab and Text to Motion are not covered, because they are not in Meshy's OpenAPI spec. Animation still accepts a `motion_task_id`.
+- The move to Meshy API v2 is tested against Meshy's v2 spec and docs examples only. The live tests have not been run against v2 yet.
+- Meshy's docs say `Retry-After` is sent with a create and while a task is PENDING or IN_PROGRESS. The node uses it when present and waits 5 seconds when it is absent.
+- Creative Lab is not covered, because it is not part of Meshy API v2. Text to Motion and Rigging Check are not covered yet. Animation still accepts a `motion_task_id`.
 
 ## Installation
 
@@ -29,10 +30,10 @@ Each of these resources has the same operations:
 | Operation | What it does |
 | --- | --- |
 | Create | Starts a task. By default it returns the ID straight away. Set **Stop After** to also wait for the task, or to wait and download the file. Credits are charged when the task is created. |
-| Get | Gets a task by ID. |
-| Get Many | Lists tasks, newest first. |
-| Cancel | Cancels a task that is still PENDING. Meshy refuses to cancel a running task. |
-| Wait | Checks the task until it succeeds, fails or is canceled. |
+| Get | Gets a task by ID. Any task ID works: the output follows the task's own type. |
+| Get Many | Lists tasks of this type, newest first. |
+| Cancel | Cancels a task that is still PENDING: Meshy deletes it and refunds the credits. A task that is running or finished is left alone, and Cancel fails with its status. |
+| Wait | Checks the task until it succeeds or fails. |
 | Download | Saves a result file (GLB, FBX, OBJ, USDZ, STL, 3MF and others) as n8n binary data. |
 
 Animation also has **Get Library**, which lists the preset animations and their IDs. This call is free.
@@ -43,6 +44,18 @@ The **Account** resource has **Get Balance** and **Get Usage**.
 
 The **Meshy Trigger** node starts a workflow when Meshy sends a webhook for a task.
 
+### Node versions
+
+New Meshy nodes are version 1.1. Workflows saved before the move to Meshy API v2 keep version 1, which works the same way as before:
+
+- Text to 3D **Mode** defaults to Preview on version 1 and to **One Call** on version 1.1. One Call makes the model in one task. Meshy stops accepting Preview and Refine on 15 March 2027.
+- Text to Image and Image to Image: version 1 keeps the image background unless **Remove Background** is on. Version 1.1 has Meshy's **Background** field, which removes the background by default.
+- Version 1 sends the defaults Meshy v1 used where v2 changed them: GLB, FBX, OBJ, USDZ and STL for Image to 3D, Multi-Image to 3D and Retexture, GLB and STL for Relief, and the `meshyrig` skeleton for Rigging. Version 1.1 leaves these to Meshy (GLB only, and the `mixamo` skeleton).
+- Retexture **Enable Original UV** stays on version 1 and sends UV Mode `preserve`.
+- Remesh can no longer resize, move the origin or convert without remeshing. On version 1, a node with Resize Height, Resize Longest Side, Auto Size, Origin At or Convert Format Only set fails before creating anything. Add a Resize or Convert step instead.
+
+To move a node to version 1.1, delete it and add it again.
+
 ### Output
 
 Get, Wait and Get Many return the same fields for every task type:
@@ -51,6 +64,7 @@ Get, Wait and Get Many return the same fields for every task type:
 {
   "id": "018a210d-...",
   "family": "imageTo3d",
+  "type": "image-to-3d",
   "status": "SUCCEEDED",
   "progress": 100,
   "name": null,
@@ -60,11 +74,13 @@ Get, Wait and Get Many return the same fields for every task type:
   "error": null,
   "created_at": "2026-11-22T09:53:35.000Z",
   "finished_at": "2026-11-22T09:54:01.000Z",
-  "raw": { "...": "the full response from Meshy" }
+  "expires_at": "2026-11-25T09:54:01.000Z",
+  "consumed_credits": 30,
+  "raw": { "...": "the task object from Meshy, with `input` and `output`" }
 }
 ```
 
-Timestamps are ISO strings. The original epoch milliseconds are still in `raw`. For Rigging and Animation, the rigged and animated files are copied into `model_urls`, so Download works the same way for every task type. Text to Image and Image to Image also return `image_urls`.
+Timestamps are ISO strings. The original epoch milliseconds are still in `raw`. `expires_at` is when the file links stop working. `name` is always null for tasks read through Meshy API v2. Errors have `message`, and `code`, `type` and `doc_url` when Meshy sends them. For Rigging and Animation, the rigged and animated files are copied into `model_urls`, so Download works the same way for every task type. Text to Image and Image to Image also return `image_urls`.
 
 ## Credentials
 
@@ -146,8 +162,10 @@ Meshy keeps generated files for 3 days on plans other than Enterprise. Download 
 Meshy has no API for creating webhooks, so the node cannot register itself.
 
 1. Activate your workflow, then copy the trigger node's **Production URL**.
-2. On the [Meshy webhooks page](https://www.meshy.ai/developers/webhooks), create a webhook with that URL as the Payload URL.
+2. On the [Meshy webhooks page](https://www.meshy.ai/developers/webhooks), create a webhook with that URL as the Payload URL. Set **Payload version** to v2.
 3. Copy the webhook's secret into the **Webhook Secret** field of your Meshy API credential.
+
+Webhooks still on payload version v1 also work: the trigger reads both and returns the same fields. Its output also has `webhook_version` (`v1` or `v2`) and `is_test`, which is true for deliveries sent with **Send test** on Meshy's webhooks page. Skip paid follow-up work for test deliveries.
 
 The trigger rejects deliveries without the right secret. It ignores repeated deliveries of the same task and status, and ignores an IN_PROGRESS update that arrives after the final one. Every active Meshy webhook receives every API task, so use the Task Types and Statuses filters to keep only what you need.
 
@@ -163,7 +181,7 @@ npm run generate   # rebuild create fields from docs/vendor/openapi.yaml
 npm run hooks:install  # run lint and format checks before each commit
 ```
 
-The create fields for each task type are generated from Meshy's OpenAPI spec by `scripts/generate-from-openapi.mts`. To update after Meshy changes the API, copy the new spec into `docs/vendor/openapi.yaml` and run `npm run generate`. CI fails if the generated file is out of date, and a weekly job opens an issue when the live spec changes.
+The create fields for each task type are generated from Meshy's API v2 OpenAPI spec by `scripts/generate-from-openapi.mts`. To update after Meshy changes the API, copy the new spec from https://docs.meshy.ai/api/v2/openapi.yaml into `docs/vendor/openapi.yaml` and run `npm run generate`. CI fails if the generated file is out of date, and a weekly job opens an issue when the live spec changes.
 
 Live tests run the real node code against the Meshy API and spend real credits (about 21 per full run). They are off unless you ask for them:
 
@@ -179,7 +197,7 @@ Design decisions are listed in [DECISIONS.md](DECISIONS.md).
 
 - [n8n community nodes documentation](https://docs.n8n.io/integrations/#community-nodes)
 - [Meshy API documentation](https://docs.meshy.ai)
-- [Meshy OpenAPI spec](https://docs.meshy.ai/openapi.yaml)
+- [Meshy API v2 OpenAPI spec](https://docs.meshy.ai/api/v2/openapi.yaml)
 
 ## Version history
 

@@ -1,37 +1,39 @@
 {
-	"id": "0193bfc5-ee4f-73f8-8525-44b398884ce9",
+	"id": "0199a8f6-3d27-7c2e-9b41-6e0c5d2f8a13",
 	"type": "print-repair",
 	"status": "SUCCEEDED",
 	"progress": 100,
+	"created_at": 1790640079880,
+	"started_at": 1790640079884,
+	"finished_at": 1790640141527,
+	"expires_at": 1790899341527,
 	"preceding_tasks": 0,
-	"created_at": 1699999999000,
-	"started_at": 1700000000000,
-	"finished_at": 1700000090000,
-	"expires_at": 1715725490000,
-	"task_error": null,
-	"model_urls": {
-		"glb": "https://assets.meshy.ai/***/tasks/0193bfc5-ee4f-73f8-8525-44b398884ce9/output/model.glb?Expires=***"
-	},
-	"thumbnail_url": "https://assets.meshy.ai/***/tasks/0193bfc5-ee4f-73f8-8525-44b398884ce9/output/preview.png?Expires=***",
-	"texture_urls": [],
 	"consumed_credits": 10,
+	"task_error": null,
+	"input": {
+		"input_task_id": "018a210d-8ba4-705c-b111-1f1776f7f578",
+		"printer_type": "sla",
+		"intended_print_longest_side_mm": 60
+	},
+	"output": {
+		"model_urls": {
+			"glb": "https://assets.meshy.ai/***/output/model.glb?Expires=***"
+		},
+		"thumbnail_url": "https://assets.meshy.ai/***/output/preview.png?Expires=***",
+		"print_repair_report": {
+			"route": "thin_wall",
+			"applied": true,
+			"faces_before": 30708,
+			"faces_after": 1000000,
+			"thin_area_ratio_before": 0.0781,
+			"thin_area_ratio_after": 0
+		}
+	},
 	"intended_print": {
 		"printer_type": "sla",
-		"height_mm": 100,
-		"longest_side_mm": 118,
+		"height_mm": null,
+		"longest_side_mm": 60,
 		"wall_thickness_mm": 0.8,
-		"dimensions_mm": [
-			118,
-			72.41,
-			99.87
-		]
-	},
-	"print_repair_report": {
-		"route": "thin_wall",
-		"applied": true,
-		"faces_before": 243112,
-		"faces_after": 251870,
-		"thin_area_ratio_before": 0.083,
-		"thin_area_ratio_after": 0.004
+		"dimensions_mm": [60, 12.68, 58.12]
 	}
 }

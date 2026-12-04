@@ -1,31 +1,34 @@
 {
 	"id": "018a210d-8ba4-705c-b111-1f1776f7f578",
 	"type": "retexture",
-	"model_urls": {
-		"glb": "https://assets.meshy.ai/***/tasks/018a210d-8ba4-705c-b111-1f1776f7f578/output/model.glb?Expires=***",
-		"fbx": "https://assets.meshy.ai/***/tasks/018a210d-8ba4-705c-b111-1f1776f7f578/output/model.fbx?Expires=***",
-		"obj": "https://assets.meshy.ai/***/tasks/018a210d-8ba4-705c-b111-1f1776f7f578/output/model.obj?Expires=***",
-		"usdz": "https://assets.meshy.ai/***/tasks/018a210d-8ba4-705c-b111-1f1776f7f578/output/model.usdz?Expires=***",
-		"mtl": "https://assets.meshy.ai/***/tasks/018a210d-8ba4-705c-b111-1f1776f7f578/output/model.mtl?Expires=***",
-		"stl": "https://assets.meshy.ai/***/tasks/018a210d-8ba4-705c-b111-1f1776f7f578/output/model.stl?Expires=***"
-	},
-	"thumbnail_url": "https://assets.meshy.ai/***/tasks/018a210d-8ba4-705c-b111-1f1776f7f578/output/preview.png?Expires=***",
-	"text_style_prompt": "red fangs, Samurai outfit that fused with japanese batik style",
-	"texture_image_url": "",
-	"progress": 100,
-	"started_at": 1692771667037,
-	"created_at": 1692771650657,
-	"expires_at": 1692771679037,
-	"finished_at": 1692771669037,
 	"status": "SUCCEEDED",
-	"texture_urls": [
-		{
-			"base_color": "https://assets.meshy.ai/***/tasks/018a210d-8ba4-705c-b111-1f1776f7f578/output/texture_0.png?Expires=***",
-			"metallic": "https://assets.meshy.ai/***/tasks/018a210d-8ba4-705c-b111-1f1776f7f578/output/texture_0_metallic.png?Expires=XXX",
-			"normal": "https://assets.meshy.ai/***/tasks/018a210d-8ba4-705c-b111-1f1776f7f578/output/texture_0_normal.png?Expires=XXX",
-			"roughness": "https://assets.meshy.ai/***/tasks/018a210d-8ba4-705c-b111-1f1776f7f578/output/texture_0_roughness.png?Expires=XXX"
-		}
-	],
+	"progress": 100,
+	"created_at": 1790640079880,
+	"started_at": 1790640079892,
+	"finished_at": 1790640141381,
+	"expires_at": 1790899341381,
+	"preceding_tasks": 0,
+	"consumed_credits": 10,
 	"task_error": null,
-	"consumed_credits": 10
+	"input": {
+		"model_url": "https://cdn.meshy.ai/model/example_model_2.glb",
+		"texture_model": "meshy-7",
+		"texture_prompt": "weathered bronze with green patina"
+	},
+	"output": {
+		"model_urls": {
+			"glb": "https://assets.meshy.ai/***/output/model.glb?Expires=***"
+		},
+		"thumbnail_url": "https://assets.meshy.ai/***/output/preview.png?Expires=***",
+		"texture_urls": [
+			{
+				"base_color": "https://assets.meshy.ai/***/output/texture_0.png?Expires=***",
+				"metallic": null,
+				"roughness": null,
+				"normal": null,
+				"metallic_roughness": null,
+				"emission": null
+			}
+		]
+	}
 }

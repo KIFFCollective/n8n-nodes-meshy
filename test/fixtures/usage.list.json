@@ -1,27 +1,30 @@
-[
-	{
-		"task_id": "018a210d-8ba4-705c-b111-1f1776f7f578",
-		"endpoint": "image-to-3d",
-		"status": "SUCCEEDED",
-		"created_at": 1755787000000,
-		"finished_at": 1755787045000,
-		"consumed_credits": 20,
-		"api_key_name": "production",
-		"api_key_suffix": "a1b2",
-		"metadata": {
-			"user": "alex@example.com",
-			"team": "fab"
+{
+	"data": [
+		{
+			"task_id": "018a210d-8ba4-705c-b111-1f1776f7f578",
+			"endpoint": "image-to-3d",
+			"status": "SUCCEEDED",
+			"created_at": 1790640079880,
+			"finished_at": 1790640138211,
+			"consumed_credits": 30,
+			"api_key_name": "production",
+			"api_key_suffix": "a1b2",
+			"metadata": {
+				"user": "alex@example.com",
+				"team": "fab"
+			}
+		},
+		{
+			"task_id": "018a210d-1c22-7e0f-9d3a-4a5b6c7d8e9f",
+			"endpoint": "text-to-3d",
+			"status": "FAILED",
+			"created_at": 1790639000000,
+			"finished_at": 1790639030000,
+			"consumed_credits": 0,
+			"api_key_name": "production",
+			"api_key_suffix": "a1b2",
+			"metadata": {}
 		}
-	},
-	{
-		"task_id": "018a210d-1c22-7e0f-9d3a-4a5b6c7d8e9f",
-		"endpoint": "text-to-3d-refine",
-		"status": "FAILED",
-		"created_at": 1755786000000,
-		"finished_at": 1755786030000,
-		"consumed_credits": 0,
-		"api_key_name": "production",
-		"api_key_suffix": "a1b2",
-		"metadata": {}
-	}
-]
+	],
+	"has_more": true
+}

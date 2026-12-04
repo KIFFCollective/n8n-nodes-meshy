@@ -1,0 +1,27 @@
+{
+	"id": "0193c1a2-5b7e-7d4f-9a3c-8e2f1b6d4c70",
+	"type": "rig-check",
+	"status": "SUCCEEDED",
+	"progress": 100,
+	"created_at": 1790640079880,
+	"started_at": 1790640080112,
+	"finished_at": 1790640086935,
+	"expires_at": 1790899286935,
+	"preceding_tasks": 0,
+	"consumed_credits": 1,
+	"task_error": null,
+	"input": {
+		"input_task_id": "018a210d-8ba4-705c-b111-1f1776f7f578"
+	},
+	"output": {
+		"riggable": false,
+		"animation_type": "biped",
+		"animatable": false,
+		"reasons": [
+			{
+				"code": "limbs_not_separated",
+				"message": "The arms or legs touch the body or each other. Generate it in a T-pose or A-pose with the limbs clear of the body."
+			}
+		]
+	}
+}

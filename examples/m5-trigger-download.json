@@ -31,7 +31,7 @@
 			"id": "meshy-download-models-when-tasks-finish-1",
 			"name": "Download GLB",
 			"type": "n8n-nodes-meshy.meshy",
-			"typeVersion": 1,
+			"typeVersion": 1.1,
 			"position": [
 				240,
 				0

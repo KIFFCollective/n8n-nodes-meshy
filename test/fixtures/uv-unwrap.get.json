@@ -1,19 +1,22 @@
 {
-	"id": "019361c6-9b34-7b23-bef2-d0107c4d92e2",
+	"id": "0199a8f6-3d27-7c2e-9b41-6e0c5d2f8a13",
 	"type": "uv-unwrap",
-	"model_urls": {
-		"glb": "https://assets.meshy.ai/***/tasks/019361c6-9b34-7b23-bef2-d0107c4d92e2/output/model.glb?Expires=***"
-	},
-	"thumbnail_url": "https://assets.meshy.ai/***/tasks/019361c6-9b34-7b23-bef2-d0107c4d92e2/output/preview.png?Expires=***",
-	"progress": 100,
 	"status": "SUCCEEDED",
+	"progress": 100,
+	"created_at": 1790640079880,
+	"started_at": 1790640079886,
+	"finished_at": 1790640131664,
+	"expires_at": 1790899331664,
 	"preceding_tasks": 0,
-	"created_at": 1716579120000,
-	"started_at": 1716579122000,
-	"finished_at": 1716579180000,
-	"expires_at": 1716665580000,
-	"task_error": {
-		"message": ""
+	"consumed_credits": 5,
+	"task_error": null,
+	"input": {
+		"input_task_id": "018a210d-8ba4-705c-b111-1f1776f7f578"
 	},
-	"consumed_credits": 5
+	"output": {
+		"model_urls": {
+			"glb": "https://assets.meshy.ai/***/output/model.glb?Expires=***"
+		},
+		"thumbnail_url": "https://assets.meshy.ai/***/output/preview.png?Expires=***"
+	}
 }

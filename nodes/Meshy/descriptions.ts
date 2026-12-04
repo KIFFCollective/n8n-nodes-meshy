@@ -1,5 +1,12 @@
 import type { INodeProperties, INodePropertyOptions } from 'n8n-workflow';
-import { FAMILIES, type FamilyDef, type SourceMode } from './families';
+import {
+	FAMILIES,
+	LEGACY_FIELDS,
+	V2_ONLY_FIELDS,
+	type FamilyDef,
+	type LegacyField,
+	type SourceMode,
+} from './families';
 import { createFields } from './generated/fields';
 import { DOWNLOAD_FORMATS } from './download';
 import { DEFAULT_WAIT_MINUTES, MAX_WAIT_MINUTES } from './wait';
@@ -27,7 +34,8 @@ function taskOperations(family: FamilyDef): INodePropertyOptions[] {
 		{
 			name: 'Cancel',
 			value: 'cancel',
-			description: 'Cancel a task that is still PENDING. Running tasks cannot be canceled.',
+			description:
+				'Cancel a task that is still PENDING. Meshy deletes it and refunds the credits. Running and finished tasks are left alone.',
 			action: `Cancel a ${n}`,
 		},
 		{
@@ -616,10 +624,98 @@ const anyTaskProperties: INodeProperties[] = [
 	},
 ];
 
+/** Display conditions for node version 1 (built on Meshy API v1) and for 1.1 and later. */
+const V1 = { '@version': [1] };
+const V1_1_PLUS = { '@version': [{ _cnd: { gte: 1.1 } }] };
+
+function withShow(prop: INodeProperties, extra: Record<string, unknown>): INodeProperties {
+	return {
+		...prop,
+		displayOptions: { ...prop.displayOptions, show: { ...prop.displayOptions?.show, ...extra } },
+	} as INodeProperties;
+}
+
+function legacyProperty(field: LegacyField): INodeProperties {
+	const prop: INodeProperties = {
+		displayName: field.displayName,
+		name: field.param,
+		type: field.type,
+		default: field.default,
+		description: field.description,
+	};
+	if (field.options) prop.options = field.options;
+	return prop;
+}
+
+const MODE_OPTIONS = [
+	{
+		name: 'One Call',
+		value: 'oneCall',
+		description: 'Make the model, textured or not, in one task',
+	},
+	{
+		name: 'Preview (Deprecated)',
+		value: 'preview',
+		description:
+			'Make an untextured mesh. Meshy stops accepting this on 15 March 2027: use One Call.',
+	},
+	{
+		name: 'Refine (Deprecated)',
+		value: 'refine',
+		description:
+			'Texture a succeeded preview. Meshy stops accepting this on 15 March 2027: use One Call.',
+	},
+];
+
+/**
+ * Text to 3D Mode. Hand-written because it adds One Call (no `mode` sent) to the
+ * spec's deprecated preview and refine, and the default differs by node version:
+ * version 1 keeps Preview so saved workflows do not change.
+ */
+const textTo3dModeProperties: INodeProperties[] = [
+	{ default: 'preview', show: V1 },
+	{ default: 'oneCall', show: V1_1_PLUS },
+].map(({ default: def, show }) => ({
+	displayName: 'Mode',
+	name: 'mode',
+	type: 'options',
+	noDataExpression: true,
+	required: true,
+	options: MODE_OPTIONS,
+	default: def,
+	displayOptions: { show: { resource: ['textTo3d'], operation: ['create'], ...show } },
+}));
+
+/**
+ * The generated create fields of one family. Where node version 1 needs settings
+ * that Meshy v2 dropped (see LEGACY_FIELDS), Additional Fields comes in two copies:
+ * one for version 1 with those settings, one for 1.1 and later with v2's own.
+ */
+function createProperties(family: FamilyDef): INodeProperties[] {
+	const props = createFields[family.value] ?? [];
+	const legacy = LEGACY_FIELDS[family.value];
+	const out: INodeProperties[] = family.value === 'textTo3d' ? [...textTo3dModeProperties] : [];
+	for (const prop of props) {
+		if (prop.name !== 'additionalFields' || !legacy) {
+			out.push(prop);
+			continue;
+		}
+		const hidden = new Set(V2_ONLY_FIELDS[family.value] ?? []);
+		const v1Options = [
+			...((prop.options ?? []) as INodeProperties[]).filter(
+				(o) => !hidden.has(o.name.replace(/[A-Z]/g, (c) => `_${c.toLowerCase()}`)),
+			),
+			...legacy.map(legacyProperty),
+		].sort((a, b) => a.displayName.localeCompare(b.displayName));
+		out.push(withShow({ ...prop, options: v1Options }, V1), withShow(prop, V1_1_PLUS));
+	}
+	return out;
+}
+
 export const nodeProperties: INodeProperties[] = [
 	resourceProperty,
 	...operationProperties,
-	...FAMILIES.flatMap((f) => [...sourceProperties(f), ...(createFields[f.value] ?? [])]),
+	...FAMILIES.flatMap((f) => [...sourceProperties(f), ...createProperties(f)]),
 	...anyTaskProperties,
 	...stopAfterProperties,
 	...sharedTaskProperties,
