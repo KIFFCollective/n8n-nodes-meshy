@@ -14,7 +14,8 @@ function workflow(name, steps, extraConnections = {}) {
 		id: `${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${i}`,
 		name: s.name,
 		type: s.type ?? MESHY,
-		typeVersion: s.typeVersion ?? 1,
+		// The Meshy node is on version 1.1 (Meshy API v2 defaults). Other nodes default to 1.
+		typeVersion: s.typeVersion ?? (s.type ? 1 : 1.1),
 		position: s.position ?? [i * 240, 0],
 		parameters: s.parameters,
 		...(s.webhookId ? { webhookId: s.webhookId } : {}),
@@ -141,31 +142,20 @@ const examples = {
 		},
 	]),
 
-	// M3: text to 3D preview then refine.
+	// M3: text to a textured 3D model in one task (One Call).
 	'm3-text-to-3d': workflow('Meshy: text to textured 3D', [
 		manual,
 		{
-			name: 'Preview',
+			name: 'Text to 3D',
 			parameters: {
 				resource: 'textTo3d',
 				operation: 'create',
-				mode: 'preview',
+				mode: 'oneCall',
 				prompt: 'a small wooden treasure chest',
-				aiModel: 'meshy-6-lite',
+				textureModel: 'meshy-7',
 			},
 		},
-		waitFor('Wait for Preview', 'textTo3d'),
-		{
-			name: 'Refine',
-			parameters: {
-				resource: 'textTo3d',
-				operation: 'create',
-				mode: 'refine',
-				previewTaskId: '={{ $json.id }}',
-				aiModel: 'latest',
-			},
-		},
-		waitFor('Wait for Refine', 'textTo3d'),
+		waitFor('Wait for Model', 'textTo3d'),
 		{
 			name: 'Download GLB',
 			parameters: {

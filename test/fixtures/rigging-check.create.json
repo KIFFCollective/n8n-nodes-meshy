@@ -1,0 +1,17 @@
+{
+	"id": "0193c1a2-5b7e-7d4f-9a3c-8e2f1b6d4c70",
+	"type": "rig-check",
+	"status": "PENDING",
+	"progress": 0,
+	"created_at": 1790640079880,
+	"started_at": null,
+	"finished_at": null,
+	"expires_at": null,
+	"preceding_tasks": 1,
+	"consumed_credits": 1,
+	"task_error": null,
+	"input": {
+		"input_task_id": "018a210d-8ba4-705c-b111-1f1776f7f578"
+	},
+	"output": null
+}

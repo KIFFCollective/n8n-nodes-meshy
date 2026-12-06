@@ -1,25 +1,38 @@
 {
 	"id": "0199c3d2-7c90-7d36-9a4b-5e0f3c8d6b42",
 	"type": "relief",
-	"model_urls": {
-		"glb": "https://assets.meshy.ai/***/tasks/0199c3d2-7c90-7d36-9a4b-5e0f3c8d6b42/output/model.glb?Expires=***",
-		"stl": "https://assets.meshy.ai/***/tasks/0199c3d2-7c90-7d36-9a4b-5e0f3c8d6b42/output/model.stl?Expires=***",
-		"obj": "https://assets.meshy.ai/***/tasks/0199c3d2-7c90-7d36-9a4b-5e0f3c8d6b42/output/model.obj?Expires=***",
-		"mtl": "https://assets.meshy.ai/***/tasks/0199c3d2-7c90-7d36-9a4b-5e0f3c8d6b42/output/model.mtl?Expires=***"
-	},
-	"texture_urls": [
-		{
-			"base_color": "https://assets.meshy.ai/***/tasks/0199c3d2-7c90-7d36-9a4b-5e0f3c8d6b42/output/texture_0.png?Expires=***"
-		}
-	],
-	"depth_map_url": "https://assets.meshy.ai/***/tasks/0199c3d2-7c90-7d36-9a4b-5e0f3c8d6b42/output/depth.png?Expires=***",
-	"thumbnail_url": "https://assets.meshy.ai/***/tasks/0199c3d2-7c90-7d36-9a4b-5e0f3c8d6b42/output/preview.png?Expires=***",
-	"progress": 100,
+	"name": null,
 	"status": "SUCCEEDED",
-	"created_at": 1699999999000,
-	"started_at": 1700000000000,
-	"finished_at": 1700000060000,
-	"expires_at": 1700259260000,
+	"progress": 100,
+	"created_at": 1790640079880,
+	"started_at": 1790640079887,
+	"finished_at": 1790640139916,
+	"expires_at": 1790899339916,
+	"preceding_tasks": 0,
+	"consumed_credits": 20,
 	"task_error": null,
-	"consumed_credits": 20
+	"input": {
+		"image_url": "https://docs.meshy.ai/images/api/quick-start/source-photo.webp",
+		"color_mapping": true,
+		"target_formats": ["glb", "obj"]
+	},
+	"output": {
+		"model_urls": {
+			"glb": "https://assets.meshy.ai/***/output/model.glb?Expires=***",
+			"mtl": "https://assets.meshy.ai/***/output/model.mtl?Expires=***",
+			"obj": "https://assets.meshy.ai/***/output/model.obj?Expires=***"
+		},
+		"texture_urls": [
+			{
+				"base_color": "https://assets.meshy.ai/***/output/texture_0.png?Expires=***",
+				"metallic": null,
+				"roughness": null,
+				"normal": null,
+				"metallic_roughness": null,
+				"emission": null
+			}
+		],
+		"depth_map_url": "https://assets.meshy.ai/***/output/depth.png?Expires=***",
+		"thumbnail_url": "https://assets.meshy.ai/***/output/preview.png?Expires=***"
+	}
 }

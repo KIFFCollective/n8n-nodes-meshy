@@ -7,6 +7,7 @@ import {
 	type DeliveryFilters,
 } from '../nodes/MeshyTrigger/delivery';
 import { MeshyTrigger } from '../nodes/MeshyTrigger/MeshyTrigger.node';
+import { loadFixture, loadV1Fixture } from './fixtures';
 import { fakeNode } from './helpers';
 
 const all: DeliveryFilters = { taskTypes: [], statuses: [] };
@@ -105,6 +106,8 @@ describe('decide', () => {
 function webhookContext(opts: {
 	secret: string;
 	header?: string;
+	/** Other request headers, such as meshy-webhook-version. */
+	headers?: Record<string, string>;
 	body: IDataObject;
 	params?: IDataObject;
 	staticData?: IDataObject;
@@ -114,7 +117,10 @@ function webhookContext(opts: {
 	const ctx = {
 		getCredentials: async () => ({ apiKey: 'msy_x', webhookSecret: opts.secret }),
 		getRequestObject: () => ({
-			headers: opts.header === undefined ? {} : { 'x-meshy-api-webhook-secret-key': opts.header },
+			headers: {
+				...opts.headers,
+				...(opts.header === undefined ? {} : { 'x-meshy-api-webhook-secret-key': opts.header }),
+			},
 		}),
 		getResponseObject: () => res,
 		getBodyData: () => opts.body,
@@ -173,6 +179,68 @@ describe('MeshyTrigger.webhook', () => {
 			}).ctx,
 		);
 		expect(out).toEqual({ webhookResponse: { received: true, ignored: 'filtered' } });
+	});
+
+	it('normalises a v2 delivery and says which payload version it was', async () => {
+		const v2 = loadFixture('image-to-3d', 'get');
+		const out = await node.webhook.call(
+			webhookContext({
+				secret: 's',
+				header: 's',
+				headers: { 'meshy-webhook-version': 'v2' },
+				body: v2,
+			}).ctx,
+		);
+		const json = out.workflowData?.[0][0].json as IDataObject;
+		expect(json).toMatchObject({
+			id: v2.id,
+			family: 'imageTo3d',
+			type: 'image-to-3d',
+			status: 'SUCCEEDED',
+			webhook_version: 'v2',
+			is_test: false,
+		});
+		expect(Object.keys(json.model_urls as IDataObject).length).toBeGreaterThan(0);
+	});
+
+	it('still normalises a v1 delivery from a webhook left on payload version v1', async () => {
+		const v1 = loadV1Fixture('image-to-3d');
+		const out = await node.webhook.call(
+			webhookContext({
+				secret: 's',
+				header: 's',
+				headers: { 'meshy-webhook-version': 'v1' },
+				body: v1,
+			}).ctx,
+		);
+		const json = out.workflowData?.[0][0].json as IDataObject;
+		expect(json).toMatchObject({ family: 'imageTo3d', webhook_version: 'v1' });
+		expect((json.model_urls as IDataObject).glb).toBe((v1.model_urls as IDataObject).glb);
+	});
+
+	it('marks Send test deliveries, and guesses the version from the body without the header', async () => {
+		const out = await node.webhook.call(
+			webhookContext({
+				secret: 's',
+				header: 's',
+				headers: { 'meshy-webhook-test': 'true' },
+				body: loadFixture('text-to-3d', 'get'),
+			}).ctx,
+		);
+		const json = out.workflowData?.[0][0].json as IDataObject;
+		expect(json).toMatchObject({ family: 'textTo3d', is_test: true, webhook_version: 'v2' });
+	});
+
+	it('filters one-call Text to 3D tasks under the Text to 3D task type', async () => {
+		const out = await node.webhook.call(
+			webhookContext({
+				secret: 's',
+				header: 's',
+				body: { ...loadFixture('text-to-3d', 'get'), type: 'text-to-3d' },
+				params: { taskTypes: ['textTo3d'] },
+			}).ctx,
+		);
+		expect(out.workflowData).toBeDefined();
 	});
 
 	it('has a complete no-op webhook lifecycle', async () => {

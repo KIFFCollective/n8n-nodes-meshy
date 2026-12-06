@@ -16,7 +16,10 @@ export class Meshy implements INodeType {
 		name: 'meshy',
 		icon: { light: 'file:meshy.svg', dark: 'file:meshy.dark.svg' },
 		group: ['transform'],
-		version: 1,
+		// 1: built on Meshy API v1; keeps its behaviour on v2 (see LEGACY_FIELDS in families.ts).
+		// 1.1: Meshy API v2 defaults, with One Call as the Text to 3D default.
+		version: [1, 1.1],
+		defaultVersion: 1.1,
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
 		description:
 			'Generate 3D models, textures, rigs, animations and images with the Meshy API (unofficial)',

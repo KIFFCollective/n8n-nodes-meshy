@@ -7,11 +7,18 @@ import type {
 	IWebhookResponseData,
 } from 'n8n-workflow';
 import { NodeConnectionTypes } from 'n8n-workflow';
-import { FAMILIES } from '../Meshy/families';
-import { normalizeTask } from '../Meshy/normalize';
+import { FAMILIES, familyForType } from '../Meshy/families';
+import { isV2Task, normalizeTask } from '../Meshy/normalize';
 import { decide, emptyState, secretMatches, type DeliveryState } from './delivery';
 
 const SECRET_HEADER = 'x-meshy-api-webhook-secret-key';
+/** `v2` when the body is the v2 task object, `v1` when it is the v1 body. */
+const VERSION_HEADER = 'meshy-webhook-version';
+/** `true` on deliveries sent with Send test on Meshy's Webhooks page. */
+const TEST_HEADER = 'meshy-webhook-test';
+
+const headerValue = (value: string | string[] | undefined): string =>
+	(Array.isArray(value) ? value[0] : value) ?? '';
 
 export class MeshyTrigger implements INodeType {
 	description: INodeTypeDescription = {
@@ -38,7 +45,7 @@ export class MeshyTrigger implements INodeType {
 		properties: [
 			{
 				displayName:
-					"Meshy cannot register webhooks through its API. Copy the Production URL above, create a webhook at meshy.ai/developers/webhooks with it as the Payload URL, then put that webhook's secret in the Meshy credential. Every active Meshy webhook receives every API task.",
+					"Meshy cannot register webhooks through its API. Copy the Production URL above, create a webhook at meshy.ai/developers/webhooks with it as the Payload URL and Payload version v2, then put that webhook's secret in the Meshy credential. Every active Meshy webhook receives every API task. Webhooks still on payload version v1 also work.",
 				name: 'setupNotice',
 				type: 'notice',
 				default: '',
@@ -117,10 +124,12 @@ export class MeshyTrigger implements INodeType {
 		if (!decision.accept) return { webhookResponse: { received: true, ignored: decision.reason } };
 
 		const type = String(task.type ?? '');
-		const family = FAMILIES.find((f) =>
-			f.taskTypes.some((t) => type === t || type.startsWith(`${t}-`)),
-		);
-		const json = normalizeTask(task, family?.value ?? type, family?.output ?? 'model');
+		const family = familyForType(type);
+		const json: IDataObject = normalizeTask(task, family?.value ?? type, family?.output ?? 'model');
+		// Read the body by the header, as Meshy asks; fall back to its shape.
+		const version = headerValue(req.headers[VERSION_HEADER]);
+		json.webhook_version = version || (isV2Task(task) ? 'v2' : 'v1');
+		json.is_test = headerValue(req.headers[TEST_HEADER]).toLowerCase() === 'true';
 		return { workflowData: [[{ json }]] };
 	}
 }

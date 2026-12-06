@@ -22,13 +22,15 @@ import {
 	type DownloadSource,
 } from './download';
 import { runBatch, type BatchOutcome, type CreatedTask } from './batch';
-import { getFamily, type FamilyDef } from './families';
+import { familyForType, getFamily, type FamilyDef } from './families';
 import { normalizeTask, type NormalizedTask } from './normalize';
 import { meshyRequest, PendingLimitError, retryAfterSeconds } from './transport';
 import { MAX_WAIT_MINUTES, pollUntilTerminal, WaitTimeoutError } from './wait';
 
 const PAGE_SIZE = 100;
 const MAX_PAGES = 255; // the API rejects page_num above 255
+/** Every task, whatever its type, is read and deleted here on Meshy API v2. */
+const TASKS_PATH = '/v2/tasks';
 
 /** Turns our own error types into n8n errors that show up properly in the UI. */
 export function asNodeError(
@@ -62,14 +64,23 @@ function reader(ctx: IExecuteFunctions, i: number): ParamReader {
 	};
 }
 
-async function fetchTask(ctx: IExecuteFunctions, family: FamilyDef, id: string, i: number) {
-	const res = await meshyRequest.call(ctx, 'GET', `${family.path}/${encodeURIComponent(id)}`, {
+async function fetchTask(ctx: IExecuteFunctions, id: string, i: number) {
+	const res = await meshyRequest.call(ctx, 'GET', `${TASKS_PATH}/${encodeURIComponent(id)}`, {
 		itemIndex: i,
 	});
 	return { task: res.body as IDataObject, retryAfterSeconds: retryAfterSeconds(res.headers ?? {}) };
 }
 
-/** Reads the Task ID. An empty ID would turn GET /family/{id} into the list endpoint. */
+/**
+ * Normalises a task by its own `type`. /v2/tasks/{id} returns a task of any type, so
+ * the selected resource is only a fallback for a type this node does not know.
+ */
+export function normalizeFor(task: IDataObject, fallback: FamilyDef): NormalizedTask {
+	const family = familyForType(task.type) ?? fallback;
+	return normalizeTask(task, family.value, family.output);
+}
+
+/** Reads the Task ID. An empty ID would turn GET /v2/tasks/{id} into the list endpoint. */
 function taskIdParam(ctx: IExecuteFunctions, i: number): string {
 	const id = String(ctx.getNodeParameter('taskId', i) ?? '').trim();
 	if (!id) throw new NodeOperationError(ctx.getNode(), 'Task ID is empty.', { itemIndex: i });
@@ -95,9 +106,11 @@ async function listPaged(
 			qs: { ...qs, page_num: page, page_size: pageSize },
 			itemIndex: i,
 		});
-		const rows = Array.isArray(res.body) ? (res.body as IDataObject[]) : [];
+		// v2 pages are {data, has_more}. There is no total count.
+		const body = (res.body ?? {}) as { data?: unknown; has_more?: unknown };
+		const rows = Array.isArray(body.data) ? (body.data as IDataObject[]) : [];
 		results.push(...rows);
-		if (rows.length < pageSize) break;
+		if (body.has_more !== true || rows.length === 0) break;
 	}
 	return results.slice(0, limit);
 }
@@ -121,10 +134,20 @@ async function createBody(
 	generic: boolean,
 ): Promise<IDataObject> {
 	try {
-		return generic ? rawBody(ctx, i) : await buildCreateBody(family.value, reader(ctx, i));
+		return generic
+			? rawBody(ctx, i)
+			: await buildCreateBody(family.value, reader(ctx, i), ctx.getNode().typeVersion);
 	} catch (error) {
 		throw asNodeError(ctx, error, i);
 	}
+}
+
+export interface CreateResult {
+	taskId: string;
+	/** The task object from the 202 response. */
+	task: IDataObject;
+	/** Seconds to wait before the first poll, from the 202 response. */
+	retryAfterSeconds?: number;
 }
 
 /** Sends one create request. Never retried: Meshy has no idempotency key. */
@@ -133,13 +156,23 @@ async function postCreate(
 	family: FamilyDef,
 	body: IDataObject,
 	i: number,
-): Promise<string> {
-	const res = await meshyRequest.call(ctx, 'POST', family.path, {
+): Promise<CreateResult> {
+	const res = await meshyRequest.call(ctx, 'POST', family.createPath, {
 		body,
 		isCreate: true,
 		itemIndex: i,
 	});
-	return String((res.body as IDataObject)?.result ?? '');
+	const task = (res.body ?? {}) as IDataObject;
+	// v2 returns the task object. Text to 3D also keeps v1's `result` (the ID).
+	const taskId = String(task.id ?? task.result ?? '');
+	if (!taskId) {
+		throw new NodeOperationError(ctx.getNode(), 'Meshy accepted the task but sent no task ID.', {
+			itemIndex: i,
+			description:
+				'Check recent tasks with Get Many before trying again, because the task may exist.',
+		});
+	}
+	return { taskId, task, retryAfterSeconds: retryAfterSeconds(res.headers ?? {}) };
 }
 
 export async function create(
@@ -149,8 +182,9 @@ export async function create(
 	generic = false,
 ): Promise<INodeExecutionData[]> {
 	const body = await createBody(ctx, family, i, generic);
-	const id = await postCreate(ctx, family, body, i);
-	return one({ id, status: 'PENDING', family: family.value }, i);
+	const { taskId, task } = await postCreate(ctx, family, body, i);
+	const status = typeof task.status === 'string' && task.status ? task.status : 'PENDING';
+	return one({ id: taskId, status, family: family.value }, i);
 }
 
 export async function get(
@@ -159,8 +193,8 @@ export async function get(
 	i: number,
 ): Promise<INodeExecutionData[]> {
 	const id = taskIdParam(ctx, i);
-	const { task } = await fetchTask(ctx, family, id, i);
-	return one(normalizeTask(task, family.value, family.output), i);
+	const { task } = await fetchTask(ctx, id, i);
+	return one(normalizeFor(task, family), i);
 }
 
 export async function getAll(
@@ -169,9 +203,9 @@ export async function getAll(
 	i: number,
 ): Promise<INodeExecutionData[]> {
 	const sortBy = ctx.getNodeParameter('sortBy', i, '-created_at') as string;
-	const rows = await listPaged(ctx, family.path, i, { sort_by: sortBy });
+	const rows = await listPaged(ctx, TASKS_PATH, i, { type: family.listType, sort_by: sortBy });
 	return rows.map((row) => ({
-		json: normalizeTask(row, family.value, family.output),
+		json: normalizeFor(row, family),
 		pairedItem: { item: i },
 	}));
 }
@@ -182,7 +216,18 @@ export async function cancel(
 	i: number,
 ): Promise<INodeExecutionData[]> {
 	const id = taskIdParam(ctx, i);
-	await meshyRequest.call(ctx, 'DELETE', `${family.path}/${encodeURIComponent(id)}`, {
+	// v2 has no cancel. DELETE removes the task for good, files included, and refunds a
+	// PENDING one. Only delete PENDING tasks, so Cancel never destroys a finished result.
+	const { task } = await fetchTask(ctx, id, i);
+	const status = String(task.status ?? '');
+	if (status !== 'PENDING') {
+		throw new NodeOperationError(
+			ctx.getNode(),
+			`Task ${id} is ${status || 'not PENDING'}, so it was not canceled. Only PENDING tasks can be canceled.`,
+			{ itemIndex: i },
+		);
+	}
+	await meshyRequest.call(ctx, 'DELETE', `${TASKS_PATH}/${encodeURIComponent(id)}`, {
 		itemIndex: i,
 	});
 	return one({ id, family: family.value, canceled: true }, i);
@@ -235,18 +280,18 @@ export async function wait(
 
 	let raw: IDataObject;
 	try {
-		raw = await pollUntilTerminal(id, () => fetchTask(ctx, family, id, i), {
+		raw = await pollUntilTerminal(id, () => fetchTask(ctx, id, i), {
 			timeoutMs: timeoutMs(ctx, i),
 			sleep: (ms) => sleepUnlessExecutionCancelled(ctx, ms),
 		});
 	} catch (error) {
 		if (error instanceof WaitTimeoutError && settings.returnTaskOnTimeout && error.lastTask) {
-			return one(normalizeTask(error.lastTask, family.value, family.output), i);
+			return one(normalizeFor(error.lastTask, family), i);
 		}
 		throw asNodeError(ctx, error, i);
 	}
 
-	const task = normalizeTask(raw, family.value, family.output);
+	const task = normalizeFor(raw, family);
 	if (settings.failOnTaskError && task.status !== 'SUCCEEDED') throw taskEndedError(ctx, task, i);
 	return one(task, i);
 }
@@ -270,8 +315,8 @@ export async function download(
 		}
 	} else {
 		const id = taskIdParam(ctx, i);
-		const { task: raw } = await fetchTask(ctx, family, id, i);
-		task = normalizeTask(raw, family.value, family.output);
+		const { task: raw } = await fetchTask(ctx, id, i);
+		task = normalizeFor(raw, family);
 	}
 
 	const json: IDataObject = sourceMode === 'item' ? { ...task } : (task as NormalizedTask);
@@ -324,13 +369,13 @@ export async function getLibrary(ctx: IExecuteFunctions, i: number): Promise<INo
 	if (filters.subCategory) qs.sub_category = filters.subCategory;
 	const ids = splitList(filters.actionIds);
 	if (ids.length) qs.action_ids = ids.join(',');
-	const res = await meshyRequest.call(ctx, 'GET', '/v1/animations/library', { qs, itemIndex: i });
+	const res = await meshyRequest.call(ctx, 'GET', '/v2/animations/library', { qs, itemIndex: i });
 	const rows = Array.isArray(res.body) ? (res.body as IDataObject[]) : [];
 	return rows.map((json) => ({ json, pairedItem: { item: i } }));
 }
 
 export async function getBalance(ctx: IExecuteFunctions, i: number): Promise<INodeExecutionData[]> {
-	const res = await meshyRequest.call(ctx, 'GET', '/v1/balance', { itemIndex: i });
+	const res = await meshyRequest.call(ctx, 'GET', '/v2/balance', { itemIndex: i });
 	return one(res.body as IDataObject, i);
 }
 
@@ -341,7 +386,7 @@ export async function getUsage(ctx: IExecuteFunctions, i: number): Promise<INode
 	if (filters.endTime) qs.end_time = new Date(String(filters.endTime)).toISOString();
 	if (filters.endpoints) qs.endpoints = splitList(filters.endpoints).join(',');
 	if (filters.status) qs.status = filters.status;
-	const rows = await listPaged(ctx, '/v1/usage/tasks', i, qs);
+	const rows = await listPaged(ctx, '/v2/usage/tasks', i, qs);
 	return rows.map((json) => ({ json, pairedItem: { item: i } }));
 }
 
@@ -442,7 +487,7 @@ export async function runCreateBatch(
 		const result = await runBatch({
 			count: jobs.length,
 			create: async (job) => await postCreate(ctx, jobs[job].family, jobs[job].body, jobs[job].i),
-			fetch: async (job, id) => await fetchTask(ctx, jobs[job].family, id, jobs[job].i),
+			fetch: async (job, id) => await fetchTask(ctx, id, jobs[job].i),
 			isPendingLimit: (error) => error instanceof PendingLimitError,
 			stopOnError: !continueOnFail,
 			// The timeout is one deadline for the whole batch, so it is read from the first item.
@@ -488,12 +533,12 @@ export async function runCreateBatch(
 			if (outcome.kind === 'error' || outcome.kind === 'notStarted') throw outcome.error;
 			if (outcome.kind === 'timeout') {
 				if (settings.returnTaskOnTimeout && outcome.error.lastTask) {
-					results[i] = one(normalizeTask(outcome.error.lastTask, family.value, family.output), i);
+					results[i] = one(normalizeFor(outcome.error.lastTask, family), i);
 					continue;
 				}
 				throw outcome.error;
 			}
-			const task = normalizeTask(outcome.task, family.value, family.output);
+			const task = normalizeFor(outcome.task, family);
 			if (task.status !== 'SUCCEEDED') {
 				if (settings.failOnTaskError) throw taskEndedError(ctx, task, i);
 				results[i] = one(task, i);

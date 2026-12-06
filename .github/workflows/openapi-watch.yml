@@ -1,4 +1,4 @@
-# Weekly check: has Meshy's live OpenAPI spec changed since we vendored it?
+# Weekly check: has the live Meshy API v2 OpenAPI spec changed since we vendored it?
 # If so, open (or update) an issue with the diff so someone can regenerate.
 name: OpenAPI change detector
 
@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Fetch the live spec
-        run: curl -fsSL https://docs.meshy.ai/openapi.yaml -o /tmp/openapi.yaml
+        run: curl -fsSL https://docs.meshy.ai/api/v2/openapi.yaml -o /tmp/openapi.yaml
 
       - name: Compare with the vendored copy
         id: diff
@@ -36,7 +36,7 @@ jobs:
         run: |
           title="Meshy OpenAPI spec changed"
           {
-            echo "The live spec at https://docs.meshy.ai/openapi.yaml differs from docs/vendor/openapi.yaml."
+            echo "The live Meshy API v2 spec at https://docs.meshy.ai/api/v2/openapi.yaml differs from docs/vendor/openapi.yaml."
             echo
             echo "To update: copy the new spec into docs/vendor/openapi.yaml, run \`npm run generate\`, review, and commit."
             echo
