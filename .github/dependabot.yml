@@ -7,6 +7,11 @@ updates:
       day: "monday"
       time: "06:00"
     open-pull-requests-limit: 5
+    # TypeScript 7 crashes @typescript-eslint inside @n8n/node-cli, so the build cannot
+    # pass. Remove this when the n8n lint toolchain supports TypeScript 7.
+    ignore:
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
     groups:
       minor-and-patch:
         patterns: ["*"]
