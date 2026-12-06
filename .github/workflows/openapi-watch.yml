@@ -15,7 +15,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Fetch the live spec
         run: curl -fsSL https://docs.meshy.ai/api/v2/openapi.yaml -o /tmp/openapi.yaml
