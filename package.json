@@ -57,7 +57,7 @@
 		"eslint": "9.32.0",
 		"prettier": "3.6.2",
 		"release-it": "^21.1.0",
-		"title-case": "^3.0.3",
+		"title-case": "^4.3.2",
 		"tsx": "^4.23.15",
 		"typescript": "5.9.2",
 		"vitest": "^3.2.7",
