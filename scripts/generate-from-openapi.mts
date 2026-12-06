@@ -84,8 +84,17 @@ const WORDS: Record<string, string> = {
 	a: 'A',
 };
 
+/**
+ * title-case 4 stopped capitalising a word after a hyphen or digit ("Meshy-7.1" became
+ * "meshy-7.1"), so capitalise the first letter to keep the labels as they were.
+ */
+function displayTitle(value: string): string {
+	const titled = titleCase(value);
+	return titled.charAt(0).toUpperCase() + titled.slice(1);
+}
+
 function displayName(api: string): string {
-	return titleCase(rawDisplayName(api));
+	return displayTitle(rawDisplayName(api));
 }
 
 function rawDisplayName(api: string): string {
@@ -160,7 +169,7 @@ const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompar
 function enumOptions(values: Array<string | number>) {
 	return values
 		.filter((v) => v !== null)
-		.map((v) => ({ name: titleCase(String(v)), value: v }))
+		.map((v) => ({ name: displayTitle(String(v)), value: v }))
 		.sort(byName);
 }
 
