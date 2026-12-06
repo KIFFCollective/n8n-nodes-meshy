@@ -1,0 +1,26 @@
+# Editor defaults for every contributor. https://editorconfig.org
+# UTF-8, LF, one final newline and a two-space indent, except where noted.
+
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+
+# Two trailing spaces are a line break in Markdown, so keep them.
+[*.md]
+trim_trailing_whitespace = false
+
+# Tabs where the language expects them.
+[*.go]
+indent_style = tab
+[Makefile]
+indent_style = tab
+
+# Java convention.
+[*.java]
+indent_size = 4
