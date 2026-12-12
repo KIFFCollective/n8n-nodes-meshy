@@ -34,7 +34,14 @@ describe('Meshy node description', () => {
 			);
 			const values = (op?.options as Array<{ value: string }>).map((o) => o.value);
 			expect(values).toEqual(
-				expect.arrayContaining(['create', 'get', 'getAll', 'cancel', 'download', 'wait']),
+				expect.arrayContaining([
+					'create',
+					'get',
+					'getAll',
+					'cancel',
+					...(family.value === 'riggingCheck' ? [] : ['download']),
+					'wait',
+				]),
 			);
 		});
 

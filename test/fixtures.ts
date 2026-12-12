@@ -114,6 +114,7 @@ export const FIXTURE_NAMES: Record<string, string> = {
 	resize: 'resize',
 	uvUnwrap: 'uv-unwrap',
 	rigging: 'rigging',
+	riggingCheck: 'rigging-check',
 	animation: 'animations',
 	textToImage: 'text-to-image',
 	imageToImage: 'image-to-image',

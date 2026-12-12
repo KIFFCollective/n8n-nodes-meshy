@@ -3,15 +3,7 @@
 
 import type { INodeProperties } from 'n8n-workflow';
 
-export type BodyFieldKind =
-	| 'string'
-	| 'number'
-	| 'boolean'
-	| 'options'
-	| 'multiOptions'
-	| 'stringList'
-	| 'numberList'
-	| 'object';
+export type BodyFieldKind = 'string' | 'number' | 'boolean' | 'options' | 'multiOptions' | 'stringList' | 'numberList' | 'object';
 
 export interface BodyField {
 	/** n8n parameter name */
@@ -26,3801 +18,3865 @@ export interface BodyField {
 }
 
 export const createFields: Record<string, INodeProperties[]> = {
-	textTo3d: [
+	"textTo3d": [
 		{
-			displayName: 'Texture Model',
-			name: 'textureModel',
-			type: 'options',
-			default: 'meshy-7',
-			description:
-				'Model that paints the textures. Meshy needs one for a textured model, and ignores it when Should Texture is off.',
-			options: [
+			"displayName": "Texture Model",
+			"name": "textureModel",
+			"type": "options",
+			"default": "meshy-7",
+			"description": "Model that paints the textures. Meshy needs one for a textured model, and ignores it when Should Texture is off.",
+			"options": [
 				{
-					name: 'Meshy-6-Lite',
-					value: 'meshy-6-lite',
+					"name": "Meshy-6-Lite",
+					"value": "meshy-6-lite"
 				},
 				{
-					name: 'Meshy-7',
-					value: 'meshy-7',
+					"name": "Meshy-7",
+					"value": "meshy-7"
 				},
 				{
-					name: 'Meshy-N1',
-					value: 'meshy-n1',
-				},
+					"name": "Meshy-N1",
+					"value": "meshy-n1"
+				}
 			],
-			displayOptions: {
-				show: {
-					resource: ['textTo3d'],
-					operation: ['create'],
-					mode: ['oneCall'],
-				},
-			},
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"textTo3d"
+					],
+					"operation": [
+						"create"
+					],
+					"mode": [
+						"oneCall"
+					]
+				}
+			}
 		},
 		{
-			displayName: 'Prompt',
-			name: 'prompt',
-			type: 'string',
-			default: '',
-			description:
-				"What to make, up to 800 characters. Required for one-call and preview tasks. A refine ignores it and uses its preview's prompt.",
-			typeOptions: {
-				rows: 3,
+			"displayName": "Prompt",
+			"name": "prompt",
+			"type": "string",
+			"default": "",
+			"description": "What to make, up to 800 characters. Required for one-call and preview tasks. A refine ignores it and uses its preview's prompt.",
+			"typeOptions": {
+				"rows": 3
 			},
-			required: true,
-			displayOptions: {
-				show: {
-					resource: ['textTo3d'],
-					operation: ['create'],
-					mode: ['oneCall', 'preview'],
-				},
-			},
+			"required": true,
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"textTo3d"
+					],
+					"operation": [
+						"create"
+					],
+					"mode": [
+						"oneCall",
+						"preview"
+					]
+				}
+			}
 		},
 		{
-			displayName: 'Preview Task ID',
-			name: 'previewTaskId',
-			type: 'string',
-			default: '',
-			description: 'ID of the succeeded preview task to texture',
-			required: true,
-			displayOptions: {
-				show: {
-					resource: ['textTo3d'],
-					operation: ['create'],
-					mode: ['refine'],
-				},
-			},
+			"displayName": "Preview Task ID",
+			"name": "previewTaskId",
+			"type": "string",
+			"default": "",
+			"description": "ID of the succeeded preview task to texture",
+			"required": true,
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"textTo3d"
+					],
+					"operation": [
+						"create"
+					],
+					"mode": [
+						"refine"
+					]
+				}
+			}
 		},
 		{
-			displayName: 'AI Model',
-			name: 'aiModel',
-			type: 'options',
-			default: 'latest',
-			description:
-				'Model to use. Model names change often, so pick Custom to type any name Meshy accepts. See https://docs.meshy.ai/api/v2/models.',
-			options: [
+			"displayName": "AI Model",
+			"name": "aiModel",
+			"type": "options",
+			"default": "latest",
+			"description": "Model to use. Model names change often, so pick Custom to type any name Meshy accepts. See https://docs.meshy.ai/api/v2/models.",
+			"options": [
 				{
-					name: 'Custom',
-					value: '__custom',
+					"name": "Custom",
+					"value": "__custom"
 				},
 				{
-					name: 'Latest',
-					value: 'latest',
+					"name": "Latest",
+					"value": "latest"
 				},
 				{
-					name: 'Meshy-6',
-					value: 'meshy-6',
+					"name": "Meshy-6",
+					"value": "meshy-6"
 				},
 				{
-					name: 'Meshy-6-Lite',
-					value: 'meshy-6-lite',
+					"name": "Meshy-6-Lite",
+					"value": "meshy-6-lite"
 				},
 				{
-					name: 'Meshy-7.1',
-					value: 'meshy-7.1',
+					"name": "Meshy-7.1",
+					"value": "meshy-7.1"
 				},
 				{
-					name: 'Meshy-Smart-Topology-Latest',
-					value: 'meshy-smart-topology-latest',
+					"name": "Meshy-Smart-Topology-Latest",
+					"value": "meshy-smart-topology-latest"
 				},
 				{
-					name: 'Meshy-Standard-Latest',
-					value: 'meshy-standard-latest',
+					"name": "Meshy-Standard-Latest",
+					"value": "meshy-standard-latest"
 				},
 				{
-					name: 'Meshy-T2',
-					value: 'meshy-t2',
+					"name": "Meshy-T2",
+					"value": "meshy-t2"
 				},
 				{
-					name: 'Meshy-t2.5',
-					value: 'meshy-t2.5',
-				},
+					"name": "Meshy-t2.5",
+					"value": "meshy-t2.5"
+				}
 			],
-			displayOptions: {
-				show: {
-					resource: ['textTo3d'],
-					operation: ['create'],
-				},
-			},
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"textTo3d"
+					],
+					"operation": [
+						"create"
+					]
+				}
+			}
 		},
 		{
-			displayName: 'Custom AI Model',
-			name: 'customAiModel',
-			type: 'string',
-			required: true,
-			default: '',
-			placeholder: 'e.g. meshy-7.1',
-			description: 'Any model name Meshy accepts',
-			displayOptions: {
-				show: {
-					resource: ['textTo3d'],
-					operation: ['create'],
-					aiModel: ['__custom'],
-				},
-			},
+			"displayName": "Custom AI Model",
+			"name": "customAiModel",
+			"type": "string",
+			"required": true,
+			"default": "",
+			"placeholder": "e.g. meshy-7.1",
+			"description": "Any model name Meshy accepts",
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"textTo3d"
+					],
+					"operation": [
+						"create"
+					],
+					"aiModel": [
+						"__custom"
+					]
+				}
+			}
 		},
 		{
-			displayName: 'Additional Fields',
-			name: 'additionalFields',
-			type: 'collection',
-			placeholder: 'Add Field',
-			default: {},
-			displayOptions: {
-				show: {
-					resource: ['textTo3d'],
-					operation: ['create'],
-				},
+			"displayName": "Additional Fields",
+			"name": "additionalFields",
+			"type": "collection",
+			"placeholder": "Add Field",
+			"default": {},
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"textTo3d"
+					],
+					"operation": [
+						"create"
+					]
+				}
 			},
-			options: [
+			"options": [
 				{
-					displayName: 'Alpha Thumbnail',
-					name: 'alphaThumbnail',
-					type: 'boolean',
-					default: false,
-					description: 'Whether to also make a preview image with a transparent background',
+					"displayName": "Alpha Thumbnail",
+					"name": "alphaThumbnail",
+					"type": "boolean",
+					"default": false,
+					"description": "Whether to also make a preview image with a transparent background"
 				},
 				{
-					displayName: 'Auto Size',
-					name: 'autoSize',
-					type: 'boolean',
-					default: false,
-					description:
-						"Whether to estimate the object's real-world height and scale the model to it",
+					"displayName": "Auto Size",
+					"name": "autoSize",
+					"type": "boolean",
+					"default": false,
+					"description": "Whether to estimate the object's real-world height and scale the model to it"
 				},
 				{
-					displayName: 'Decimation Mode',
-					name: 'decimationMode',
-					type: 'options',
-					default: 1,
-					description:
-						'Adaptive face count for the remesh, from `1` (ultra) to `4` (low). Replaces `target_polycount` when set. One-call and preview tasks only. Ignored with Smart Topology.',
-					options: [
+					"displayName": "Decimation Mode",
+					"name": "decimationMode",
+					"type": "options",
+					"default": 1,
+					"description": "Adaptive face count for the remesh, from `1` (ultra) to `4` (low). Replaces `target_polycount` when set. One-call and preview tasks only. Ignored with Smart Topology.",
+					"options": [
 						{
-							name: '1',
-							value: 1,
+							"name": "1",
+							"value": 1
 						},
 						{
-							name: '2',
-							value: 2,
+							"name": "2",
+							"value": 2
 						},
 						{
-							name: '3',
-							value: 3,
+							"name": "3",
+							"value": 3
 						},
 						{
-							name: '4',
-							value: 4,
+							"name": "4",
+							"value": 4
+						}
+					]
+				},
+				{
+					"displayName": "Enable PBR",
+					"name": "enablePbr",
+					"type": "boolean",
+					"default": false,
+					"description": "Whether to also generate metallic, roughness, and normal maps. Refine and textured one-call tasks."
+				},
+				{
+					"displayName": "Geometry Resolution",
+					"name": "geometryResolution",
+					"type": "options",
+					"default": "standard",
+					"description": "Geometry detail. `2k` adds the Ultra pass, and `4k` adds a super-resolution pass after it. Both need `meshy-7.1` or `latest`; another model returns `400`. One-call and preview tasks only: a refine returns `400` for any value, `standard` included.",
+					"options": [
+						{
+							"name": "2k",
+							"value": "2k"
 						},
+						{
+							"name": "4k",
+							"value": "4k"
+						},
+						{
+							"name": "Standard",
+							"value": "standard"
+						}
+					]
+				},
+				{
+					"displayName": "Moderation",
+					"name": "moderation",
+					"type": "boolean",
+					"default": false,
+					"description": "Whether to screen `prompt`, `texture_prompt`, and `texture_image_url` for harmful content before generating. Flagged input returns `400`."
+				},
+				{
+					"displayName": "Origin At",
+					"name": "originAt",
+					"type": "options",
+					"default": "bottom",
+					"description": "Where the origin goes when `auto_size` is `true`",
+					"options": [
+						{
+							"name": "Bottom",
+							"value": "bottom"
+						},
+						{
+							"name": "Center",
+							"value": "center"
+						}
+					]
+				},
+				{
+					"displayName": "Pose Mode",
+					"name": "poseMode",
+					"type": "options",
+					"default": "a-pose",
+					"description": "Generate a character in a pose. Leave it out for no pose. One-call and preview tasks only.",
+					"options": [
+						{
+							"name": "A-Pose",
+							"value": "a-pose"
+						},
+						{
+							"name": "T-Pose",
+							"value": "t-pose"
+						}
+					]
+				},
+				{
+					"displayName": "Remove Lighting",
+					"name": "removeLighting",
+					"type": "boolean",
+					"default": true,
+					"description": "Whether to remove highlights and shadows from the base color texture. Applies to `meshy-6`, is ignored with Meshy 7 (`latest`, `meshy-7.1`) and Smart Topology models, and returns `400` with `meshy-6-lite` for any value. Refine and textured one-call tasks."
+				},
+				{
+					"displayName": "Should Remesh",
+					"name": "shouldRemesh",
+					"type": "boolean",
+					"default": false,
+					"description": "Whether to whether to remesh the mesh after generation. Defaults to `true` for `meshy-6-lite` and `false` for every other model. `topology` and `decimation_mode` apply only when the remesh runs. One-call and preview tasks only. Ignored with Smart Topology."
+				},
+				{
+					"displayName": "Should Texture",
+					"name": "shouldTexture",
+					"type": "boolean",
+					"default": true,
+					"description": "Whether to one-call tasks: `true` for a textured model, `false` for the mesh only. With `false`, `texture_model` and the other texture fields are ignored. Ignored with `mode`."
+				},
+				{
+					"displayName": "Target Formats",
+					"name": "targetFormats",
+					"type": "multiOptions",
+					"default": [
+						"glb",
+						"obj",
+						"fbx",
+						"stl",
+						"usdz"
 					],
+					"description": "The files to produce. Unlike other v2 endpoints, Text to 3D produces every format but `3mf` by default, and doesn't apply the 150 mm print cap: STL files keep the model's size, and a `3mf` file is scaled to 75 mm tall.",
+					"options": [
+						{
+							"name": "3mf",
+							"value": "3mf"
+						},
+						{
+							"name": "Fbx",
+							"value": "fbx"
+						},
+						{
+							"name": "Glb",
+							"value": "glb"
+						},
+						{
+							"name": "Obj",
+							"value": "obj"
+						},
+						{
+							"name": "Stl",
+							"value": "stl"
+						},
+						{
+							"name": "Usdz",
+							"value": "usdz"
+						}
+					]
 				},
 				{
-					displayName: 'Enable PBR',
-					name: 'enablePbr',
-					type: 'boolean',
-					default: false,
-					description:
-						'Whether to also generate metallic, roughness, and normal maps. Refine and textured one-call tasks.',
+					"displayName": "Target Polycount",
+					"name": "targetPolycount",
+					"type": "number",
+					"default": 100,
+					"description": "Target face count. With a remesh: 100 to 300,000, default 30,000. With `meshy-t2.5` or `meshy-smart-topology-latest`: 100 to 30,000, default 15,000. With `meshy-t2`: 100 to 15,000, default 4,000. A value out of the model's range returns `400`. One-call and preview tasks only.",
+					"typeOptions": {
+						"minValue": 100,
+						"maxValue": 300000
+					}
 				},
 				{
-					displayName: 'Geometry Resolution',
-					name: 'geometryResolution',
-					type: 'options',
-					default: 'standard',
-					description:
-						'Geometry detail. `2k` adds the Ultra pass, and `4k` adds a super-resolution pass after it. Both need `meshy-7.1` or `latest`; another model returns `400`. One-call and preview tasks only: a refine returns `400` for any value, `standard` included.',
-					options: [
-						{
-							name: '2k',
-							value: '2k',
-						},
-						{
-							name: '4k',
-							value: '4k',
-						},
-						{
-							name: 'Standard',
-							value: 'standard',
-						},
-					],
+					"displayName": "Texture Image URL",
+					"name": "textureImageUrl",
+					"type": "string",
+					"default": "",
+					"description": "An image that guides the texture, as a public URL or a data URI (`data:image/png;base64,...`). JPEG, PNG or WebP, up to 20 MB and at least 32 pixels on each side and at most 178,956,970 pixels (width x height). Refine and textured one-call tasks. Send it or `texture_prompt`, not both: both returns `400`."
 				},
 				{
-					displayName: 'Moderation',
-					name: 'moderation',
-					type: 'boolean',
-					default: false,
-					description:
-						'Whether to screen `prompt`, `texture_prompt`, and `texture_image_url` for harmful content before generating. Flagged input returns `400`.',
+					"displayName": "Texture Prompt",
+					"name": "texturePrompt",
+					"type": "string",
+					"default": "",
+					"description": "Text that guides the texture, up to 800 characters. Refine and textured one-call tasks. Send it or `texture_image_url`, not both: both returns `400`.",
+					"typeOptions": {
+						"rows": 3
+					}
 				},
 				{
-					displayName: 'Origin At',
-					name: 'originAt',
-					type: 'options',
-					default: 'bottom',
-					description: 'Where the origin goes when `auto_size` is `true`',
-					options: [
+					"displayName": "Texture Resolution",
+					"name": "textureResolution",
+					"type": "options",
+					"default": "2k",
+					"description": "Base color texture size. `4k` and `8k` aren't available with `meshy-6-lite` (`400`). `8k` on a `quad` mesh that wasn't remeshed returns `400`. Refine and textured one-call tasks; a preview returns `400` for any value.",
+					"options": [
 						{
-							name: 'Bottom',
-							value: 'bottom',
+							"name": "2k",
+							"value": "2k"
 						},
 						{
-							name: 'Center',
-							value: 'center',
+							"name": "4k",
+							"value": "4k"
 						},
-					],
+						{
+							"name": "8k",
+							"value": "8k"
+						}
+					]
 				},
 				{
-					displayName: 'Pose Mode',
-					name: 'poseMode',
-					type: 'options',
-					default: 'a-pose',
-					description:
-						'Generate a character in a pose. Leave it out for no pose. One-call and preview tasks only.',
-					options: [
+					"displayName": "Thumbnail Resolution",
+					"name": "thumbnailResolution",
+					"type": "options",
+					"default": 512,
+					"description": "The width and height, in pixels, of the task's preview images: `512` or `1024`. It applies to `output.thumbnail_url` and to any optional preview you request. Any other value returns `400`.",
+					"options": [
 						{
-							name: 'A-Pose',
-							value: 'a-pose',
+							"name": "1024",
+							"value": 1024
 						},
 						{
-							name: 'T-Pose',
-							value: 't-pose',
-						},
-					],
+							"name": "512",
+							"value": 512
+						}
+					]
 				},
 				{
-					displayName: 'Remove Lighting',
-					name: 'removeLighting',
-					type: 'boolean',
-					default: true,
-					description:
-						'Whether to remove highlights and shadows from the base color texture. Applies to `meshy-6`, is ignored with Meshy 7 (`latest`, `meshy-7.1`) and Smart Topology models, and returns `400` with `meshy-6-lite` for any value. Refine and textured one-call tasks.',
-				},
-				{
-					displayName: 'Should Remesh',
-					name: 'shouldRemesh',
-					type: 'boolean',
-					default: false,
-					description:
-						'Whether to whether to remesh the mesh after generation. Defaults to `true` for `meshy-6-lite` and `false` for every other model. `topology` and `decimation_mode` apply only when the remesh runs. One-call and preview tasks only. Ignored with Smart Topology.',
-				},
-				{
-					displayName: 'Should Texture',
-					name: 'shouldTexture',
-					type: 'boolean',
-					default: true,
-					description:
-						'Whether to one-call tasks: `true` for a textured model, `false` for the mesh only. With `false`, `texture_model` and the other texture fields are ignored. Ignored with `mode`.',
-				},
-				{
-					displayName: 'Target Formats',
-					name: 'targetFormats',
-					type: 'multiOptions',
-					default: ['glb', 'obj', 'fbx', 'stl', 'usdz'],
-					description:
-						"The files to produce. Unlike other v2 endpoints, Text to 3D produces every format but `3mf` by default, and doesn't apply the 150 mm print cap: STL files keep the model's size, and a `3mf` file is scaled to 75 mm tall.",
-					options: [
+					"displayName": "Topology",
+					"name": "topology",
+					"type": "options",
+					"default": "triangle",
+					"description": "The remesh's faces: `triangle` or `quad`. Smart Topology makes triangles only, so `quad` with a Smart Topology model returns `400`. One-call and preview tasks only.",
+					"options": [
 						{
-							name: '3mf',
-							value: '3mf',
+							"name": "Quad",
+							"value": "quad"
 						},
 						{
-							name: 'Fbx',
-							value: 'fbx',
-						},
-						{
-							name: 'Glb',
-							value: 'glb',
-						},
-						{
-							name: 'Obj',
-							value: 'obj',
-						},
-						{
-							name: 'Stl',
-							value: 'stl',
-						},
-						{
-							name: 'Usdz',
-							value: 'usdz',
-						},
-					],
-				},
-				{
-					displayName: 'Target Polycount',
-					name: 'targetPolycount',
-					type: 'number',
-					default: 100,
-					description:
-						"Target face count. With a remesh: 100 to 300,000, default 30,000. With `meshy-t2.5` or `meshy-smart-topology-latest`: 100 to 30,000, default 15,000. With `meshy-t2`: 100 to 15,000, default 4,000. A value out of the model's range returns `400`. One-call and preview tasks only.",
-					typeOptions: {
-						minValue: 100,
-						maxValue: 300000,
-					},
-				},
-				{
-					displayName: 'Texture Image URL',
-					name: 'textureImageUrl',
-					type: 'string',
-					default: '',
-					description:
-						'An image that guides the texture, as a public URL or a data URI (`data:image/png;base64,...`). JPEG, PNG or WebP, up to 20 MB and at least 32 pixels on each side and at most 178,956,970 pixels (width x height). Refine and textured one-call tasks. Send it or `texture_prompt`, not both: both returns `400`.',
-				},
-				{
-					displayName: 'Texture Prompt',
-					name: 'texturePrompt',
-					type: 'string',
-					default: '',
-					description:
-						'Text that guides the texture, up to 800 characters. Refine and textured one-call tasks. Send it or `texture_image_url`, not both: both returns `400`.',
-					typeOptions: {
-						rows: 3,
-					},
-				},
-				{
-					displayName: 'Texture Resolution',
-					name: 'textureResolution',
-					type: 'options',
-					default: '2k',
-					description:
-						"Base color texture size. `4k` and `8k` aren't available with `meshy-6-lite` (`400`). `8k` on a `quad` mesh that wasn't remeshed returns `400`. Refine and textured one-call tasks; a preview returns `400` for any value.",
-					options: [
-						{
-							name: '2k',
-							value: '2k',
-						},
-						{
-							name: '4k',
-							value: '4k',
-						},
-						{
-							name: '8k',
-							value: '8k',
-						},
-					],
-				},
-				{
-					displayName: 'Thumbnail Resolution',
-					name: 'thumbnailResolution',
-					type: 'options',
-					default: 512,
-					description:
-						"The width and height, in pixels, of the task's preview images: `512` or `1024`. It applies to `output.thumbnail_url` and to any optional preview you request. Any other value returns `400`.",
-					options: [
-						{
-							name: '1024',
-							value: 1024,
-						},
-						{
-							name: '512',
-							value: 512,
-						},
-					],
-				},
-				{
-					displayName: 'Topology',
-					name: 'topology',
-					type: 'options',
-					default: 'triangle',
-					description:
-						"The remesh's faces: `triangle` or `quad`. Smart Topology makes triangles only, so `quad` with a Smart Topology model returns `400`. One-call and preview tasks only.",
-					options: [
-						{
-							name: 'Quad',
-							value: 'quad',
-						},
-						{
-							name: 'Triangle',
-							value: 'triangle',
-						},
-					],
-				},
-			],
-		},
+							"name": "Triangle",
+							"value": "triangle"
+						}
+					]
+				}
+			]
+		}
 	],
-	imageTo3d: [
+	"imageTo3d": [
 		{
-			displayName: 'AI Model',
-			name: 'aiModel',
-			type: 'options',
-			default: 'latest',
-			description:
-				'Model to use. Model names change often, so pick Custom to type any name Meshy accepts. See https://docs.meshy.ai/api/v2/models.',
-			options: [
+			"displayName": "AI Model",
+			"name": "aiModel",
+			"type": "options",
+			"default": "latest",
+			"description": "Model to use. Model names change often, so pick Custom to type any name Meshy accepts. See https://docs.meshy.ai/api/v2/models.",
+			"options": [
 				{
-					name: 'Custom',
-					value: '__custom',
+					"name": "Custom",
+					"value": "__custom"
 				},
 				{
-					name: 'Latest',
-					value: 'latest',
+					"name": "Latest",
+					"value": "latest"
 				},
 				{
-					name: 'Meshy-6',
-					value: 'meshy-6',
+					"name": "Meshy-6",
+					"value": "meshy-6"
 				},
 				{
-					name: 'Meshy-6-Lite',
-					value: 'meshy-6-lite',
+					"name": "Meshy-6-Lite",
+					"value": "meshy-6-lite"
 				},
 				{
-					name: 'Meshy-7.1',
-					value: 'meshy-7.1',
+					"name": "Meshy-7.1",
+					"value": "meshy-7.1"
 				},
 				{
-					name: 'Meshy-Smart-Topology-Latest',
-					value: 'meshy-smart-topology-latest',
+					"name": "Meshy-Smart-Topology-Latest",
+					"value": "meshy-smart-topology-latest"
 				},
 				{
-					name: 'Meshy-Standard-Latest',
-					value: 'meshy-standard-latest',
+					"name": "Meshy-Standard-Latest",
+					"value": "meshy-standard-latest"
 				},
 				{
-					name: 'Meshy-T2',
-					value: 'meshy-t2',
+					"name": "Meshy-T2",
+					"value": "meshy-t2"
 				},
 				{
-					name: 'Meshy-t2.5',
-					value: 'meshy-t2.5',
-				},
+					"name": "Meshy-t2.5",
+					"value": "meshy-t2.5"
+				}
 			],
-			displayOptions: {
-				show: {
-					resource: ['imageTo3d'],
-					operation: ['create'],
-				},
-			},
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"imageTo3d"
+					],
+					"operation": [
+						"create"
+					]
+				}
+			}
 		},
 		{
-			displayName: 'Custom AI Model',
-			name: 'customAiModel',
-			type: 'string',
-			required: true,
-			default: '',
-			placeholder: 'e.g. meshy-7.1',
-			description: 'Any model name Meshy accepts',
-			displayOptions: {
-				show: {
-					resource: ['imageTo3d'],
-					operation: ['create'],
-					aiModel: ['__custom'],
-				},
-			},
+			"displayName": "Custom AI Model",
+			"name": "customAiModel",
+			"type": "string",
+			"required": true,
+			"default": "",
+			"placeholder": "e.g. meshy-7.1",
+			"description": "Any model name Meshy accepts",
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"imageTo3d"
+					],
+					"operation": [
+						"create"
+					],
+					"aiModel": [
+						"__custom"
+					]
+				}
+			}
 		},
 		{
-			displayName: 'Texture Model',
-			name: 'textureModel',
-			type: 'options',
-			default: 'meshy-7',
-			description:
-				'Model that paints the textures. Meshy needs one for a textured model, and ignores it when Should Texture is off.',
-			options: [
+			"displayName": "Texture Model",
+			"name": "textureModel",
+			"type": "options",
+			"default": "meshy-7",
+			"description": "Model that paints the textures. Meshy needs one for a textured model, and ignores it when Should Texture is off.",
+			"options": [
 				{
-					name: 'Meshy-6-Lite',
-					value: 'meshy-6-lite',
+					"name": "Meshy-6-Lite",
+					"value": "meshy-6-lite"
 				},
 				{
-					name: 'Meshy-7',
-					value: 'meshy-7',
+					"name": "Meshy-7",
+					"value": "meshy-7"
 				},
 				{
-					name: 'Meshy-N1',
-					value: 'meshy-n1',
-				},
+					"name": "Meshy-N1",
+					"value": "meshy-n1"
+				}
 			],
-			displayOptions: {
-				show: {
-					resource: ['imageTo3d'],
-					operation: ['create'],
-				},
-			},
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"imageTo3d"
+					],
+					"operation": [
+						"create"
+					]
+				}
+			}
 		},
 		{
-			displayName: 'Additional Fields',
-			name: 'additionalFields',
-			type: 'collection',
-			placeholder: 'Add Field',
-			default: {},
-			displayOptions: {
-				show: {
-					resource: ['imageTo3d'],
-					operation: ['create'],
-				},
+			"displayName": "Additional Fields",
+			"name": "additionalFields",
+			"type": "collection",
+			"placeholder": "Add Field",
+			"default": {},
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"imageTo3d"
+					],
+					"operation": [
+						"create"
+					]
+				}
 			},
-			options: [
+			"options": [
 				{
-					displayName: 'Auto Polycount',
-					name: 'autoPolycount',
-					type: 'boolean',
-					default: false,
-					description:
-						"Whether to let Meshy choose the face count from the input image, within `meshy-t2.5`'s range. Only with `meshy-t2.5` or `meshy-smart-topology-latest`; any other `ai_model`, or `target_polycount` as well, returns `400` (`parameters_conflict`). Without a recommendation the task uses `meshy-t2.5`'s default face count.",
+					"displayName": "Auto Polycount",
+					"name": "autoPolycount",
+					"type": "boolean",
+					"default": false,
+					"description": "Whether to let Meshy choose the face count from the input image, within `meshy-t2.5`'s range. Only with `meshy-t2.5` or `meshy-smart-topology-latest`; any other `ai_model`, or `target_polycount` as well, returns `400` (`parameters_conflict`). Without a recommendation the task uses `meshy-t2.5`'s default face count."
 				},
 				{
-					displayName: 'Auto Size',
-					name: 'autoSize',
-					type: 'boolean',
-					default: false,
-					description:
-						"Whether to estimate the object's real-world height and scale the model to it",
+					"displayName": "Auto Size",
+					"name": "autoSize",
+					"type": "boolean",
+					"default": false,
+					"description": "Whether to estimate the object's real-world height and scale the model to it"
 				},
 				{
-					displayName: 'Decimation Mode',
-					name: 'decimationMode',
-					type: 'options',
-					default: 1,
-					description:
-						'Adaptive face count, from `1` (ultra) to `4` (low). Replaces `target_polycount` when set. Ignored with Smart Topology models.',
-					options: [
+					"displayName": "Decimation Mode",
+					"name": "decimationMode",
+					"type": "options",
+					"default": 1,
+					"description": "Adaptive face count, from `1` (ultra) to `4` (low). Replaces `target_polycount` when set. Ignored with Smart Topology models.",
+					"options": [
 						{
-							name: '1',
-							value: 1,
+							"name": "1",
+							"value": 1
 						},
 						{
-							name: '2',
-							value: 2,
+							"name": "2",
+							"value": 2
 						},
 						{
-							name: '3',
-							value: 3,
+							"name": "3",
+							"value": 3
 						},
 						{
-							name: '4',
-							value: 4,
+							"name": "4",
+							"value": 4
+						}
+					]
+				},
+				{
+					"displayName": "Enable PBR",
+					"name": "enablePbr",
+					"type": "boolean",
+					"default": false,
+					"description": "Whether to also generate metallic, roughness, and normal maps. `true` with `texture_model: meshy-n1` returns `400`."
+				},
+				{
+					"displayName": "Geometry Resolution",
+					"name": "geometryResolution",
+					"type": "options",
+					"default": "standard",
+					"description": "Geometry detail. `2k` adds the Ultra pass, and `4k` adds a super-resolution pass after it. Both need `meshy-7.1` or `latest`; with another model they return `400`.",
+					"options": [
+						{
+							"name": "2k",
+							"value": "2k"
 						},
+						{
+							"name": "4k",
+							"value": "4k"
+						},
+						{
+							"name": "Standard",
+							"value": "standard"
+						}
+					]
+				},
+				{
+					"displayName": "Image Enhancement",
+					"name": "imageEnhancement",
+					"type": "boolean",
+					"default": true,
+					"description": "Whether to clean up the input image first. Set it to `false` to keep the image exactly as it is. Ignored with `meshy-6-lite` and Smart Topology models."
+				},
+				{
+					"displayName": "Moderation",
+					"name": "moderation",
+					"type": "boolean",
+					"default": false,
+					"description": "Whether to screen the input image, `texture_image_url`, and `texture_prompt` for harmful content before generating. Flagged content returns `400`."
+				},
+				{
+					"displayName": "Multi View Thumbnails",
+					"name": "multiViewThumbnails",
+					"type": "boolean",
+					"default": false,
+					"description": "Whether to also render front, right, back, and left previews, as `output.thumbnail_urls`. Adds about 5 seconds."
+				},
+				{
+					"displayName": "Origin At",
+					"name": "originAt",
+					"type": "options",
+					"default": "bottom",
+					"description": "Where the origin goes when `auto_size` is true",
+					"options": [
+						{
+							"name": "Bottom",
+							"value": "bottom"
+						},
+						{
+							"name": "Center",
+							"value": "center"
+						}
+					]
+				},
+				{
+					"displayName": "Pose Mode",
+					"name": "poseMode",
+					"type": "options",
+					"default": "a-pose",
+					"description": "Generate a character in a pose. Leave it out for no pose.",
+					"options": [
+						{
+							"name": "A-Pose",
+							"value": "a-pose"
+						},
+						{
+							"name": "T-Pose",
+							"value": "t-pose"
+						}
+					]
+				},
+				{
+					"displayName": "Remove Lighting",
+					"name": "removeLighting",
+					"type": "boolean",
+					"default": true,
+					"description": "Whether to remove highlights and shadows from the base color texture. Ignored, because the texture models that `texture_model` takes don't use it."
+				},
+				{
+					"displayName": "Save Pre Remeshed Model",
+					"name": "savePreRemeshedModel",
+					"type": "boolean",
+					"default": false,
+					"description": "Whether to also keep the GLB from before the remesh, as `output.model_urls.pre_remeshed_glb`. Needs `should_remesh: true`. Ignored with Smart Topology models."
+				},
+				{
+					"displayName": "Should Remesh",
+					"name": "shouldRemesh",
+					"type": "boolean",
+					"default": false,
+					"description": "Whether to whether to remesh the model after generation. The default is `true` with `meshy-6-lite` and `false` with every other model. Ignored with Smart Topology models."
+				},
+				{
+					"displayName": "Should Texture",
+					"name": "shouldTexture",
+					"type": "boolean",
+					"default": true,
+					"description": "Whether to whether to generate textures. `false` returns an untextured mesh, and `texture_model` and the other texture fields are ignored."
+				},
+				{
+					"displayName": "Target Formats",
+					"name": "targetFormats",
+					"type": "multiOptions",
+					"default": [
+						"glb"
 					],
+					"description": "The files to produce. Only these formats are generated. Leaving it out, or sending `null` or an empty list, gives `[\"glb\"]`. STL and 3MF files are scaled down to at most 150 mm on the longest side; a smaller model keeps its size.",
+					"options": [
+						{
+							"name": "3mf",
+							"value": "3mf"
+						},
+						{
+							"name": "Fbx",
+							"value": "fbx"
+						},
+						{
+							"name": "Glb",
+							"value": "glb"
+						},
+						{
+							"name": "Obj",
+							"value": "obj"
+						},
+						{
+							"name": "Stl",
+							"value": "stl"
+						},
+						{
+							"name": "Usdz",
+							"value": "usdz"
+						}
+					]
 				},
 				{
-					displayName: 'Enable PBR',
-					name: 'enablePbr',
-					type: 'boolean',
-					default: false,
-					description:
-						'Whether to also generate metallic, roughness, and normal maps. `true` with `texture_model: meshy-n1` returns `400`.',
+					"displayName": "Target Polycount",
+					"name": "targetPolycount",
+					"type": "number",
+					"default": 100,
+					"description": "Target face count. With a remesh: 100 to 300,000, default 30,000. With `meshy-t2.5` or `meshy-smart-topology-latest`: 100 to 30,000, default 15,000. With `meshy-t2`: 100 to 15,000, default 4,000. A value out of the model's range returns `400`.",
+					"typeOptions": {
+						"minValue": 100,
+						"maxValue": 300000
+					}
 				},
 				{
-					displayName: 'Geometry Resolution',
-					name: 'geometryResolution',
-					type: 'options',
-					default: 'standard',
-					description:
-						'Geometry detail. `2k` adds the Ultra pass, and `4k` adds a super-resolution pass after it. Both need `meshy-7.1` or `latest`; with another model they return `400`.',
-					options: [
-						{
-							name: '2k',
-							value: '2k',
-						},
-						{
-							name: '4k',
-							value: '4k',
-						},
-						{
-							name: 'Standard',
-							value: 'standard',
-						},
-					],
+					"displayName": "Texture Image URL",
+					"name": "textureImageUrl",
+					"type": "string",
+					"default": "",
+					"description": "An image that guides the texture, as a public http(s) URL or a data URI, in the same formats and sizes as `image_url`. Used only when `should_texture` is true. With `texture_model` `meshy-n1`, it's the front view to texture from (the input image when you leave it out)."
 				},
 				{
-					displayName: 'Image Enhancement',
-					name: 'imageEnhancement',
-					type: 'boolean',
-					default: true,
-					description:
-						'Whether to clean up the input image first. Set it to `false` to keep the image exactly as it is. Ignored with `meshy-6-lite` and Smart Topology models.',
+					"displayName": "Texture Prompt",
+					"name": "texturePrompt",
+					"type": "string",
+					"default": "",
+					"description": "Text that guides the texture, up to 800 characters. Send either `texture_prompt` or `texture_image_url`, not both: sending both returns `400`. Returns `400` with `texture_model: meshy-n1`.",
+					"typeOptions": {
+						"rows": 3
+					}
 				},
 				{
-					displayName: 'Moderation',
-					name: 'moderation',
-					type: 'boolean',
-					default: false,
-					description:
-						'Whether to screen the input image, `texture_image_url`, and `texture_prompt` for harmful content before generating. Flagged content returns `400`.',
+					"displayName": "Texture Resolution",
+					"name": "textureResolution",
+					"type": "options",
+					"default": "2k",
+					"description": "Base color texture size. `4k` and `8k` need `texture_model: meshy-7`, and return `400` with `meshy-n1` or `meshy-6-lite`. `8k` with `topology: quad` needs `should_remesh: true`, or it returns `400`.",
+					"options": [
+						{
+							"name": "2k",
+							"value": "2k"
+						},
+						{
+							"name": "4k",
+							"value": "4k"
+						},
+						{
+							"name": "8k",
+							"value": "8k"
+						}
+					]
 				},
 				{
-					displayName: 'Multi View Thumbnails',
-					name: 'multiViewThumbnails',
-					type: 'boolean',
-					default: false,
-					description:
-						'Whether to also render front, right, back, and left previews, as `output.thumbnail_urls`. Adds about 5 seconds.',
+					"displayName": "Thumbnail Resolution",
+					"name": "thumbnailResolution",
+					"type": "options",
+					"default": 512,
+					"description": "The width and height, in pixels, of the task's preview images: `512` or `1024`. It applies to `output.thumbnail_url` and to any optional preview you request. Any other value returns `400`.",
+					"options": [
+						{
+							"name": "1024",
+							"value": 1024
+						},
+						{
+							"name": "512",
+							"value": 512
+						}
+					]
 				},
 				{
-					displayName: 'Origin At',
-					name: 'originAt',
-					type: 'options',
-					default: 'bottom',
-					description: 'Where the origin goes when `auto_size` is true',
-					options: [
+					"displayName": "Topology",
+					"name": "topology",
+					"type": "options",
+					"default": "triangle",
+					"description": "Mesh topology of the remeshed model. Smart Topology makes triangles only, so `quad` with a Smart Topology model returns `400`. A `quad` remesh with `texture_model` `meshy-n1` also returns `400`.",
+					"options": [
 						{
-							name: 'Bottom',
-							value: 'bottom',
+							"name": "Quad",
+							"value": "quad"
 						},
 						{
-							name: 'Center',
-							value: 'center',
-						},
-					],
-				},
-				{
-					displayName: 'Pose Mode',
-					name: 'poseMode',
-					type: 'options',
-					default: 'a-pose',
-					description: 'Generate a character in a pose. Leave it out for no pose.',
-					options: [
-						{
-							name: 'A-Pose',
-							value: 'a-pose',
-						},
-						{
-							name: 'T-Pose',
-							value: 't-pose',
-						},
-					],
-				},
-				{
-					displayName: 'Remove Lighting',
-					name: 'removeLighting',
-					type: 'boolean',
-					default: true,
-					description:
-						"Whether to remove highlights and shadows from the base color texture. Ignored, because the texture models that `texture_model` takes don't use it.",
-				},
-				{
-					displayName: 'Save Pre Remeshed Model',
-					name: 'savePreRemeshedModel',
-					type: 'boolean',
-					default: false,
-					description:
-						'Whether to also keep the GLB from before the remesh, as `output.model_urls.pre_remeshed_glb`. Needs `should_remesh: true`. Ignored with Smart Topology models.',
-				},
-				{
-					displayName: 'Should Remesh',
-					name: 'shouldRemesh',
-					type: 'boolean',
-					default: false,
-					description:
-						'Whether to whether to remesh the model after generation. The default is `true` with `meshy-6-lite` and `false` with every other model. Ignored with Smart Topology models.',
-				},
-				{
-					displayName: 'Should Texture',
-					name: 'shouldTexture',
-					type: 'boolean',
-					default: true,
-					description:
-						'Whether to whether to generate textures. `false` returns an untextured mesh, and `texture_model` and the other texture fields are ignored.',
-				},
-				{
-					displayName: 'Target Formats',
-					name: 'targetFormats',
-					type: 'multiOptions',
-					default: ['glb'],
-					description:
-						'The files to produce. Only these formats are generated. Leaving it out, or sending `null` or an empty list, gives `["glb"]`. STL and 3MF files are scaled down to at most 150 mm on the longest side; a smaller model keeps its size.',
-					options: [
-						{
-							name: '3mf',
-							value: '3mf',
-						},
-						{
-							name: 'Fbx',
-							value: 'fbx',
-						},
-						{
-							name: 'Glb',
-							value: 'glb',
-						},
-						{
-							name: 'Obj',
-							value: 'obj',
-						},
-						{
-							name: 'Stl',
-							value: 'stl',
-						},
-						{
-							name: 'Usdz',
-							value: 'usdz',
-						},
-					],
-				},
-				{
-					displayName: 'Target Polycount',
-					name: 'targetPolycount',
-					type: 'number',
-					default: 100,
-					description:
-						"Target face count. With a remesh: 100 to 300,000, default 30,000. With `meshy-t2.5` or `meshy-smart-topology-latest`: 100 to 30,000, default 15,000. With `meshy-t2`: 100 to 15,000, default 4,000. A value out of the model's range returns `400`.",
-					typeOptions: {
-						minValue: 100,
-						maxValue: 300000,
-					},
-				},
-				{
-					displayName: 'Texture Image URL',
-					name: 'textureImageUrl',
-					type: 'string',
-					default: '',
-					description:
-						"An image that guides the texture, as a public http(s) URL or a data URI, in the same formats and sizes as `image_url`. Used only when `should_texture` is true. With `texture_model` `meshy-n1`, it's the front view to texture from (the input image when you leave it out).",
-				},
-				{
-					displayName: 'Texture Prompt',
-					name: 'texturePrompt',
-					type: 'string',
-					default: '',
-					description:
-						'Text that guides the texture, up to 800 characters. Send either `texture_prompt` or `texture_image_url`, not both: sending both returns `400`. Returns `400` with `texture_model: meshy-n1`.',
-					typeOptions: {
-						rows: 3,
-					},
-				},
-				{
-					displayName: 'Texture Resolution',
-					name: 'textureResolution',
-					type: 'options',
-					default: '2k',
-					description:
-						'Base color texture size. `4k` and `8k` need `texture_model: meshy-7`, and return `400` with `meshy-n1` or `meshy-6-lite`. `8k` with `topology: quad` needs `should_remesh: true`, or it returns `400`.',
-					options: [
-						{
-							name: '2k',
-							value: '2k',
-						},
-						{
-							name: '4k',
-							value: '4k',
-						},
-						{
-							name: '8k',
-							value: '8k',
-						},
-					],
-				},
-				{
-					displayName: 'Thumbnail Resolution',
-					name: 'thumbnailResolution',
-					type: 'options',
-					default: 512,
-					description:
-						"The width and height, in pixels, of the task's preview images: `512` or `1024`. It applies to `output.thumbnail_url` and to any optional preview you request. Any other value returns `400`.",
-					options: [
-						{
-							name: '1024',
-							value: 1024,
-						},
-						{
-							name: '512',
-							value: 512,
-						},
-					],
-				},
-				{
-					displayName: 'Topology',
-					name: 'topology',
-					type: 'options',
-					default: 'triangle',
-					description:
-						'Mesh topology of the remeshed model. Smart Topology makes triangles only, so `quad` with a Smart Topology model returns `400`. A `quad` remesh with `texture_model` `meshy-n1` also returns `400`.',
-					options: [
-						{
-							name: 'Quad',
-							value: 'quad',
-						},
-						{
-							name: 'Triangle',
-							value: 'triangle',
-						},
-					],
-				},
-			],
-		},
+							"name": "Triangle",
+							"value": "triangle"
+						}
+					]
+				}
+			]
+		}
 	],
-	multiImageTo3d: [
+	"multiImageTo3d": [
 		{
-			displayName: 'AI Model',
-			name: 'aiModel',
-			type: 'options',
-			default: 'latest',
-			description:
-				'Model to use. Model names change often, so pick Custom to type any name Meshy accepts. See https://docs.meshy.ai/api/v2/models.',
-			options: [
+			"displayName": "AI Model",
+			"name": "aiModel",
+			"type": "options",
+			"default": "latest",
+			"description": "Model to use. Model names change often, so pick Custom to type any name Meshy accepts. See https://docs.meshy.ai/api/v2/models.",
+			"options": [
 				{
-					name: 'Custom',
-					value: '__custom',
+					"name": "Custom",
+					"value": "__custom"
 				},
 				{
-					name: 'Latest',
-					value: 'latest',
+					"name": "Latest",
+					"value": "latest"
 				},
 				{
-					name: 'Meshy-6',
-					value: 'meshy-6',
+					"name": "Meshy-6",
+					"value": "meshy-6"
 				},
 				{
-					name: 'Meshy-6-Lite',
-					value: 'meshy-6-lite',
+					"name": "Meshy-6-Lite",
+					"value": "meshy-6-lite"
 				},
 				{
-					name: 'Meshy-7.1',
-					value: 'meshy-7.1',
+					"name": "Meshy-7.1",
+					"value": "meshy-7.1"
 				},
 				{
-					name: 'Meshy-Standard-Latest',
-					value: 'meshy-standard-latest',
-				},
+					"name": "Meshy-Standard-Latest",
+					"value": "meshy-standard-latest"
+				}
 			],
-			displayOptions: {
-				show: {
-					resource: ['multiImageTo3d'],
-					operation: ['create'],
-				},
-			},
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"multiImageTo3d"
+					],
+					"operation": [
+						"create"
+					]
+				}
+			}
 		},
 		{
-			displayName: 'Custom AI Model',
-			name: 'customAiModel',
-			type: 'string',
-			required: true,
-			default: '',
-			placeholder: 'e.g. meshy-7.1',
-			description: 'Any model name Meshy accepts',
-			displayOptions: {
-				show: {
-					resource: ['multiImageTo3d'],
-					operation: ['create'],
-					aiModel: ['__custom'],
-				},
-			},
+			"displayName": "Custom AI Model",
+			"name": "customAiModel",
+			"type": "string",
+			"required": true,
+			"default": "",
+			"placeholder": "e.g. meshy-7.1",
+			"description": "Any model name Meshy accepts",
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"multiImageTo3d"
+					],
+					"operation": [
+						"create"
+					],
+					"aiModel": [
+						"__custom"
+					]
+				}
+			}
 		},
 		{
-			displayName: 'Texture Model',
-			name: 'textureModel',
-			type: 'options',
-			default: 'meshy-7',
-			description:
-				'Model that paints the textures. Meshy needs one for a textured model, and ignores it when Should Texture is off.',
-			options: [
+			"displayName": "Texture Model",
+			"name": "textureModel",
+			"type": "options",
+			"default": "meshy-7",
+			"description": "Model that paints the textures. Meshy needs one for a textured model, and ignores it when Should Texture is off.",
+			"options": [
 				{
-					name: 'Meshy-7',
-					value: 'meshy-7',
+					"name": "Meshy-7",
+					"value": "meshy-7"
 				},
 				{
-					name: 'Meshy-N1',
-					value: 'meshy-n1',
-				},
+					"name": "Meshy-N1",
+					"value": "meshy-n1"
+				}
 			],
-			displayOptions: {
-				show: {
-					resource: ['multiImageTo3d'],
-					operation: ['create'],
-				},
-			},
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"multiImageTo3d"
+					],
+					"operation": [
+						"create"
+					]
+				}
+			}
 		},
 		{
-			displayName: 'Additional Fields',
-			name: 'additionalFields',
-			type: 'collection',
-			placeholder: 'Add Field',
-			default: {},
-			displayOptions: {
-				show: {
-					resource: ['multiImageTo3d'],
-					operation: ['create'],
-				},
+			"displayName": "Additional Fields",
+			"name": "additionalFields",
+			"type": "collection",
+			"placeholder": "Add Field",
+			"default": {},
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"multiImageTo3d"
+					],
+					"operation": [
+						"create"
+					]
+				}
 			},
-			options: [
+			"options": [
 				{
-					displayName: 'Auto Size',
-					name: 'autoSize',
-					type: 'boolean',
-					default: false,
-					description:
-						"Whether to estimate the object's real-world height and scale the model to it",
+					"displayName": "Auto Size",
+					"name": "autoSize",
+					"type": "boolean",
+					"default": false,
+					"description": "Whether to estimate the object's real-world height and scale the model to it"
 				},
 				{
-					displayName: 'Decimation Mode',
-					name: 'decimationMode',
-					type: 'options',
-					default: 1,
-					description:
-						'Adaptive face count, from `1` (ultra) to `4` (low). Replaces `target_polycount` when set.',
-					options: [
+					"displayName": "Decimation Mode",
+					"name": "decimationMode",
+					"type": "options",
+					"default": 1,
+					"description": "Adaptive face count, from `1` (ultra) to `4` (low). Replaces `target_polycount` when set.",
+					"options": [
 						{
-							name: '1',
-							value: 1,
+							"name": "1",
+							"value": 1
 						},
 						{
-							name: '2',
-							value: 2,
+							"name": "2",
+							"value": 2
 						},
 						{
-							name: '3',
-							value: 3,
+							"name": "3",
+							"value": 3
 						},
 						{
-							name: '4',
-							value: 4,
+							"name": "4",
+							"value": 4
+						}
+					]
+				},
+				{
+					"displayName": "Enable PBR",
+					"name": "enablePbr",
+					"type": "boolean",
+					"default": false,
+					"description": "Whether to also generate metallic, roughness, and normal maps. `true` with `texture_model: meshy-n1` returns `400`."
+				},
+				{
+					"displayName": "Geometry Resolution",
+					"name": "geometryResolution",
+					"type": "options",
+					"default": "standard",
+					"description": "Geometry detail. `2k` adds the Ultra pass, and needs `meshy-7.1` or `latest`; with another model it returns `400`. `4k` isn't available for Multi-Image to 3D and returns `400`.",
+					"options": [
+						{
+							"name": "2k",
+							"value": "2k"
 						},
+						{
+							"name": "Standard",
+							"value": "standard"
+						}
+					]
+				},
+				{
+					"displayName": "Image Enhancement",
+					"name": "imageEnhancement",
+					"type": "boolean",
+					"default": true,
+					"description": "Whether to clean up the input images first. Set it to `false` to keep the images exactly as they are. Ignored with `meshy-6-lite`."
+				},
+				{
+					"displayName": "Moderation",
+					"name": "moderation",
+					"type": "boolean",
+					"default": false,
+					"description": "Whether to screen the input images, the texture images, and `texture_prompt` for harmful content before generating. Flagged content returns `400`."
+				},
+				{
+					"displayName": "Multi View Thumbnails",
+					"name": "multiViewThumbnails",
+					"type": "boolean",
+					"default": false,
+					"description": "Whether to also render front, right, back, and left previews, as `output.thumbnail_urls`. Adds about 5 seconds."
+				},
+				{
+					"displayName": "Origin At",
+					"name": "originAt",
+					"type": "options",
+					"default": "bottom",
+					"description": "Where the origin goes when `auto_size` is true",
+					"options": [
+						{
+							"name": "Bottom",
+							"value": "bottom"
+						},
+						{
+							"name": "Center",
+							"value": "center"
+						}
+					]
+				},
+				{
+					"displayName": "Pose Mode",
+					"name": "poseMode",
+					"type": "options",
+					"default": "a-pose",
+					"description": "Generate a character in a pose. Leave it out for no pose.",
+					"options": [
+						{
+							"name": "A-Pose",
+							"value": "a-pose"
+						},
+						{
+							"name": "T-Pose",
+							"value": "t-pose"
+						}
+					]
+				},
+				{
+					"displayName": "Remove Lighting",
+					"name": "removeLighting",
+					"type": "boolean",
+					"default": true,
+					"description": "Whether to remove highlights and shadows from the base color texture. Ignored, because the texture models that `texture_model` takes don't use it."
+				},
+				{
+					"displayName": "Save Pre Remeshed Model",
+					"name": "savePreRemeshedModel",
+					"type": "boolean",
+					"default": false,
+					"description": "Whether to also keep the GLB from before the remesh, as `output.model_urls.pre_remeshed_glb`. Needs `should_remesh: true`."
+				},
+				{
+					"displayName": "Should Remesh",
+					"name": "shouldRemesh",
+					"type": "boolean",
+					"default": false,
+					"description": "Whether to whether to remesh the model after generation. The default is `true` with `meshy-6-lite` and `false` with every other model."
+				},
+				{
+					"displayName": "Should Texture",
+					"name": "shouldTexture",
+					"type": "boolean",
+					"default": true,
+					"description": "Whether to whether to generate textures. `false` returns an untextured mesh, and `texture_model` and the other texture fields are ignored."
+				},
+				{
+					"displayName": "Target Formats",
+					"name": "targetFormats",
+					"type": "multiOptions",
+					"default": [
+						"glb"
 					],
-				},
-				{
-					displayName: 'Enable PBR',
-					name: 'enablePbr',
-					type: 'boolean',
-					default: false,
-					description:
-						'Whether to also generate metallic, roughness, and normal maps. `true` with `texture_model: meshy-n1` returns `400`.',
-				},
-				{
-					displayName: 'Geometry Resolution',
-					name: 'geometryResolution',
-					type: 'options',
-					default: 'standard',
-					description:
-						"Geometry detail. `2k` adds the Ultra pass, and needs `meshy-7.1` or `latest`; with another model it returns `400`. `4k` isn't available for Multi-Image to 3D and returns `400`.",
-					options: [
+					"description": "The files to produce. Only these formats are generated. Leaving it out, or sending `null` or an empty list, gives `[\"glb\"]`. STL and 3MF files are scaled down to at most 150 mm on the longest side; a smaller model keeps its size.",
+					"options": [
 						{
-							name: '2k',
-							value: '2k',
+							"name": "3mf",
+							"value": "3mf"
 						},
 						{
-							name: 'Standard',
-							value: 'standard',
-						},
-					],
-				},
-				{
-					displayName: 'Image Enhancement',
-					name: 'imageEnhancement',
-					type: 'boolean',
-					default: true,
-					description:
-						'Whether to clean up the input images first. Set it to `false` to keep the images exactly as they are. Ignored with `meshy-6-lite`.',
-				},
-				{
-					displayName: 'Moderation',
-					name: 'moderation',
-					type: 'boolean',
-					default: false,
-					description:
-						'Whether to screen the input images, the texture images, and `texture_prompt` for harmful content before generating. Flagged content returns `400`.',
-				},
-				{
-					displayName: 'Multi View Thumbnails',
-					name: 'multiViewThumbnails',
-					type: 'boolean',
-					default: false,
-					description:
-						'Whether to also render front, right, back, and left previews, as `output.thumbnail_urls`. Adds about 5 seconds.',
-				},
-				{
-					displayName: 'Origin At',
-					name: 'originAt',
-					type: 'options',
-					default: 'bottom',
-					description: 'Where the origin goes when `auto_size` is true',
-					options: [
-						{
-							name: 'Bottom',
-							value: 'bottom',
+							"name": "Fbx",
+							"value": "fbx"
 						},
 						{
-							name: 'Center',
-							value: 'center',
+							"name": "Glb",
+							"value": "glb"
 						},
-					],
+						{
+							"name": "Obj",
+							"value": "obj"
+						},
+						{
+							"name": "Stl",
+							"value": "stl"
+						},
+						{
+							"name": "Usdz",
+							"value": "usdz"
+						}
+					]
 				},
 				{
-					displayName: 'Pose Mode',
-					name: 'poseMode',
-					type: 'options',
-					default: 'a-pose',
-					description: 'Generate a character in a pose. Leave it out for no pose.',
-					options: [
-						{
-							name: 'A-Pose',
-							value: 'a-pose',
-						},
-						{
-							name: 'T-Pose',
-							value: 't-pose',
-						},
-					],
+					"displayName": "Target Polycount",
+					"name": "targetPolycount",
+					"type": "number",
+					"default": 30000,
+					"description": "The face count to aim for when remeshing, from 100 to 300,000",
+					"typeOptions": {
+						"minValue": 100,
+						"maxValue": 300000
+					}
 				},
 				{
-					displayName: 'Remove Lighting',
-					name: 'removeLighting',
-					type: 'boolean',
-					default: true,
-					description:
-						"Whether to remove highlights and shadows from the base color texture. Ignored, because the texture models that `texture_model` takes don't use it.",
+					"displayName": "Texture Image URL",
+					"name": "textureImageUrl",
+					"type": "string",
+					"default": "",
+					"description": "One image that guides the texture, as a public http(s) URL or a data URI, in the same formats and sizes as `image_urls`. Used only when `should_texture` is true. Sending it with `texture_prompt` or `texture_image_urls` returns `400`."
 				},
 				{
-					displayName: 'Save Pre Remeshed Model',
-					name: 'savePreRemeshedModel',
-					type: 'boolean',
-					default: false,
-					description:
-						'Whether to also keep the GLB from before the remesh, as `output.model_urls.pre_remeshed_glb`. Needs `should_remesh: true`.',
+					"displayName": "Texture Image URLs",
+					"name": "textureImageUrls",
+					"type": "string",
+					"default": "",
+					"description": "One to four images of the object that guide the texture, in the same formats and sizes as `image_urls`. They can differ from `image_urls`. The first image is the main reference. An empty list, or sending it with `texture_prompt` or `texture_image_url`, returns `400`. Separate several values with commas."
 				},
 				{
-					displayName: 'Should Remesh',
-					name: 'shouldRemesh',
-					type: 'boolean',
-					default: false,
-					description:
-						'Whether to whether to remesh the model after generation. The default is `true` with `meshy-6-lite` and `false` with every other model.',
+					"displayName": "Texture Prompt",
+					"name": "texturePrompt",
+					"type": "string",
+					"default": "",
+					"description": "Text that guides the texture, up to 800 characters. Sending it with `texture_image_url` or `texture_image_urls`, or with `texture_model` `meshy-n1`, returns `400`.",
+					"typeOptions": {
+						"rows": 3
+					}
 				},
 				{
-					displayName: 'Should Texture',
-					name: 'shouldTexture',
-					type: 'boolean',
-					default: true,
-					description:
-						'Whether to whether to generate textures. `false` returns an untextured mesh, and `texture_model` and the other texture fields are ignored.',
+					"displayName": "Texture Resolution",
+					"name": "textureResolution",
+					"type": "options",
+					"default": "2k",
+					"description": "Base color texture size. `4k` and `8k` need `texture_model: meshy-7`, and return `400` with `meshy-n1`. `8k` with `topology: quad` needs `should_remesh: true`, or it returns `400`.",
+					"options": [
+						{
+							"name": "2k",
+							"value": "2k"
+						},
+						{
+							"name": "4k",
+							"value": "4k"
+						},
+						{
+							"name": "8k",
+							"value": "8k"
+						}
+					]
 				},
 				{
-					displayName: 'Target Formats',
-					name: 'targetFormats',
-					type: 'multiOptions',
-					default: ['glb'],
-					description:
-						'The files to produce. Only these formats are generated. Leaving it out, or sending `null` or an empty list, gives `["glb"]`. STL and 3MF files are scaled down to at most 150 mm on the longest side; a smaller model keeps its size.',
-					options: [
+					"displayName": "Thumbnail Resolution",
+					"name": "thumbnailResolution",
+					"type": "options",
+					"default": 512,
+					"description": "The width and height, in pixels, of the task's preview images: `512` or `1024`. It applies to `output.thumbnail_url` and to any optional preview you request. Any other value returns `400`.",
+					"options": [
 						{
-							name: '3mf',
-							value: '3mf',
+							"name": "1024",
+							"value": 1024
 						},
 						{
-							name: 'Fbx',
-							value: 'fbx',
-						},
-						{
-							name: 'Glb',
-							value: 'glb',
-						},
-						{
-							name: 'Obj',
-							value: 'obj',
-						},
-						{
-							name: 'Stl',
-							value: 'stl',
-						},
-						{
-							name: 'Usdz',
-							value: 'usdz',
-						},
-					],
+							"name": "512",
+							"value": 512
+						}
+					]
 				},
 				{
-					displayName: 'Target Polycount',
-					name: 'targetPolycount',
-					type: 'number',
-					default: 30000,
-					description: 'The face count to aim for when remeshing, from 100 to 300,000',
-					typeOptions: {
-						minValue: 100,
-						maxValue: 300000,
-					},
-				},
-				{
-					displayName: 'Texture Image URL',
-					name: 'textureImageUrl',
-					type: 'string',
-					default: '',
-					description:
-						'One image that guides the texture, as a public http(s) URL or a data URI, in the same formats and sizes as `image_urls`. Used only when `should_texture` is true. Sending it with `texture_prompt` or `texture_image_urls` returns `400`.',
-				},
-				{
-					displayName: 'Texture Image URLs',
-					name: 'textureImageUrls',
-					type: 'string',
-					default: '',
-					description:
-						'One to four images of the object that guide the texture, in the same formats and sizes as `image_urls`. They can differ from `image_urls`. The first image is the main reference. An empty list, or sending it with `texture_prompt` or `texture_image_url`, returns `400`. Separate several values with commas.',
-				},
-				{
-					displayName: 'Texture Prompt',
-					name: 'texturePrompt',
-					type: 'string',
-					default: '',
-					description:
-						'Text that guides the texture, up to 800 characters. Sending it with `texture_image_url` or `texture_image_urls`, or with `texture_model` `meshy-n1`, returns `400`.',
-					typeOptions: {
-						rows: 3,
-					},
-				},
-				{
-					displayName: 'Texture Resolution',
-					name: 'textureResolution',
-					type: 'options',
-					default: '2k',
-					description:
-						'Base color texture size. `4k` and `8k` need `texture_model: meshy-7`, and return `400` with `meshy-n1`. `8k` with `topology: quad` needs `should_remesh: true`, or it returns `400`.',
-					options: [
+					"displayName": "Topology",
+					"name": "topology",
+					"type": "options",
+					"default": "triangle",
+					"description": "Mesh topology of the remeshed model",
+					"options": [
 						{
-							name: '2k',
-							value: '2k',
+							"name": "Quad",
+							"value": "quad"
 						},
 						{
-							name: '4k',
-							value: '4k',
-						},
-						{
-							name: '8k',
-							value: '8k',
-						},
-					],
-				},
-				{
-					displayName: 'Thumbnail Resolution',
-					name: 'thumbnailResolution',
-					type: 'options',
-					default: 512,
-					description:
-						"The width and height, in pixels, of the task's preview images: `512` or `1024`. It applies to `output.thumbnail_url` and to any optional preview you request. Any other value returns `400`.",
-					options: [
-						{
-							name: '1024',
-							value: 1024,
-						},
-						{
-							name: '512',
-							value: 512,
-						},
-					],
-				},
-				{
-					displayName: 'Topology',
-					name: 'topology',
-					type: 'options',
-					default: 'triangle',
-					description: 'Mesh topology of the remeshed model',
-					options: [
-						{
-							name: 'Quad',
-							value: 'quad',
-						},
-						{
-							name: 'Triangle',
-							value: 'triangle',
-						},
-					],
-				},
-			],
-		},
+							"name": "Triangle",
+							"value": "triangle"
+						}
+					]
+				}
+			]
+		}
 	],
-	retexture: [
+	"retexture": [
 		{
-			displayName: 'Texture Prompt',
-			name: 'textStylePrompt',
-			type: 'string',
-			default: '',
-			description:
-				'Text that describes the new texture, up to 800 characters. A prompt of only spaces counts as not sent.',
-			typeOptions: {
-				rows: 3,
+			"displayName": "Texture Prompt",
+			"name": "textStylePrompt",
+			"type": "string",
+			"default": "",
+			"description": "Text that describes the new texture, up to 800 characters. A prompt of only spaces counts as not sent.",
+			"typeOptions": {
+				"rows": 3
 			},
-			displayOptions: {
-				show: {
-					resource: ['retexture'],
-					operation: ['create'],
-				},
-			},
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"retexture"
+					],
+					"operation": [
+						"create"
+					]
+				}
+			}
 		},
 		{
-			displayName: 'Texture Model',
-			name: 'aiModel',
-			type: 'options',
-			default: 'meshy-7',
-			description:
-				'Model that paints the textures. Pick Custom to type any name Meshy accepts. See https://docs.meshy.ai/api/v2/models.',
-			options: [
+			"displayName": "Texture Model",
+			"name": "aiModel",
+			"type": "options",
+			"default": "meshy-7",
+			"description": "Model that paints the textures. Pick Custom to type any name Meshy accepts. See https://docs.meshy.ai/api/v2/models.",
+			"options": [
 				{
-					name: 'Custom',
-					value: '__custom',
+					"name": "Custom",
+					"value": "__custom"
 				},
 				{
-					name: 'Meshy-6-Lite',
-					value: 'meshy-6-lite',
+					"name": "Meshy-6-Lite",
+					"value": "meshy-6-lite"
 				},
 				{
-					name: 'Meshy-7',
-					value: 'meshy-7',
+					"name": "Meshy-7",
+					"value": "meshy-7"
 				},
 				{
-					name: 'Meshy-N1',
-					value: 'meshy-n1',
-				},
+					"name": "Meshy-N1",
+					"value": "meshy-n1"
+				}
 			],
-			required: true,
-			displayOptions: {
-				show: {
-					resource: ['retexture'],
-					operation: ['create'],
-				},
-			},
+			"required": true,
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"retexture"
+					],
+					"operation": [
+						"create"
+					]
+				}
+			}
 		},
 		{
-			displayName: 'Custom Texture Model',
-			name: 'customAiModel',
-			type: 'string',
-			required: true,
-			default: '',
-			placeholder: 'e.g. meshy-7.1',
-			description: 'Any model name Meshy accepts',
-			displayOptions: {
-				show: {
-					resource: ['retexture'],
-					operation: ['create'],
-					aiModel: ['__custom'],
-				},
-			},
+			"displayName": "Custom Texture Model",
+			"name": "customAiModel",
+			"type": "string",
+			"required": true,
+			"default": "",
+			"placeholder": "e.g. meshy-7.1",
+			"description": "Any model name Meshy accepts",
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"retexture"
+					],
+					"operation": [
+						"create"
+					],
+					"aiModel": [
+						"__custom"
+					]
+				}
+			}
 		},
 		{
-			displayName: 'Additional Fields',
-			name: 'additionalFields',
-			type: 'collection',
-			placeholder: 'Add Field',
-			default: {},
-			displayOptions: {
-				show: {
-					resource: ['retexture'],
-					operation: ['create'],
-				},
+			"displayName": "Additional Fields",
+			"name": "additionalFields",
+			"type": "collection",
+			"placeholder": "Add Field",
+			"default": {},
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"retexture"
+					],
+					"operation": [
+						"create"
+					]
+				}
 			},
-			options: [
+			"options": [
 				{
-					displayName: 'Enable PBR',
-					name: 'enablePbr',
-					type: 'boolean',
-					default: false,
-					description:
-						'Whether to also generate metallic, roughness, and normal maps. `true` with `meshy-n1` returns `400`.',
+					"displayName": "Enable PBR",
+					"name": "enablePbr",
+					"type": "boolean",
+					"default": false,
+					"description": "Whether to also generate metallic, roughness, and normal maps. `true` with `meshy-n1` returns `400`."
 				},
 				{
-					displayName: 'Multiview Image URLs',
-					name: 'multiviewImageUrls',
-					type: 'string',
-					default: '',
-					description:
-						'One to four reference images of the same object, in the same formats and sizes as `texture_image_url`. The first image is the main reference. Needs `texture_model` `meshy-7` or `meshy-n1`: `meshy-6-lite` returns `400`. An empty list returns `400`. Separate several values with commas.',
+					"displayName": "Multiview Image URLs",
+					"name": "multiviewImageUrls",
+					"type": "string",
+					"default": "",
+					"description": "One to four reference images of the same object, in the same formats and sizes as `texture_image_url`. The first image is the main reference. Needs `texture_model` `meshy-7` or `meshy-n1`: `meshy-6-lite` returns `400`. An empty list returns `400`. Separate several values with commas."
 				},
 				{
-					displayName: 'Remove Lighting',
-					name: 'removeLighting',
-					type: 'boolean',
-					default: true,
-					description:
-						"Whether to remove highlights and shadows from the base color texture. Ignored, because the texture models that `texture_model` takes don't use it.",
+					"displayName": "Remove Lighting",
+					"name": "removeLighting",
+					"type": "boolean",
+					"default": true,
+					"description": "Whether to remove highlights and shadows from the base color texture. Ignored, because the texture models that `texture_model` takes don't use it."
 				},
 				{
-					displayName: 'Target Formats',
-					name: 'targetFormats',
-					type: 'multiOptions',
-					default: ['glb'],
-					description:
-						'The files to produce. Only these formats are generated. Leaving it out, or sending `null` or an empty list, gives `["glb"]`. STL and 3MF files of a model Meshy generated are scaled down to at most 150 mm on the longest side; uploaded and resized models keep their own size.',
-					options: [
-						{
-							name: '3mf',
-							value: '3mf',
-						},
-						{
-							name: 'Fbx',
-							value: 'fbx',
-						},
-						{
-							name: 'Glb',
-							value: 'glb',
-						},
-						{
-							name: 'Obj',
-							value: 'obj',
-						},
-						{
-							name: 'Stl',
-							value: 'stl',
-						},
-						{
-							name: 'Usdz',
-							value: 'usdz',
-						},
+					"displayName": "Target Formats",
+					"name": "targetFormats",
+					"type": "multiOptions",
+					"default": [
+						"glb"
 					],
+					"description": "The files to produce. Only these formats are generated. Leaving it out, or sending `null` or an empty list, gives `[\"glb\"]`. STL and 3MF files of a model Meshy generated are scaled down to at most 150 mm on the longest side; uploaded and resized models keep their own size.",
+					"options": [
+						{
+							"name": "3mf",
+							"value": "3mf"
+						},
+						{
+							"name": "Fbx",
+							"value": "fbx"
+						},
+						{
+							"name": "Glb",
+							"value": "glb"
+						},
+						{
+							"name": "Obj",
+							"value": "obj"
+						},
+						{
+							"name": "Stl",
+							"value": "stl"
+						},
+						{
+							"name": "Usdz",
+							"value": "usdz"
+						}
+					]
 				},
 				{
-					displayName: 'Texture Image URL',
-					name: 'imageStyleUrl',
-					type: 'string',
-					default: '',
-					description:
-						'An image whose style the texture follows, as a public http(s) URL or a data URI (`data:image/png;base64,...`). JPEG, PNG, or WebP, up to 20 MB and at least 32 pixels on each side.',
+					"displayName": "Texture Image URL",
+					"name": "imageStyleUrl",
+					"type": "string",
+					"default": "",
+					"description": "An image whose style the texture follows, as a public http(s) URL or a data URI (`data:image/png;base64,...`). JPEG, PNG, or WebP, up to 20 MB and at least 32 pixels on each side."
 				},
 				{
-					displayName: 'Texture Resolution',
-					name: 'textureResolution',
-					type: 'options',
-					default: '2k',
-					description:
-						"Base color texture size. `4k` and `8k` aren't available with `meshy-6-lite` or `meshy-n1` and return `400`.",
-					options: [
+					"displayName": "Texture Resolution",
+					"name": "textureResolution",
+					"type": "options",
+					"default": "2k",
+					"description": "Base color texture size. `4k` and `8k` aren't available with `meshy-6-lite` or `meshy-n1` and return `400`.",
+					"options": [
 						{
-							name: '2k',
-							value: '2k',
+							"name": "2k",
+							"value": "2k"
 						},
 						{
-							name: '4k',
-							value: '4k',
+							"name": "4k",
+							"value": "4k"
 						},
 						{
-							name: '8k',
-							value: '8k',
-						},
-					],
+							"name": "8k",
+							"value": "8k"
+						}
+					]
 				},
 				{
-					displayName: 'Thumbnail Resolution',
-					name: 'thumbnailResolution',
-					type: 'options',
-					default: 512,
-					description:
-						"The width and height, in pixels, of the task's preview images: `512` or `1024`. It applies to `output.thumbnail_url` and to any optional preview you request. Any other value returns `400`.",
-					options: [
+					"displayName": "Thumbnail Resolution",
+					"name": "thumbnailResolution",
+					"type": "options",
+					"default": 512,
+					"description": "The width and height, in pixels, of the task's preview images: `512` or `1024`. It applies to `output.thumbnail_url` and to any optional preview you request. Any other value returns `400`.",
+					"options": [
 						{
-							name: '1024',
-							value: 1024,
+							"name": "1024",
+							"value": 1024
 						},
 						{
-							name: '512',
-							value: 512,
-						},
-					],
+							"name": "512",
+							"value": 512
+						}
+					]
 				},
 				{
-					displayName: 'UV Mode',
-					name: 'uvMode',
-					type: 'options',
-					default: 'auto',
-					description:
-						"How to handle the model's UV layout. `auto` keeps the model's UVs when they're usable and generates new ones otherwise. `preserve` keeps the model's UVs; if they all fit in a box smaller than 5% of the UV square, the task fails with `model_insufficient_uv`. `regenerate` always generates new UVs.",
-					options: [
+					"displayName": "UV Mode",
+					"name": "uvMode",
+					"type": "options",
+					"default": "auto",
+					"description": "How to handle the model's UV layout. `auto` keeps the model's UVs when they're usable and generates new ones otherwise. `preserve` keeps the model's UVs; if they all fit in a box smaller than 5% of the UV square, the task fails with `model_insufficient_uv`. `regenerate` always generates new UVs.",
+					"options": [
 						{
-							name: 'Auto',
-							value: 'auto',
+							"name": "Auto",
+							"value": "auto"
 						},
 						{
-							name: 'Preserve',
-							value: 'preserve',
+							"name": "Preserve",
+							"value": "preserve"
 						},
 						{
-							name: 'Regenerate',
-							value: 'regenerate',
-						},
-					],
-				},
-			],
-		},
+							"name": "Regenerate",
+							"value": "regenerate"
+						}
+					]
+				}
+			]
+		}
 	],
-	remesh: [
+	"remesh": [
 		{
-			displayName: 'Additional Fields',
-			name: 'additionalFields',
-			type: 'collection',
-			placeholder: 'Add Field',
-			default: {},
-			displayOptions: {
-				show: {
-					resource: ['remesh'],
-					operation: ['create'],
-				},
+			"displayName": "Additional Fields",
+			"name": "additionalFields",
+			"type": "collection",
+			"placeholder": "Add Field",
+			"default": {},
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"remesh"
+					],
+					"operation": [
+						"create"
+					]
+				}
 			},
-			options: [
+			"options": [
 				{
-					displayName: 'Decimation Mode',
-					name: 'decimationMode',
-					type: 'options',
-					default: 1,
-					description:
-						"Adaptive face count, from `1` (ultra) to `4` (low): the face count follows the model's surface area. Replaces `target_polycount` when set.",
-					options: [
+					"displayName": "Decimation Mode",
+					"name": "decimationMode",
+					"type": "options",
+					"default": 1,
+					"description": "Adaptive face count, from `1` (ultra) to `4` (low): the face count follows the model's surface area. Replaces `target_polycount` when set.",
+					"options": [
 						{
-							name: '1',
-							value: 1,
+							"name": "1",
+							"value": 1
 						},
 						{
-							name: '2',
-							value: 2,
+							"name": "2",
+							"value": 2
 						},
 						{
-							name: '3',
-							value: 3,
+							"name": "3",
+							"value": 3
 						},
 						{
-							name: '4',
-							value: 4,
-						},
+							"name": "4",
+							"value": 4
+						}
+					]
+				},
+				{
+					"displayName": "Target Formats",
+					"name": "targetFormats",
+					"type": "multiOptions",
+					"default": [
+						"glb"
 					],
+					"description": "The files to produce. Only these formats are generated. Leaving it out, or sending `null` or an empty list, gives `[\"glb\"]`. A `quad` mesh keeps its quads in OBJ and FBX files.",
+					"options": [
+						{
+							"name": "3mf",
+							"value": "3mf"
+						},
+						{
+							"name": "Blend",
+							"value": "blend"
+						},
+						{
+							"name": "Fbx",
+							"value": "fbx"
+						},
+						{
+							"name": "Glb",
+							"value": "glb"
+						},
+						{
+							"name": "Obj",
+							"value": "obj"
+						},
+						{
+							"name": "Stl",
+							"value": "stl"
+						},
+						{
+							"name": "Usdz",
+							"value": "usdz"
+						}
+					]
 				},
 				{
-					displayName: 'Target Formats',
-					name: 'targetFormats',
-					type: 'multiOptions',
-					default: ['glb'],
-					description:
-						'The files to produce. Only these formats are generated. Leaving it out, or sending `null` or an empty list, gives `["glb"]`. A `quad` mesh keeps its quads in OBJ and FBX files.',
-					options: [
-						{
-							name: '3mf',
-							value: '3mf',
-						},
-						{
-							name: 'Blend',
-							value: 'blend',
-						},
-						{
-							name: 'Fbx',
-							value: 'fbx',
-						},
-						{
-							name: 'Glb',
-							value: 'glb',
-						},
-						{
-							name: 'Obj',
-							value: 'obj',
-						},
-						{
-							name: 'Stl',
-							value: 'stl',
-						},
-						{
-							name: 'Usdz',
-							value: 'usdz',
-						},
-					],
+					"displayName": "Target Polycount",
+					"name": "targetPolycount",
+					"type": "number",
+					"default": 30000,
+					"description": "The face count to aim for",
+					"typeOptions": {
+						"minValue": 100,
+						"maxValue": 300000
+					}
 				},
 				{
-					displayName: 'Target Polycount',
-					name: 'targetPolycount',
-					type: 'number',
-					default: 30000,
-					description: 'The face count to aim for',
-					typeOptions: {
-						minValue: 100,
-						maxValue: 300000,
-					},
+					"displayName": "Thumbnail Resolution",
+					"name": "thumbnailResolution",
+					"type": "options",
+					"default": 512,
+					"description": "The width and height, in pixels, of the task's preview images: `512` or `1024`. It applies to `output.thumbnail_url` and to any optional preview you request. Any other value returns `400`.",
+					"options": [
+						{
+							"name": "1024",
+							"value": 1024
+						},
+						{
+							"name": "512",
+							"value": 512
+						}
+					]
 				},
 				{
-					displayName: 'Thumbnail Resolution',
-					name: 'thumbnailResolution',
-					type: 'options',
-					default: 512,
-					description:
-						"The width and height, in pixels, of the task's preview images: `512` or `1024`. It applies to `output.thumbnail_url` and to any optional preview you request. Any other value returns `400`.",
-					options: [
+					"displayName": "Topology",
+					"name": "topology",
+					"type": "options",
+					"default": "triangle",
+					"description": "The face type of the new mesh. GLB files store triangles only, so a `quad` mesh is saved in a GLB with each quad split into two triangles. To keep the quads, add `obj` or `fbx` to `target_formats`.",
+					"options": [
 						{
-							name: '1024',
-							value: 1024,
+							"name": "Quad",
+							"value": "quad"
 						},
 						{
-							name: '512',
-							value: 512,
-						},
-					],
-				},
-				{
-					displayName: 'Topology',
-					name: 'topology',
-					type: 'options',
-					default: 'triangle',
-					description:
-						'The face type of the new mesh. GLB files store triangles only, so a `quad` mesh is saved in a GLB with each quad split into two triangles. To keep the quads, add `obj` or `fbx` to `target_formats`.',
-					options: [
-						{
-							name: 'Quad',
-							value: 'quad',
-						},
-						{
-							name: 'Triangle',
-							value: 'triangle',
-						},
-					],
-				},
-			],
-		},
+							"name": "Triangle",
+							"value": "triangle"
+						}
+					]
+				}
+			]
+		}
 	],
-	convert: [
+	"convert": [
 		{
-			displayName: 'Target Formats',
-			name: 'targetFormats',
-			type: 'multiOptions',
-			default: [],
-			description:
-				"The formats to produce, at least one. Every format keeps the size of the model it's converted from, except that STL and 3MF files of a model Meshy generated are scaled down to at most 150 mm on the longest side. Uploaded models, and models you resized with `resize_height` or `resize_longest_side`, keep their own size.",
-			options: [
+			"displayName": "Target Formats",
+			"name": "targetFormats",
+			"type": "multiOptions",
+			"default": [],
+			"description": "The formats to produce, at least one. Every format keeps the size of the model it's converted from, except that STL and 3MF files of a model Meshy generated are scaled down to at most 150 mm on the longest side. Uploaded models, and models you resized with `resize_height` or `resize_longest_side`, keep their own size.",
+			"options": [
 				{
-					name: '3mf',
-					value: '3mf',
+					"name": "3mf",
+					"value": "3mf"
 				},
 				{
-					name: 'Blend',
-					value: 'blend',
+					"name": "Blend",
+					"value": "blend"
 				},
 				{
-					name: 'Fbx',
-					value: 'fbx',
+					"name": "Fbx",
+					"value": "fbx"
 				},
 				{
-					name: 'Glb',
-					value: 'glb',
+					"name": "Glb",
+					"value": "glb"
 				},
 				{
-					name: 'Obj',
-					value: 'obj',
+					"name": "Obj",
+					"value": "obj"
 				},
 				{
-					name: 'Stl',
-					value: 'stl',
+					"name": "Stl",
+					"value": "stl"
 				},
 				{
-					name: 'Usdz',
-					value: 'usdz',
-				},
+					"name": "Usdz",
+					"value": "usdz"
+				}
 			],
-			required: true,
-			displayOptions: {
-				show: {
-					resource: ['convert'],
-					operation: ['create'],
-				},
-			},
-		},
-	],
-	resize: [
-		{
-			displayName: 'Additional Fields',
-			name: 'additionalFields',
-			type: 'collection',
-			placeholder: 'Add Field',
-			default: {},
-			displayOptions: {
-				show: {
-					resource: ['resize'],
-					operation: ['create'],
-				},
-			},
-			options: [
-				{
-					displayName: 'Auto Size',
-					name: 'autoSize',
-					type: 'boolean',
-					default: false,
-					description:
-						"Whether to estimate the object's real-world height and scale the model to it. If no estimate can be made, the task still succeeds without resizing.",
-				},
-				{
-					displayName: 'Origin At',
-					name: 'originAt',
-					type: 'options',
-					default: 'bottom',
-					description:
-						'Where the origin goes. Sent without a size, it moves only the origin and the model keeps its size (a `model_url` file its own size). The default applies only with a size.',
-					options: [
-						{
-							name: 'Bottom',
-							value: 'bottom',
-						},
-						{
-							name: 'Center',
-							value: 'center',
-						},
+			"required": true,
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"convert"
 					],
-				},
-				{
-					displayName: 'Resize Height',
-					name: 'resizeHeight',
-					type: 'number',
-					default: 0,
-					description: "The model's new height in meters",
-					typeOptions: {
-						numberPrecision: 2,
-					},
-				},
-				{
-					displayName: 'Resize Longest Side',
-					name: 'resizeLongestSide',
-					type: 'number',
-					default: 0,
-					description:
-						"The new length of the model's longest side in meters: the largest of its bounding-box width, height and depth, such as the arm span of a character in a T-pose",
-					typeOptions: {
-						numberPrecision: 2,
-					},
-				},
-			],
-		},
+					"operation": [
+						"create"
+					]
+				}
+			}
+		}
 	],
-	uvUnwrap: [],
-	rigging: [
+	"resize": [
 		{
-			displayName: 'Additional Fields',
-			name: 'additionalFields',
-			type: 'collection',
-			placeholder: 'Add Field',
-			default: {},
-			displayOptions: {
-				show: {
-					resource: ['rigging'],
-					operation: ['create'],
-				},
+			"displayName": "Additional Fields",
+			"name": "additionalFields",
+			"type": "collection",
+			"placeholder": "Add Field",
+			"default": {},
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"resize"
+					],
+					"operation": [
+						"create"
+					]
+				}
 			},
-			options: [
+			"options": [
 				{
-					displayName: 'Animation Type',
-					name: 'animationType',
-					type: 'options',
-					default: 'biped',
-					description:
-						'The kind of character to rig, `biped` (a humanoid) or `quadruped` (a four-legged animal). A quadruped rig takes no `skeleton_template` or `include_fingers` set to `true` (each returns 400 `parameters_conflict`).',
-					options: [
-						{
-							name: 'Biped',
-							value: 'biped',
-						},
-						{
-							name: 'Quadruped',
-							value: 'quadruped',
-						},
-					],
+					"displayName": "Auto Size",
+					"name": "autoSize",
+					"type": "boolean",
+					"default": false,
+					"description": "Whether to estimate the object's real-world height and scale the model to it. If no estimate can be made, the task still succeeds without resizing."
 				},
 				{
-					displayName: 'Height Meters',
-					name: 'heightMeters',
-					type: 'number',
-					default: 0,
-					description:
-						"The model's height in meters. Meshy scales the rigged model to this height. Without it, or with 0, the model keeps its own size. A negative value returns 400.",
-					typeOptions: {
-						minValue: 0,
-						numberPrecision: 2,
-					},
+					"displayName": "Origin At",
+					"name": "originAt",
+					"type": "options",
+					"default": "bottom",
+					"description": "Where the origin goes. Sent without a size, it moves only the origin and the model keeps its size (a `model_url` file its own size). The default applies only with a size.",
+					"options": [
+						{
+							"name": "Bottom",
+							"value": "bottom"
+						},
+						{
+							"name": "Center",
+							"value": "center"
+						}
+					]
 				},
 				{
-					displayName: 'Include Fingers',
-					name: 'includeFingers',
-					type: 'boolean',
-					default: false,
-					description:
-						"Whether to whether to add finger bones to the character's hands. A quadruped rig or a quad-topology input task returns 400.",
+					"displayName": "Resize Height",
+					"name": "resizeHeight",
+					"type": "number",
+					"default": 0,
+					"description": "The model's new height in meters",
+					"typeOptions": {
+						"numberPrecision": 2
+					}
 				},
 				{
-					displayName: 'Skeleton Template',
-					name: 'skeletonTemplate',
-					type: 'options',
-					default: 'mixamo',
-					description:
-						"The skeleton for the rigged character. If the model can't be rigged on it, the task fails. Animation tasks follow the rig's skeleton. Biped rigs only; a quadruped rig with it returns 400.",
-					options: [
-						{
-							name: 'Blender_rigify_basic_human',
-							value: 'blender_rigify_basic_human',
-						},
-						{
-							name: 'Cc5_hd_neutral_base',
-							value: 'cc5_hd_neutral_base',
-						},
-						{
-							name: 'Daz_genesis9',
-							value: 'daz_genesis9',
-						},
-						{
-							name: 'Max_biped',
-							value: 'max_biped',
-						},
-						{
-							name: 'Maya_human_ik',
-							value: 'maya_human_ik',
-						},
-						{
-							name: 'Meshyrig',
-							value: 'meshyrig',
-						},
-						{
-							name: 'Mixamo',
-							value: 'mixamo',
-						},
-						{
-							name: 'Ue5_mannequin',
-							value: 'ue5_mannequin',
-						},
-						{
-							name: 'Unity_humanoid',
-							value: 'unity_humanoid',
-						},
-					],
-				},
-			],
-		},
+					"displayName": "Resize Longest Side",
+					"name": "resizeLongestSide",
+					"type": "number",
+					"default": 0,
+					"description": "The new length of the model's longest side in meters: the largest of its bounding-box width, height and depth, such as the arm span of a character in a T-pose",
+					"typeOptions": {
+						"numberPrecision": 2
+					}
+				}
+			]
+		}
 	],
-	animation: [
+	"uvUnwrap": [],
+	"rigging": [
 		{
-			displayName: 'Rig Task ID',
-			name: 'rigTaskId',
-			type: 'string',
-			default: '',
-			description:
-				"A `SUCCEEDED` Rigging task of yours. An unknown rig returns 404 (code `input_task_not_found`); a rig that hasn't succeeded returns 400 (code `input_task_not_ready`), and another task type returns 400 (code `input_task_unsupported`).",
-			required: true,
-			displayOptions: {
-				show: {
-					resource: ['animation'],
-					operation: ['create'],
-				},
+			"displayName": "Additional Fields",
+			"name": "additionalFields",
+			"type": "collection",
+			"placeholder": "Add Field",
+			"default": {},
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"rigging"
+					],
+					"operation": [
+						"create"
+					]
+				}
 			},
-		},
-		{
-			displayName: 'Action ID',
-			name: 'actionId',
-			type: 'number',
-			default: 0,
-			description:
-				'Library animation to apply. Use the Get Library operation to list IDs. Ignored when Action IDs or Motion Task ID is set.',
-			typeOptions: {
-				minValue: 0,
-				maxValue: 32767,
-			},
-			displayOptions: {
-				show: {
-					resource: ['animation'],
-					operation: ['create'],
-				},
-			},
-		},
-		{
-			displayName: 'Additional Fields',
-			name: 'additionalFields',
-			type: 'collection',
-			placeholder: 'Add Field',
-			default: {},
-			displayOptions: {
-				show: {
-					resource: ['animation'],
-					operation: ['create'],
-				},
-			},
-			options: [
+			"options": [
 				{
-					displayName: 'Action IDs',
-					name: 'actionIds',
-					type: 'string',
-					default: '',
-					description:
-						"Two to ten library animations, by `action_id`, with no repeats. They're joined into one file, in the order you send them, and each clip in it is named by the animation's `key`, such as `Big_Wave_Hello`. One ID works like `action_id`. Each animation's `rig_type` must match the rig; another returns 400. Separate several values with commas.",
-				},
-				{
-					displayName: 'Motion Task ID',
-					name: 'motionTaskId',
-					type: 'string',
-					default: '',
-					description:
-						'A `SUCCEEDED` Text to Motion task of yours, to play its clip on the character. The rig must be a `biped`. Use it within 3 days of the Text to Motion task finishing: after that its clip is deleted, like other task files, and this returns 404. Enterprise accounts keep their files.',
-				},
-				{
-					displayName: 'Post Process',
-					name: 'postProcess',
-					type: 'collection',
-					default: {},
-					description:
-						"One extra file to make from the animation's FBX, returned in the matching `output` field. With `motion_task_id`, the clip may come back as GLB only; then a `post_process` operation fails the task, and its credits are refunded.",
-					placeholder: 'Add Option',
-					options: [
+					"displayName": "Animation Type",
+					"name": "animationType",
+					"type": "options",
+					"default": "biped",
+					"description": "The kind of character to rig, `biped` (a humanoid) or `quadruped` (a four-legged animal). A quadruped rig takes no `skeleton_template` or `include_fingers` set to `true` (each returns 400 `parameters_conflict`).",
+					"options": [
 						{
-							displayName: 'FPS',
-							name: 'fps',
-							type: 'options',
-							default: 30,
-							description: 'The frame rate for `change_fps`',
-							options: [
+							"name": "Biped",
+							"value": "biped"
+						},
+						{
+							"name": "Quadruped",
+							"value": "quadruped"
+						}
+					]
+				},
+				{
+					"displayName": "Height Meters",
+					"name": "heightMeters",
+					"type": "number",
+					"default": 0,
+					"description": "The model's height in meters. Meshy scales the rigged model to this height. Without it, or with 0, the model keeps its own size. A negative value returns 400.",
+					"typeOptions": {
+						"minValue": 0,
+						"numberPrecision": 2
+					}
+				},
+				{
+					"displayName": "Include Fingers",
+					"name": "includeFingers",
+					"type": "boolean",
+					"default": false,
+					"description": "Whether to whether to add finger bones to the character's hands. A quadruped rig or a quad-topology input task returns 400."
+				},
+				{
+					"displayName": "Skeleton Template",
+					"name": "skeletonTemplate",
+					"type": "options",
+					"default": "mixamo",
+					"description": "The skeleton for the rigged character. If the model can't be rigged on it, the task fails. Animation tasks follow the rig's skeleton. Biped rigs only; a quadruped rig with it returns 400.",
+					"options": [
+						{
+							"name": "Blender_rigify_basic_human",
+							"value": "blender_rigify_basic_human"
+						},
+						{
+							"name": "Cc5_hd_neutral_base",
+							"value": "cc5_hd_neutral_base"
+						},
+						{
+							"name": "Daz_genesis9",
+							"value": "daz_genesis9"
+						},
+						{
+							"name": "Max_biped",
+							"value": "max_biped"
+						},
+						{
+							"name": "Maya_human_ik",
+							"value": "maya_human_ik"
+						},
+						{
+							"name": "Meshyrig",
+							"value": "meshyrig"
+						},
+						{
+							"name": "Mixamo",
+							"value": "mixamo"
+						},
+						{
+							"name": "Ue5_mannequin",
+							"value": "ue5_mannequin"
+						},
+						{
+							"name": "Unity_humanoid",
+							"value": "unity_humanoid"
+						}
+					]
+				}
+			]
+		}
+	],
+	"riggingCheck": [],
+	"animation": [
+		{
+			"displayName": "Rig Task ID",
+			"name": "rigTaskId",
+			"type": "string",
+			"default": "",
+			"description": "A `SUCCEEDED` Rigging task of yours. An unknown rig returns 404 (code `input_task_not_found`); a rig that hasn't succeeded returns 400 (code `input_task_not_ready`), and another task type returns 400 (code `input_task_unsupported`).",
+			"required": true,
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"animation"
+					],
+					"operation": [
+						"create"
+					]
+				}
+			}
+		},
+		{
+			"displayName": "Action ID",
+			"name": "actionId",
+			"type": "number",
+			"default": 0,
+			"description": "Library animation to apply. Use the Get Library operation to list IDs. Ignored when Action IDs or Motion Task ID is set.",
+			"typeOptions": {
+				"minValue": 0,
+				"maxValue": 32767
+			},
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"animation"
+					],
+					"operation": [
+						"create"
+					]
+				}
+			}
+		},
+		{
+			"displayName": "Additional Fields",
+			"name": "additionalFields",
+			"type": "collection",
+			"placeholder": "Add Field",
+			"default": {},
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"animation"
+					],
+					"operation": [
+						"create"
+					]
+				}
+			},
+			"options": [
+				{
+					"displayName": "Action IDs",
+					"name": "actionIds",
+					"type": "string",
+					"default": "",
+					"description": "Two to ten library animations, by `action_id`, with no repeats. They're joined into one file, in the order you send them, and each clip in it is named by the animation's `key`, such as `Big_Wave_Hello`. One ID works like `action_id`. Each animation's `rig_type` must match the rig; another returns 400. Separate several values with commas."
+				},
+				{
+					"displayName": "Motion Task ID",
+					"name": "motionTaskId",
+					"type": "string",
+					"default": "",
+					"description": "A `SUCCEEDED` Text to Motion task of yours, to play its clip on the character. The rig must be a `biped`. Use it within 3 days of the Text to Motion task finishing: after that its clip is deleted, like other task files, and this returns 404. Enterprise accounts keep their files."
+				},
+				{
+					"displayName": "Post Process",
+					"name": "postProcess",
+					"type": "collection",
+					"default": {},
+					"description": "One extra file to make from the animation's FBX, returned in the matching `output` field. With `motion_task_id`, the clip may come back as GLB only; then a `post_process` operation fails the task, and its credits are refunded.",
+					"placeholder": "Add Option",
+					"options": [
+						{
+							"displayName": "FPS",
+							"name": "fps",
+							"type": "options",
+							"default": 30,
+							"description": "The frame rate for `change_fps`",
+							"options": [
 								{
-									name: '24',
-									value: 24,
+									"name": "24",
+									"value": 24
 								},
 								{
-									name: '25',
-									value: 25,
+									"name": "25",
+									"value": 25
 								},
 								{
-									name: '30',
-									value: 30,
+									"name": "30",
+									"value": 30
 								},
 								{
-									name: '60',
-									value: 60,
-								},
-							],
+									"name": "60",
+									"value": 60
+								}
+							]
 						},
 						{
-							displayName: 'Operation Type',
-							name: 'operationType',
-							type: 'options',
-							default: 'change_fps',
-							description:
-								'`change_fps` makes an FBX at another frame rate (`output.processed_animation_fps_fbx_url`), `fbx2usdz` a USDZ file (`output.processed_usdz_url`), and `extract_armature` an FBX with the skeleton only (`output.processed_armature_fbx_url`). Without it, no extra file is made.',
-							options: [
+							"displayName": "Operation Type",
+							"name": "operationType",
+							"type": "options",
+							"default": "change_fps",
+							"description": "`change_fps` makes an FBX at another frame rate (`output.processed_animation_fps_fbx_url`), `fbx2usdz` a USDZ file (`output.processed_usdz_url`), and `extract_armature` an FBX with the skeleton only (`output.processed_armature_fbx_url`). Without it, no extra file is made.",
+							"options": [
 								{
-									name: 'Change_fps',
-									value: 'change_fps',
-								},
-								{
-									name: 'Extract_armature',
-									value: 'extract_armature',
+									"name": "Change_fps",
+									"value": "change_fps"
 								},
 								{
-									name: 'Fbx2usdz',
-									value: 'fbx2usdz',
+									"name": "Extract_armature",
+									"value": "extract_armature"
 								},
-							],
-						},
-					],
-				},
-			],
-		},
+								{
+									"name": "Fbx2usdz",
+									"value": "fbx2usdz"
+								}
+							]
+						}
+					]
+				}
+			]
+		}
 	],
-	textToImage: [
+	"textToImage": [
 		{
-			displayName: 'AI Model',
-			name: 'aiModel',
-			type: 'options',
-			default: 'nano-banana',
-			description:
-				'Model to use. Model names change often, so pick Custom to type any name Meshy accepts. See https://docs.meshy.ai/api/v2/models.',
-			options: [
+			"displayName": "AI Model",
+			"name": "aiModel",
+			"type": "options",
+			"default": "nano-banana",
+			"description": "Model to use. Model names change often, so pick Custom to type any name Meshy accepts. See https://docs.meshy.ai/api/v2/models.",
+			"options": [
 				{
-					name: 'Custom',
-					value: '__custom',
+					"name": "Custom",
+					"value": "__custom"
 				},
 				{
-					name: 'Gpt-Image-2',
-					value: 'gpt-image-2',
+					"name": "Gpt-Image-2",
+					"value": "gpt-image-2"
 				},
 				{
-					name: 'Gpt-Image-2-5-Flare',
-					value: 'gpt-image-2-5-flare',
+					"name": "Gpt-Image-2-5-Flare",
+					"value": "gpt-image-2-5-flare"
 				},
 				{
-					name: 'Gpt-Image-2-5-Sunburst',
-					value: 'gpt-image-2-5-sunburst',
+					"name": "Gpt-Image-2-5-Sunburst",
+					"value": "gpt-image-2-5-sunburst"
 				},
 				{
-					name: 'Gpt-Image-2-6-Flare',
-					value: 'gpt-image-2-6-flare',
+					"name": "Gpt-Image-2-6-Flare",
+					"value": "gpt-image-2-6-flare"
 				},
 				{
-					name: 'Gpt-Image-2-6-Sunburst',
-					value: 'gpt-image-2-6-sunburst',
+					"name": "Gpt-Image-2-6-Sunburst",
+					"value": "gpt-image-2-6-sunburst"
 				},
 				{
-					name: 'Nano-Banana',
-					value: 'nano-banana',
+					"name": "Nano-Banana",
+					"value": "nano-banana"
 				},
 				{
-					name: 'Nano-Banana-2',
-					value: 'nano-banana-2',
+					"name": "Nano-Banana-2",
+					"value": "nano-banana-2"
 				},
 				{
-					name: 'Nano-Banana-2-1',
-					value: 'nano-banana-2-1',
+					"name": "Nano-Banana-2-1",
+					"value": "nano-banana-2-1"
 				},
 				{
-					name: 'Nano-Banana-2-Lite',
-					value: 'nano-banana-2-lite',
+					"name": "Nano-Banana-2-Lite",
+					"value": "nano-banana-2-lite"
 				},
 				{
-					name: 'Nano-Banana-Pro',
-					value: 'nano-banana-pro',
-				},
+					"name": "Nano-Banana-Pro",
+					"value": "nano-banana-pro"
+				}
 			],
-			required: true,
-			displayOptions: {
-				show: {
-					resource: ['textToImage'],
-					operation: ['create'],
-				},
-			},
+			"required": true,
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"textToImage"
+					],
+					"operation": [
+						"create"
+					]
+				}
+			}
 		},
 		{
-			displayName: 'Custom AI Model',
-			name: 'customAiModel',
-			type: 'string',
-			required: true,
-			default: '',
-			placeholder: 'e.g. meshy-7.1',
-			description: 'Any model name Meshy accepts',
-			displayOptions: {
-				show: {
-					resource: ['textToImage'],
-					operation: ['create'],
-					aiModel: ['__custom'],
-				},
-			},
+			"displayName": "Custom AI Model",
+			"name": "customAiModel",
+			"type": "string",
+			"required": true,
+			"default": "",
+			"placeholder": "e.g. meshy-7.1",
+			"description": "Any model name Meshy accepts",
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"textToImage"
+					],
+					"operation": [
+						"create"
+					],
+					"aiModel": [
+						"__custom"
+					]
+				}
+			}
 		},
 		{
-			displayName: 'Prompt',
-			name: 'prompt',
-			type: 'string',
-			default: '',
-			description:
-				'A description of the image to generate. A prompt of only whitespace returns `400`.',
-			required: true,
-			displayOptions: {
-				show: {
-					resource: ['textToImage'],
-					operation: ['create'],
-				},
-			},
+			"displayName": "Prompt",
+			"name": "prompt",
+			"type": "string",
+			"default": "",
+			"description": "A description of the image to generate. A prompt of only whitespace returns `400`.",
+			"required": true,
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"textToImage"
+					],
+					"operation": [
+						"create"
+					]
+				}
+			}
 		},
 		{
-			displayName: 'Additional Fields',
-			name: 'additionalFields',
-			type: 'collection',
-			placeholder: 'Add Field',
-			default: {},
-			displayOptions: {
-				show: {
-					resource: ['textToImage'],
-					operation: ['create'],
-				},
+			"displayName": "Additional Fields",
+			"name": "additionalFields",
+			"type": "collection",
+			"placeholder": "Add Field",
+			"default": {},
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"textToImage"
+					],
+					"operation": [
+						"create"
+					]
+				}
 			},
-			options: [
+			"options": [
 				{
-					displayName: 'Aspect Ratio',
-					name: 'aspectRatio',
-					type: 'options',
-					default: '1:1',
-					description:
-						"The image's shape. The `nano-banana` models take `1:1`, `16:9`, `9:16`, `4:3` and `3:4`; `3:2` and `2:3` return `400` for them. The GPT Image models take all seven. Can't be sent with `generate_multi_view: true` (`400`). With `pose_mode`, a `nano-banana` model always makes a `3:4` image, whatever this says.",
-					options: [
+					"displayName": "Aspect Ratio",
+					"name": "aspectRatio",
+					"type": "options",
+					"default": "1:1",
+					"description": "The image's shape. The `nano-banana` models take `1:1`, `16:9`, `9:16`, `4:3` and `3:4`; `3:2` and `2:3` return `400` for them. The GPT Image models take all seven. Can't be sent with `generate_multi_view: true` (`400`). With `pose_mode`, a `nano-banana` model always makes a `3:4` image, whatever this says.",
+					"options": [
 						{
-							name: '1:1',
-							value: '1:1',
+							"name": "1:1",
+							"value": "1:1"
 						},
 						{
-							name: '16:9',
-							value: '16:9',
+							"name": "16:9",
+							"value": "16:9"
 						},
 						{
-							name: '2:3',
-							value: '2:3',
+							"name": "2:3",
+							"value": "2:3"
 						},
 						{
-							name: '3:2',
-							value: '3:2',
+							"name": "3:2",
+							"value": "3:2"
 						},
 						{
-							name: '3:4',
-							value: '3:4',
+							"name": "3:4",
+							"value": "3:4"
 						},
 						{
-							name: '4:3',
-							value: '4:3',
+							"name": "4:3",
+							"value": "4:3"
 						},
 						{
-							name: '9:16',
-							value: '9:16',
-						},
-					],
+							"name": "9:16",
+							"value": "9:16"
+						}
+					]
 				},
 				{
-					displayName: 'Background',
-					name: 'background',
-					type: 'options',
-					default: 'transparent',
-					description:
-						'`transparent` removes the background and returns a transparent PNG; `opaque` returns the image with the background it was generated with. Multi-view images always have a transparent background: `opaque` with `generate_multi_view: true` returns `400` (`background cannot be opaque when generate_multi_view is true`).',
-					options: [
+					"displayName": "Background",
+					"name": "background",
+					"type": "options",
+					"default": "transparent",
+					"description": "`transparent` removes the background and returns a transparent PNG; `opaque` returns the image with the background it was generated with. Multi-view images always have a transparent background: `opaque` with `generate_multi_view: true` returns `400` (`background cannot be opaque when generate_multi_view is true`).",
+					"options": [
 						{
-							name: 'Opaque',
-							value: 'opaque',
+							"name": "Opaque",
+							"value": "opaque"
 						},
 						{
-							name: 'Transparent',
-							value: 'transparent',
-						},
-					],
+							"name": "Transparent",
+							"value": "transparent"
+						}
+					]
 				},
 				{
-					displayName: 'Generate Multi View',
-					name: 'generateMultiView',
-					type: 'boolean',
-					default: false,
-					description:
-						"Whether to generate the subject from the front, the side and the back, returned as separate images with a transparent background in `output.image_urls`: usually three, fewer if the views can't all be separated (the task still succeeds). Leave `aspect_ratio` out when this is `true`, and don't send `background: opaque` with it.",
+					"displayName": "Generate Multi View",
+					"name": "generateMultiView",
+					"type": "boolean",
+					"default": false,
+					"description": "Whether to generate the subject from the front, the side and the back, returned as separate images with a transparent background in `output.image_urls`: usually three, fewer if the views can't all be separated (the task still succeeds). Leave `aspect_ratio` out when this is `true`, and don't send `background: opaque` with it."
 				},
 				{
-					displayName: 'Pose Mode',
-					name: 'poseMode',
-					type: 'options',
-					default: 'a-pose',
-					description:
-						'Generate a character standing in an A pose or a T pose. Leave it out for no pose. With any `nano-banana` model the image is always `3:4`, whatever `aspect_ratio` says; the GPT Image models keep your `aspect_ratio`.',
-					options: [
+					"displayName": "Pose Mode",
+					"name": "poseMode",
+					"type": "options",
+					"default": "a-pose",
+					"description": "Generate a character standing in an A pose or a T pose. Leave it out for no pose. With any `nano-banana` model the image is always `3:4`, whatever `aspect_ratio` says; the GPT Image models keep your `aspect_ratio`.",
+					"options": [
 						{
-							name: 'A-Pose',
-							value: 'a-pose',
+							"name": "A-Pose",
+							"value": "a-pose"
 						},
 						{
-							name: 'T-Pose',
-							value: 't-pose',
-						},
-					],
-				},
-			],
-		},
+							"name": "T-Pose",
+							"value": "t-pose"
+						}
+					]
+				}
+			]
+		}
 	],
-	imageToImage: [
+	"imageToImage": [
 		{
-			displayName: 'AI Model',
-			name: 'aiModel',
-			type: 'options',
-			default: 'nano-banana',
-			description:
-				'Model to use. Model names change often, so pick Custom to type any name Meshy accepts. See https://docs.meshy.ai/api/v2/models.',
-			options: [
+			"displayName": "AI Model",
+			"name": "aiModel",
+			"type": "options",
+			"default": "nano-banana",
+			"description": "Model to use. Model names change often, so pick Custom to type any name Meshy accepts. See https://docs.meshy.ai/api/v2/models.",
+			"options": [
 				{
-					name: 'Custom',
-					value: '__custom',
+					"name": "Custom",
+					"value": "__custom"
 				},
 				{
-					name: 'Gpt-Image-2',
-					value: 'gpt-image-2',
+					"name": "Gpt-Image-2",
+					"value": "gpt-image-2"
 				},
 				{
-					name: 'Gpt-Image-2-5-Flare',
-					value: 'gpt-image-2-5-flare',
+					"name": "Gpt-Image-2-5-Flare",
+					"value": "gpt-image-2-5-flare"
 				},
 				{
-					name: 'Gpt-Image-2-5-Sunburst',
-					value: 'gpt-image-2-5-sunburst',
+					"name": "Gpt-Image-2-5-Sunburst",
+					"value": "gpt-image-2-5-sunburst"
 				},
 				{
-					name: 'Gpt-Image-2-6-Flare',
-					value: 'gpt-image-2-6-flare',
+					"name": "Gpt-Image-2-6-Flare",
+					"value": "gpt-image-2-6-flare"
 				},
 				{
-					name: 'Gpt-Image-2-6-Sunburst',
-					value: 'gpt-image-2-6-sunburst',
+					"name": "Gpt-Image-2-6-Sunburst",
+					"value": "gpt-image-2-6-sunburst"
 				},
 				{
-					name: 'Nano-Banana',
-					value: 'nano-banana',
+					"name": "Nano-Banana",
+					"value": "nano-banana"
 				},
 				{
-					name: 'Nano-Banana-2',
-					value: 'nano-banana-2',
+					"name": "Nano-Banana-2",
+					"value": "nano-banana-2"
 				},
 				{
-					name: 'Nano-Banana-2-1',
-					value: 'nano-banana-2-1',
+					"name": "Nano-Banana-2-1",
+					"value": "nano-banana-2-1"
 				},
 				{
-					name: 'Nano-Banana-2-Lite',
-					value: 'nano-banana-2-lite',
+					"name": "Nano-Banana-2-Lite",
+					"value": "nano-banana-2-lite"
 				},
 				{
-					name: 'Nano-Banana-Pro',
-					value: 'nano-banana-pro',
-				},
+					"name": "Nano-Banana-Pro",
+					"value": "nano-banana-pro"
+				}
 			],
-			required: true,
-			displayOptions: {
-				show: {
-					resource: ['imageToImage'],
-					operation: ['create'],
-				},
-			},
-		},
-		{
-			displayName: 'Custom AI Model',
-			name: 'customAiModel',
-			type: 'string',
-			required: true,
-			default: '',
-			placeholder: 'e.g. meshy-7.1',
-			description: 'Any model name Meshy accepts',
-			displayOptions: {
-				show: {
-					resource: ['imageToImage'],
-					operation: ['create'],
-					aiModel: ['__custom'],
-				},
-			},
-		},
-		{
-			displayName: 'Prompt',
-			name: 'prompt',
-			type: 'string',
-			default: '',
-			description:
-				'What to make from the reference images, such as `turn it into a clay figurine`. A prompt of only whitespace returns `400`.',
-			required: true,
-			displayOptions: {
-				show: {
-					resource: ['imageToImage'],
-					operation: ['create'],
-				},
-			},
-		},
-		{
-			displayName: 'Additional Fields',
-			name: 'additionalFields',
-			type: 'collection',
-			placeholder: 'Add Field',
-			default: {},
-			displayOptions: {
-				show: {
-					resource: ['imageToImage'],
-					operation: ['create'],
-				},
-			},
-			options: [
-				{
-					displayName: 'Aspect Ratio',
-					name: 'aspectRatio',
-					type: 'options',
-					default: '1:1',
-					description:
-						"The image's shape. The `nano-banana` models take `1:1`, `16:9`, `9:16`, `4:3` and `3:4`; `3:2` and `2:3` return `400` for them. The GPT Image models take all seven. Can't be sent with `generate_multi_view: true` (`400`).",
-					options: [
-						{
-							name: '1:1',
-							value: '1:1',
-						},
-						{
-							name: '16:9',
-							value: '16:9',
-						},
-						{
-							name: '2:3',
-							value: '2:3',
-						},
-						{
-							name: '3:2',
-							value: '3:2',
-						},
-						{
-							name: '3:4',
-							value: '3:4',
-						},
-						{
-							name: '4:3',
-							value: '4:3',
-						},
-						{
-							name: '9:16',
-							value: '9:16',
-						},
+			"required": true,
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"imageToImage"
 					],
-				},
-				{
-					displayName: 'Background',
-					name: 'background',
-					type: 'options',
-					default: 'transparent',
-					description:
-						'`transparent` removes the background and returns a transparent PNG; `opaque` returns the image with the background it was generated with. Multi-view images always have a transparent background: `opaque` with `generate_multi_view: true` returns `400` (`background cannot be opaque when generate_multi_view is true`).',
-					options: [
-						{
-							name: 'Opaque',
-							value: 'opaque',
-						},
-						{
-							name: 'Transparent',
-							value: 'transparent',
-						},
-					],
-				},
-				{
-					displayName: 'Generate Multi View',
-					name: 'generateMultiView',
-					type: 'boolean',
-					default: false,
-					description:
-						"Whether to generate the subject from the front, the side and the back, returned as separate images with a transparent background in `output.image_urls`: usually three, fewer if the views can't all be separated (the task still succeeds). Leave `aspect_ratio` out when this is `true`, and don't send `background: opaque` with it.",
-				},
-			],
+					"operation": [
+						"create"
+					]
+				}
+			}
 		},
+		{
+			"displayName": "Custom AI Model",
+			"name": "customAiModel",
+			"type": "string",
+			"required": true,
+			"default": "",
+			"placeholder": "e.g. meshy-7.1",
+			"description": "Any model name Meshy accepts",
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"imageToImage"
+					],
+					"operation": [
+						"create"
+					],
+					"aiModel": [
+						"__custom"
+					]
+				}
+			}
+		},
+		{
+			"displayName": "Prompt",
+			"name": "prompt",
+			"type": "string",
+			"default": "",
+			"description": "What to make from the reference images, such as `turn it into a clay figurine`. A prompt of only whitespace returns `400`.",
+			"required": true,
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"imageToImage"
+					],
+					"operation": [
+						"create"
+					]
+				}
+			}
+		},
+		{
+			"displayName": "Additional Fields",
+			"name": "additionalFields",
+			"type": "collection",
+			"placeholder": "Add Field",
+			"default": {},
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"imageToImage"
+					],
+					"operation": [
+						"create"
+					]
+				}
+			},
+			"options": [
+				{
+					"displayName": "Aspect Ratio",
+					"name": "aspectRatio",
+					"type": "options",
+					"default": "1:1",
+					"description": "The image's shape. The `nano-banana` models take `1:1`, `16:9`, `9:16`, `4:3` and `3:4`; `3:2` and `2:3` return `400` for them. The GPT Image models take all seven. Can't be sent with `generate_multi_view: true` (`400`).",
+					"options": [
+						{
+							"name": "1:1",
+							"value": "1:1"
+						},
+						{
+							"name": "16:9",
+							"value": "16:9"
+						},
+						{
+							"name": "2:3",
+							"value": "2:3"
+						},
+						{
+							"name": "3:2",
+							"value": "3:2"
+						},
+						{
+							"name": "3:4",
+							"value": "3:4"
+						},
+						{
+							"name": "4:3",
+							"value": "4:3"
+						},
+						{
+							"name": "9:16",
+							"value": "9:16"
+						}
+					]
+				},
+				{
+					"displayName": "Background",
+					"name": "background",
+					"type": "options",
+					"default": "transparent",
+					"description": "`transparent` removes the background and returns a transparent PNG; `opaque` returns the image with the background it was generated with. Multi-view images always have a transparent background: `opaque` with `generate_multi_view: true` returns `400` (`background cannot be opaque when generate_multi_view is true`).",
+					"options": [
+						{
+							"name": "Opaque",
+							"value": "opaque"
+						},
+						{
+							"name": "Transparent",
+							"value": "transparent"
+						}
+					]
+				},
+				{
+					"displayName": "Generate Multi View",
+					"name": "generateMultiView",
+					"type": "boolean",
+					"default": false,
+					"description": "Whether to generate the subject from the front, the side and the back, returned as separate images with a transparent background in `output.image_urls`: usually three, fewer if the views can't all be separated (the task still succeeds). Leave `aspect_ratio` out when this is `true`, and don't send `background: opaque` with it."
+				}
+			]
+		}
 	],
-	printMultiColor: [
+	"printMultiColor": [
 		{
-			displayName: 'Additional Fields',
-			name: 'additionalFields',
-			type: 'collection',
-			placeholder: 'Add Field',
-			default: {},
-			displayOptions: {
-				show: {
-					resource: ['printMultiColor'],
-					operation: ['create'],
-				},
+			"displayName": "Additional Fields",
+			"name": "additionalFields",
+			"type": "collection",
+			"placeholder": "Add Field",
+			"default": {},
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"printMultiColor"
+					],
+					"operation": [
+						"create"
+					]
+				}
 			},
-			options: [
+			"options": [
 				{
-					displayName: 'Max Colors',
-					name: 'maxColors',
-					type: 'number',
-					default: 4,
-					description: 'The most colors in the printed model',
-					typeOptions: {
-						minValue: 1,
-						maxValue: 16,
-					},
+					"displayName": "Max Colors",
+					"name": "maxColors",
+					"type": "number",
+					"default": 4,
+					"description": "The most colors in the printed model",
+					"typeOptions": {
+						"minValue": 1,
+						"maxValue": 16
+					}
 				},
 				{
-					displayName: 'Max Depth',
-					name: 'maxDepth',
-					type: 'number',
-					default: 4,
-					description:
-						'How finely the texture is sampled onto the mesh. Higher values keep finer color detail and make a larger file. Only used with `realistic`.',
-					typeOptions: {
-						minValue: 3,
-						maxValue: 6,
-					},
+					"displayName": "Max Depth",
+					"name": "maxDepth",
+					"type": "number",
+					"default": 4,
+					"description": "How finely the texture is sampled onto the mesh. Higher values keep finer color detail and make a larger file. Only used with `realistic`.",
+					"typeOptions": {
+						"minValue": 3,
+						"maxValue": 6
+					}
 				},
 				{
-					displayName: 'Printer Brand',
-					name: 'printerBrand',
-					type: 'options',
-					default: 'bambu',
-					description:
-						'The printer brand whose slicer preset is saved in the 3MF, so the file opens with a matching printer, filament and process profile. Each brand uses its default printer with a 0.4 mm nozzle. Left out, the 3MF carries the Bambu Lab preset.',
-					options: [
+					"displayName": "Printer Brand",
+					"name": "printerBrand",
+					"type": "options",
+					"default": "bambu",
+					"description": "The printer brand whose slicer preset is saved in the 3MF, so the file opens with a matching printer, filament and process profile. Each brand uses its default printer with a 0.4 mm nozzle. Left out, the 3MF carries the Bambu Lab preset.",
+					"options": [
 						{
-							name: 'Ankermake',
-							value: 'ankermake',
+							"name": "Ankermake",
+							"value": "ankermake"
 						},
 						{
-							name: 'Anycubic',
-							value: 'anycubic',
+							"name": "Anycubic",
+							"value": "anycubic"
 						},
 						{
-							name: 'Bambu',
-							value: 'bambu',
+							"name": "Bambu",
+							"value": "bambu"
 						},
 						{
-							name: 'Creality',
-							value: 'creality',
+							"name": "Creality",
+							"value": "creality"
 						},
 						{
-							name: 'Elegoo',
-							value: 'elegoo',
+							"name": "Elegoo",
+							"value": "elegoo"
 						},
 						{
-							name: 'Flashforge',
-							value: 'flashforge',
+							"name": "Flashforge",
+							"value": "flashforge"
 						},
 						{
-							name: 'Prusa',
-							value: 'prusa',
+							"name": "Prusa",
+							"value": "prusa"
 						},
 						{
-							name: 'Qidi',
-							value: 'qidi',
+							"name": "Qidi",
+							"value": "qidi"
 						},
 						{
-							name: 'Snapmaker',
-							value: 'snapmaker',
-						},
-					],
+							"name": "Snapmaker",
+							"value": "snapmaker"
+						}
+					]
 				},
 				{
-					displayName: 'Style',
-					name: 'style',
-					type: 'options',
-					default: 'realistic',
-					description:
-						'How colors are placed on the model. `realistic` samples the texture for fine detail and makes a larger file; it needs one base color texture, with UVs, on every part of the model. `cartoon` makes flat, uniform color regions and a smaller file, and also works with vertex colors.',
-					options: [
+					"displayName": "Style",
+					"name": "style",
+					"type": "options",
+					"default": "realistic",
+					"description": "How colors are placed on the model. `realistic` samples the texture for fine detail and makes a larger file; it needs one base color texture, with UVs, on every part of the model. `cartoon` makes flat, uniform color regions and a smaller file, and also works with vertex colors.",
+					"options": [
 						{
-							name: 'Cartoon',
-							value: 'cartoon',
+							"name": "Cartoon",
+							"value": "cartoon"
 						},
 						{
-							name: 'Realistic',
-							value: 'realistic',
-						},
-					],
-				},
-			],
-		},
+							"name": "Realistic",
+							"value": "realistic"
+						}
+					]
+				}
+			]
+		}
 	],
-	printSplit: [
+	"printSplit": [
 		{
-			displayName: 'Input Task ID',
-			name: 'inputTaskId',
-			type: 'string',
-			default: '',
-			description:
-				'A SUCCEEDED task of yours whose model to split: Image to 3D, Multi-Image to 3D, Text to 3D (a preview, refine, or one-call task), or a Retexture, Remesh, Convert or Resize of one of those. The model must be generated with Meshy 6 or Meshy 7, including `meshy-6-lite`.',
-			required: true,
-			displayOptions: {
-				show: {
-					resource: ['printSplit'],
-					operation: ['create'],
-				},
-			},
+			"displayName": "Input Task ID",
+			"name": "inputTaskId",
+			"type": "string",
+			"default": "",
+			"description": "A SUCCEEDED task of yours whose model to split: Image to 3D, Multi-Image to 3D, Text to 3D (a preview, refine, or one-call task), or a Retexture, Remesh, Convert or Resize of one of those. The model must be generated with Meshy 6 or Meshy 7, including `meshy-6-lite`.",
+			"required": true,
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"printSplit"
+					],
+					"operation": [
+						"create"
+					]
+				}
+			}
 		},
 		{
-			displayName: 'Additional Fields',
-			name: 'additionalFields',
-			type: 'collection',
-			placeholder: 'Add Field',
-			default: {},
-			displayOptions: {
-				show: {
-					resource: ['printSplit'],
-					operation: ['create'],
-				},
+			"displayName": "Additional Fields",
+			"name": "additionalFields",
+			"type": "collection",
+			"placeholder": "Add Field",
+			"default": {},
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"printSplit"
+					],
+					"operation": [
+						"create"
+					]
+				}
 			},
-			options: [
+			"options": [
 				{
-					displayName: 'Connector Height',
-					name: 'connectorHeight',
-					type: 'number',
-					default: 0.1,
-					description:
-						"How far the connector sticks out of the cut, in the model's own units (those of the `glb`). Only used when `connectors` is `true`, but checked even when it is `false`.",
-					typeOptions: {
-						minValue: 0.1,
-						maxValue: 0.8,
-						numberPrecision: 2,
-					},
+					"displayName": "Connector Height",
+					"name": "connectorHeight",
+					"type": "number",
+					"default": 0.1,
+					"description": "How far the connector sticks out of the cut, in the model's own units (those of the `glb`). Only used when `connectors` is `true`, but checked even when it is `false`.",
+					"typeOptions": {
+						"minValue": 0.1,
+						"maxValue": 0.8,
+						"numberPrecision": 2
+					}
 				},
 				{
-					displayName: 'Connector Size',
-					name: 'connectorSize',
-					type: 'number',
-					default: 0.5,
-					description:
-						"The connector's size, as a fraction of the widest circle that fits in the cut face. Only used when `connectors` is `true`, but checked even when it is `false`.",
-					typeOptions: {
-						minValue: 0.1,
-						maxValue: 0.8,
-						numberPrecision: 2,
-					},
+					"displayName": "Connector Size",
+					"name": "connectorSize",
+					"type": "number",
+					"default": 0.5,
+					"description": "The connector's size, as a fraction of the widest circle that fits in the cut face. Only used when `connectors` is `true`, but checked even when it is `false`.",
+					"typeOptions": {
+						"minValue": 0.1,
+						"maxValue": 0.8,
+						"numberPrecision": 2
+					}
 				},
 				{
-					displayName: 'Connector Type',
-					name: 'connectorType',
-					type: 'options',
-					default: 'cube',
-					description: "The connector's shape. Only used when `connectors` is `true`.",
-					options: [
+					"displayName": "Connector Type",
+					"name": "connectorType",
+					"type": "options",
+					"default": "cube",
+					"description": "The connector's shape. Only used when `connectors` is `true`.",
+					"options": [
 						{
-							name: 'Cube',
-							value: 'cube',
+							"name": "Cube",
+							"value": "cube"
 						},
 						{
-							name: 'Cylinder',
-							value: 'cylinder',
+							"name": "Cylinder",
+							"value": "cylinder"
+						}
+					]
+				},
+				{
+					"displayName": "Connectors",
+					"name": "connectors",
+					"type": "boolean",
+					"default": false,
+					"description": "Whether to add mortise-and-tenon connectors at each cut so the printed parts fit together. If Meshy can't place them, the split still succeeds without them, and the response doesn't say so."
+				},
+				{
+					"displayName": "Keep Texture",
+					"name": "keepTexture",
+					"type": "boolean",
+					"default": false,
+					"description": "Whether to whether to keep the input model's texture on the parts. `true` gives every part the input's texture and lists the maps in `output.texture_urls`; `glb`, `fbx`, `usdz` and `blend` hold it, an `obj` comes with an `mtl`, and `stl` and `3mf` hold geometry only."
+				},
+				{
+					"displayName": "Layout",
+					"name": "layout",
+					"type": "options",
+					"default": "assembled",
+					"description": "How the parts are arranged in every file and in the preview. `assembled`: the parts stay where they were in the model. `on_plate`: the parts are laid flat and spread out on a build plate, ready to slice; an `obj` file in this layout is Z-up, in millimeters, and also scaled to at most 150 mm on its longest side.",
+					"options": [
+						{
+							"name": "Assembled",
+							"value": "assembled"
 						},
+						{
+							"name": "On_plate",
+							"value": "on_plate"
+						}
+					]
+				},
+				{
+					"displayName": "Mode",
+					"name": "mode",
+					"type": "options",
+					"default": "auto",
+					"description": "How to divide the model. `auto`: Meshy chooses the cuts. `by_parts`: cut into the parts you name in `prompt`, such as head, torso and legs.",
+					"options": [
+						{
+							"name": "Auto",
+							"value": "auto"
+						},
+						{
+							"name": "By_color",
+							"value": "by_color"
+						},
+						{
+							"name": "By_parts",
+							"value": "by_parts"
+						}
+					]
+				},
+				{
+					"displayName": "Prompt",
+					"name": "prompt",
+					"type": "string",
+					"default": "",
+					"description": "The parts to split into, in any language, such as `head, torso, left arm, right arm, legs`. Required when `mode` is `by_parts` or `by_color` (`400` if missing or blank); not used with `auto`, though the 600-character limit still applies. Name 1 to 10 parts.",
+					"typeOptions": {
+						"rows": 3
+					}
+				},
+				{
+					"displayName": "Target Formats",
+					"name": "targetFormats",
+					"type": "multiOptions",
+					"default": [
+						"glb"
 					],
-				},
-				{
-					displayName: 'Connectors',
-					name: 'connectors',
-					type: 'boolean',
-					default: false,
-					description:
-						"Whether to add mortise-and-tenon connectors at each cut so the printed parts fit together. If Meshy can't place them, the split still succeeds without them, and the response doesn't say so.",
-				},
-				{
-					displayName: 'Keep Texture',
-					name: 'keepTexture',
-					type: 'boolean',
-					default: false,
-					description:
-						"Whether to whether to keep the input model's texture on the parts. `true` gives every part the input's texture and lists the maps in `output.texture_urls`; `glb`, `fbx`, `usdz` and `blend` hold it, an `obj` comes with an `mtl`, and `stl` and `3mf` hold geometry only.",
-				},
-				{
-					displayName: 'Layout',
-					name: 'layout',
-					type: 'options',
-					default: 'assembled',
-					description:
-						'How the parts are arranged in every file and in the preview. `assembled`: the parts stay where they were in the model. `on_plate`: the parts are laid flat and spread out on a build plate, ready to slice; an `obj` file in this layout is Z-up, in millimeters, and also scaled to at most 150 mm on its longest side.',
-					options: [
+					"description": "The formats to export, in addition to `glb`, which always comes back. Duplicates are dropped. In `3mf`, each part is its own object, ready for a slicer. `stl` can't hold separate objects, so it fuses the parts into one solid.",
+					"options": [
 						{
-							name: 'Assembled',
-							value: 'assembled',
+							"name": "3mf",
+							"value": "3mf"
 						},
 						{
-							name: 'On_plate',
-							value: 'on_plate',
-						},
-					],
-				},
-				{
-					displayName: 'Mode',
-					name: 'mode',
-					type: 'options',
-					default: 'auto',
-					description:
-						'How to divide the model. `auto`: Meshy chooses the cuts. `by_parts`: cut into the parts you name in `prompt`, such as head, torso and legs.',
-					options: [
-						{
-							name: 'Auto',
-							value: 'auto',
+							"name": "Blend",
+							"value": "blend"
 						},
 						{
-							name: 'By_color',
-							value: 'by_color',
+							"name": "Fbx",
+							"value": "fbx"
 						},
 						{
-							name: 'By_parts',
-							value: 'by_parts',
-						},
-					],
-				},
-				{
-					displayName: 'Prompt',
-					name: 'prompt',
-					type: 'string',
-					default: '',
-					description:
-						'The parts to split into, in any language, such as `head, torso, left arm, right arm, legs`. Required when `mode` is `by_parts` or `by_color` (`400` if missing or blank); not used with `auto`, though the 600-character limit still applies. Name 1 to 10 parts.',
-					typeOptions: {
-						rows: 3,
-					},
-				},
-				{
-					displayName: 'Target Formats',
-					name: 'targetFormats',
-					type: 'multiOptions',
-					default: ['glb'],
-					description:
-						"The formats to export, in addition to `glb`, which always comes back. Duplicates are dropped. In `3mf`, each part is its own object, ready for a slicer. `stl` can't hold separate objects, so it fuses the parts into one solid.",
-					options: [
-						{
-							name: '3mf',
-							value: '3mf',
+							"name": "Glb",
+							"value": "glb"
 						},
 						{
-							name: 'Blend',
-							value: 'blend',
+							"name": "Obj",
+							"value": "obj"
 						},
 						{
-							name: 'Fbx',
-							value: 'fbx',
+							"name": "Stl",
+							"value": "stl"
 						},
 						{
-							name: 'Glb',
-							value: 'glb',
-						},
-						{
-							name: 'Obj',
-							value: 'obj',
-						},
-						{
-							name: 'Stl',
-							value: 'stl',
-						},
-						{
-							name: 'Usdz',
-							value: 'usdz',
-						},
-					],
-				},
-			],
-		},
+							"name": "Usdz",
+							"value": "usdz"
+						}
+					]
+				}
+			]
+		}
 	],
-	relief: [
+	"relief": [
 		{
-			displayName: 'Additional Fields',
-			name: 'additionalFields',
-			type: 'collection',
-			placeholder: 'Add Field',
-			default: {},
-			displayOptions: {
-				show: {
-					resource: ['relief'],
-					operation: ['create'],
-				},
+			"displayName": "Additional Fields",
+			"name": "additionalFields",
+			"type": "collection",
+			"placeholder": "Add Field",
+			"default": {},
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"relief"
+					],
+					"operation": [
+						"create"
+					]
+				}
 			},
-			options: [
+			"options": [
 				{
-					displayName: 'Base Thickness (Mm)',
-					name: 'baseThicknessMm',
-					type: 'number',
-					default: 0,
-					description:
-						'The thickness of the base plate, from `0.1` to `10` millimeters. Defaults to `1`, or `0` with `remove_base` `true`. With `remove_base` `true`, leave it out or send `0`; any other value returns `400`.',
-					typeOptions: {
-						minValue: 0,
-						maxValue: 10,
-						numberPrecision: 2,
-					},
+					"displayName": "Base Thickness (Mm)",
+					"name": "baseThicknessMm",
+					"type": "number",
+					"default": 0,
+					"description": "The thickness of the base plate, from `0.1` to `10` millimeters. Defaults to `1`, or `0` with `remove_base` `true`. With `remove_base` `true`, leave it out or send `0`; any other value returns `400`.",
+					"typeOptions": {
+						"minValue": 0,
+						"maxValue": 10,
+						"numberPrecision": 2
+					}
 				},
 				{
-					displayName: 'Bend Angle',
-					name: 'bendAngle',
-					type: 'number',
-					default: 60,
-					description:
-						"The arc the bend spans, in degrees. Below `1`, the relief stays flat. Only used when `bend_mode` isn't `off`, but checked even when it is `off`.",
-					typeOptions: {
-						minValue: 0,
-						maxValue: 360,
-						numberPrecision: 2,
-					},
+					"displayName": "Bend Angle",
+					"name": "bendAngle",
+					"type": "number",
+					"default": 60,
+					"description": "The arc the bend spans, in degrees. Below `1`, the relief stays flat. Only used when `bend_mode` isn't `off`, but checked even when it is `off`.",
+					"typeOptions": {
+						"minValue": 0,
+						"maxValue": 360,
+						"numberPrecision": 2
+					}
 				},
 				{
-					displayName: 'Bend Axis',
-					name: 'bendAxis',
-					type: 'options',
-					default: 'xz',
-					description:
-						"Which edges the bend curls. `xz`: the left and right edges. `yz`: the top and bottom edges. Only used when `bend_mode` isn't `off`, but checked even when it is `off`.",
-					options: [
+					"displayName": "Bend Axis",
+					"name": "bendAxis",
+					"type": "options",
+					"default": "xz",
+					"description": "Which edges the bend curls. `xz`: the left and right edges. `yz`: the top and bottom edges. Only used when `bend_mode` isn't `off`, but checked even when it is `off`.",
+					"options": [
 						{
-							name: 'Xz',
-							value: 'xz',
+							"name": "Xz",
+							"value": "xz"
 						},
 						{
-							name: 'Yz',
-							value: 'yz',
+							"name": "Yz",
+							"value": "yz"
+						}
+					]
+				},
+				{
+					"displayName": "Bend Mode",
+					"name": "bendMode",
+					"type": "options",
+					"default": "off",
+					"description": "Whether to bend the relief. `off`: flat. `convex`: the front bulges outward. `concave`: the front curves inward.",
+					"options": [
+						{
+							"name": "Concave",
+							"value": "concave"
 						},
+						{
+							"name": "Convex",
+							"value": "convex"
+						},
+						{
+							"name": "Off",
+							"value": "off"
+						}
+					]
+				},
+				{
+					"displayName": "Carving Depth (Mm)",
+					"name": "carvingDepthMm",
+					"type": "number",
+					"default": 0,
+					"description": "How deep the relief is carved, in millimeters. Defaults to `6` for `high` and `3` for `low`. With `remove_base` `true`, `0` leaves an empty model; the task still succeeds and is charged.",
+					"typeOptions": {
+						"minValue": 0,
+						"maxValue": 60,
+						"numberPrecision": 2
+					}
+				},
+				{
+					"displayName": "Carving Mode",
+					"name": "carvingMode",
+					"type": "options",
+					"default": "emboss",
+					"description": "`emboss`: the nearer parts of the photo stand out. `engrave`: the depth is inverted, so the nearer parts are cut in. The depth map is the same in both modes.",
+					"options": [
+						{
+							"name": "Emboss",
+							"value": "emboss"
+						},
+						{
+							"name": "Engrave",
+							"value": "engrave"
+						}
+					]
+				},
+				{
+					"displayName": "Color Mapping",
+					"name": "colorMapping",
+					"type": "boolean",
+					"default": false,
+					"description": "Whether to whether to color the model with the photo. The GLB, OBJ, FBX, and USDZ files carry color. STL and 3MF files stay white. The texture is returned in `output.texture_urls`."
+				},
+				{
+					"displayName": "Mesh Resolution",
+					"name": "meshResolution",
+					"type": "number",
+					"default": 1024,
+					"description": "The number of mesh points along the photo's longer side. A higher value keeps finer detail and makes larger files. At the default `1024`, the GLB file is about 40 to 50 MB and the STL file about 80 to 105 MB, and a square photo gives the larger sizes; at `2048`, about 150 MB and 300 MB.",
+					"typeOptions": {
+						"minValue": 512,
+						"maxValue": 2048
+					}
+				},
+				{
+					"displayName": "Removal Threshold",
+					"name": "removalThreshold",
+					"type": "number",
+					"default": 0.01,
+					"description": "The depth below which `remove_base` cuts the background away, where the depth map runs from `0` to `1`. Only used when `remove_base` is `true`, but checked even when it is `false`. A high value can cut away the whole relief and leave an empty model; the task still succeeds and is charged.",
+					"typeOptions": {
+						"minValue": 0.01,
+						"maxValue": 1,
+						"numberPrecision": 2
+					}
+				},
+				{
+					"displayName": "Remove Base",
+					"name": "removeBase",
+					"type": "boolean",
+					"default": false,
+					"description": "Whether to whether to cut away the background below `removal_threshold` and build no base plate"
+				},
+				{
+					"displayName": "Should Generate Model",
+					"name": "shouldGenerateModel",
+					"type": "boolean",
+					"default": true,
+					"description": "Whether to whether to build the relief model. `false` makes the depth map only, with `model_urls` `{}` and `thumbnail_url` `null`. The geometry parameters are still checked, but unused. It doesn't change the credit cost."
+				},
+				{
+					"displayName": "Size (Mm)",
+					"name": "sizeMm",
+					"type": "number",
+					"default": 60,
+					"description": "The length of the photo's longer side on the model, measured flat before any bend, in millimeters. With `remove_base`, the model can be smaller.",
+					"typeOptions": {
+						"minValue": 20,
+						"maxValue": 250,
+						"numberPrecision": 2
+					}
+				},
+				{
+					"displayName": "Target Formats",
+					"name": "targetFormats",
+					"type": "multiOptions",
+					"default": [
+						"glb"
 					],
+					"description": "The file formats to generate and return in `model_urls`; listing fewer can shorten the task. An `obj` comes with an `mtl`. STL and 3MF files keep the relief's real size.",
+					"options": [
+						{
+							"name": "3mf",
+							"value": "3mf"
+						},
+						{
+							"name": "Fbx",
+							"value": "fbx"
+						},
+						{
+							"name": "Glb",
+							"value": "glb"
+						},
+						{
+							"name": "Obj",
+							"value": "obj"
+						},
+						{
+							"name": "Stl",
+							"value": "stl"
+						},
+						{
+							"name": "Usdz",
+							"value": "usdz"
+						}
+					]
 				},
 				{
-					displayName: 'Bend Mode',
-					name: 'bendMode',
-					type: 'options',
-					default: 'off',
-					description:
-						'Whether to bend the relief. `off`: flat. `convex`: the front bulges outward. `concave`: the front curves inward.',
-					options: [
+					"displayName": "Variant",
+					"name": "variant",
+					"type": "options",
+					"default": "low",
+					"description": "The relief style; it shapes the depth map and sets the default `carving_depth_mm`. `high`: deeper carving, for 3D-printed pieces. `low`: shallow carving, for laser engraving, CNC carving and thin plaques. Any other non-empty value returns `400`.",
+					"options": [
 						{
-							name: 'Concave',
-							value: 'concave',
+							"name": "High",
+							"value": "high"
 						},
 						{
-							name: 'Convex',
-							value: 'convex',
-						},
-						{
-							name: 'Off',
-							value: 'off',
-						},
-					],
-				},
-				{
-					displayName: 'Carving Depth (Mm)',
-					name: 'carvingDepthMm',
-					type: 'number',
-					default: 0,
-					description:
-						'How deep the relief is carved, in millimeters. Defaults to `6` for `high` and `3` for `low`. With `remove_base` `true`, `0` leaves an empty model; the task still succeeds and is charged.',
-					typeOptions: {
-						minValue: 0,
-						maxValue: 60,
-						numberPrecision: 2,
-					},
-				},
-				{
-					displayName: 'Carving Mode',
-					name: 'carvingMode',
-					type: 'options',
-					default: 'emboss',
-					description:
-						'`emboss`: the nearer parts of the photo stand out. `engrave`: the depth is inverted, so the nearer parts are cut in. The depth map is the same in both modes.',
-					options: [
-						{
-							name: 'Emboss',
-							value: 'emboss',
-						},
-						{
-							name: 'Engrave',
-							value: 'engrave',
-						},
-					],
-				},
-				{
-					displayName: 'Color Mapping',
-					name: 'colorMapping',
-					type: 'boolean',
-					default: false,
-					description:
-						'Whether to whether to color the model with the photo. The GLB, OBJ, FBX, and USDZ files carry color. STL and 3MF files stay white. The texture is returned in `output.texture_urls`.',
-				},
-				{
-					displayName: 'Mesh Resolution',
-					name: 'meshResolution',
-					type: 'number',
-					default: 1024,
-					description:
-						"The number of mesh points along the photo's longer side. A higher value keeps finer detail and makes larger files. At the default `1024`, the GLB file is about 40 to 50 MB and the STL file about 80 to 105 MB, and a square photo gives the larger sizes; at `2048`, about 150 MB and 300 MB.",
-					typeOptions: {
-						minValue: 512,
-						maxValue: 2048,
-					},
-				},
-				{
-					displayName: 'Removal Threshold',
-					name: 'removalThreshold',
-					type: 'number',
-					default: 0.01,
-					description:
-						'The depth below which `remove_base` cuts the background away, where the depth map runs from `0` to `1`. Only used when `remove_base` is `true`, but checked even when it is `false`. A high value can cut away the whole relief and leave an empty model; the task still succeeds and is charged.',
-					typeOptions: {
-						minValue: 0.01,
-						maxValue: 1,
-						numberPrecision: 2,
-					},
-				},
-				{
-					displayName: 'Remove Base',
-					name: 'removeBase',
-					type: 'boolean',
-					default: false,
-					description:
-						'Whether to whether to cut away the background below `removal_threshold` and build no base plate',
-				},
-				{
-					displayName: 'Should Generate Model',
-					name: 'shouldGenerateModel',
-					type: 'boolean',
-					default: true,
-					description:
-						"Whether to whether to build the relief model. `false` makes the depth map only, with `model_urls` `{}` and `thumbnail_url` `null`. The geometry parameters are still checked, but unused. It doesn't change the credit cost.",
-				},
-				{
-					displayName: 'Size (Mm)',
-					name: 'sizeMm',
-					type: 'number',
-					default: 60,
-					description:
-						"The length of the photo's longer side on the model, measured flat before any bend, in millimeters. With `remove_base`, the model can be smaller.",
-					typeOptions: {
-						minValue: 20,
-						maxValue: 250,
-						numberPrecision: 2,
-					},
-				},
-				{
-					displayName: 'Target Formats',
-					name: 'targetFormats',
-					type: 'multiOptions',
-					default: ['glb'],
-					description:
-						"The file formats to generate and return in `model_urls`; listing fewer can shorten the task. An `obj` comes with an `mtl`. STL and 3MF files keep the relief's real size.",
-					options: [
-						{
-							name: '3mf',
-							value: '3mf',
-						},
-						{
-							name: 'Fbx',
-							value: 'fbx',
-						},
-						{
-							name: 'Glb',
-							value: 'glb',
-						},
-						{
-							name: 'Obj',
-							value: 'obj',
-						},
-						{
-							name: 'Stl',
-							value: 'stl',
-						},
-						{
-							name: 'Usdz',
-							value: 'usdz',
-						},
-					],
-				},
-				{
-					displayName: 'Variant',
-					name: 'variant',
-					type: 'options',
-					default: 'low',
-					description:
-						'The relief style; it shapes the depth map and sets the default `carving_depth_mm`. `high`: deeper carving, for 3D-printed pieces. `low`: shallow carving, for laser engraving, CNC carving and thin plaques. Any other non-empty value returns `400`.',
-					options: [
-						{
-							name: 'High',
-							value: 'high',
-						},
-						{
-							name: 'Low',
-							value: 'low',
-						},
-					],
-				},
-			],
-		},
+							"name": "Low",
+							"value": "low"
+						}
+					]
+				}
+			]
+		}
 	],
-	printRepair: [
+	"printRepair": [
 		{
-			displayName: 'Additional Fields',
-			name: 'additionalFields',
-			type: 'collection',
-			placeholder: 'Add Field',
-			default: {},
-			displayOptions: {
-				show: {
-					resource: ['printRepair'],
-					operation: ['create'],
-				},
+			"displayName": "Additional Fields",
+			"name": "additionalFields",
+			"type": "collection",
+			"placeholder": "Add Field",
+			"default": {},
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"printRepair"
+					],
+					"operation": [
+						"create"
+					]
+				}
 			},
-			options: [
+			"options": [
 				{
-					displayName: 'Intended Print Height (Mm)',
-					name: 'intendedPrintHeightMm',
-					type: 'number',
-					default: 1,
-					description:
-						"The print's height in millimeters, rounded to a whole millimeter. Only GLB input has a known up direction (any `input_task_id`, or a `.glb` `model_url`); a height for another `model_url` format returns `400`, so use `intended_print_longest_side_mm` there.",
-					typeOptions: {
-						minValue: 1,
-						maxValue: 1000,
-						numberPrecision: 2,
-					},
+					"displayName": "Intended Print Height (Mm)",
+					"name": "intendedPrintHeightMm",
+					"type": "number",
+					"default": 1,
+					"description": "The print's height in millimeters, rounded to a whole millimeter. Only GLB input has a known up direction (any `input_task_id`, or a `.glb` `model_url`); a height for another `model_url` format returns `400`, so use `intended_print_longest_side_mm` there.",
+					"typeOptions": {
+						"minValue": 1,
+						"maxValue": 1000,
+						"numberPrecision": 2
+					}
 				},
 				{
-					displayName: 'Intended Print Longest Side (Mm)',
-					name: 'intendedPrintLongestSideMm',
-					type: 'number',
-					default: 1,
-					description:
-						"The print's longest side in millimeters, rounded to a whole millimeter, for any input format. Send this or `intended_print_height_mm`, not both (`400`).",
-					typeOptions: {
-						minValue: 1,
-						maxValue: 1000,
-						numberPrecision: 2,
-					},
+					"displayName": "Intended Print Longest Side (Mm)",
+					"name": "intendedPrintLongestSideMm",
+					"type": "number",
+					"default": 1,
+					"description": "The print's longest side in millimeters, rounded to a whole millimeter, for any input format. Send this or `intended_print_height_mm`, not both (`400`).",
+					"typeOptions": {
+						"minValue": 1,
+						"maxValue": 1000,
+						"numberPrecision": 2
+					}
 				},
 				{
-					displayName: 'Printer Type',
-					name: 'printerType',
-					type: 'options',
-					default: 'fdm',
-					description:
-						'The printer, which sets the thinnest wall that prints: `fdm` (1.0 mm), `sla` (0.8 mm) or `full_color` (2.0 mm). Any other value returns `400` (`unknown printer type "&lt;value&gt;"`).',
-					options: [
+					"displayName": "Printer Type",
+					"name": "printerType",
+					"type": "options",
+					"default": "fdm",
+					"description": "The printer, which sets the thinnest wall that prints: `fdm` (1.0 mm), `sla` (0.8 mm) or `full_color` (2.0 mm). Any other value returns `400` (`unknown printer type \"&lt;value&gt;\"`).",
+					"options": [
 						{
-							name: 'Fdm',
-							value: 'fdm',
+							"name": "Fdm",
+							"value": "fdm"
 						},
 						{
-							name: 'Full_color',
-							value: 'full_color',
+							"name": "Full_color",
+							"value": "full_color"
 						},
 						{
-							name: 'Sla',
-							value: 'sla',
-						},
-					],
+							"name": "Sla",
+							"value": "sla"
+						}
+					]
 				},
 				{
-					displayName: 'Thumbnail Resolution',
-					name: 'thumbnailResolution',
-					type: 'options',
-					default: 512,
-					description:
-						"The width and height, in pixels, of the task's preview images: `512` or `1024`. It applies to `output.thumbnail_url` and to any optional preview you request. Any other value returns `400`.",
-					options: [
+					"displayName": "Thumbnail Resolution",
+					"name": "thumbnailResolution",
+					"type": "options",
+					"default": 512,
+					"description": "The width and height, in pixels, of the task's preview images: `512` or `1024`. It applies to `output.thumbnail_url` and to any optional preview you request. Any other value returns `400`.",
+					"options": [
 						{
-							name: '1024',
-							value: 1024,
+							"name": "1024",
+							"value": 1024
 						},
 						{
-							name: '512',
-							value: 512,
-						},
-					],
-				},
-			],
-		},
+							"name": "512",
+							"value": 512
+						}
+					]
+				}
+			]
+		}
 	],
-	printAnalyze: [
+	"printAnalyze": [
 		{
-			displayName: 'Additional Fields',
-			name: 'additionalFields',
-			type: 'collection',
-			placeholder: 'Add Field',
-			default: {},
-			displayOptions: {
-				show: {
-					resource: ['printAnalyze'],
-					operation: ['create'],
-				},
-			},
-			options: [
-				{
-					displayName: 'Intended Print Height (Mm)',
-					name: 'intendedPrintHeightMm',
-					type: 'number',
-					default: 1,
-					description:
-						"The print's height in millimeters, rounded to a whole millimeter. Only GLB input has a known up direction (any `input_task_id`, or a `.glb` `model_url`); a height for another `model_url` format returns `400`, so use `intended_print_longest_side_mm` there.",
-					typeOptions: {
-						minValue: 1,
-						maxValue: 1000,
-						numberPrecision: 2,
-					},
-				},
-				{
-					displayName: 'Intended Print Longest Side (Mm)',
-					name: 'intendedPrintLongestSideMm',
-					type: 'number',
-					default: 1,
-					description:
-						"The print's longest side in millimeters, rounded to a whole millimeter, for any input format. Send this or `intended_print_height_mm`, not both (`400`).",
-					typeOptions: {
-						minValue: 1,
-						maxValue: 1000,
-						numberPrecision: 2,
-					},
-				},
-				{
-					displayName: 'Printer Type',
-					name: 'printerType',
-					type: 'options',
-					default: 'fdm',
-					description:
-						'The printer, which sets the thinnest wall that prints: `fdm` (1.0 mm), `sla` (0.8 mm) or `full_color` (2.0 mm). Any other value returns `400` (`unknown printer type "&lt;value&gt;"`).',
-					options: [
-						{
-							name: 'Fdm',
-							value: 'fdm',
-						},
-						{
-							name: 'Full_color',
-							value: 'full_color',
-						},
-						{
-							name: 'Sla',
-							value: 'sla',
-						},
+			"displayName": "Additional Fields",
+			"name": "additionalFields",
+			"type": "collection",
+			"placeholder": "Add Field",
+			"default": {},
+			"displayOptions": {
+				"show": {
+					"resource": [
+						"printAnalyze"
 					],
+					"operation": [
+						"create"
+					]
+				}
+			},
+			"options": [
+				{
+					"displayName": "Intended Print Height (Mm)",
+					"name": "intendedPrintHeightMm",
+					"type": "number",
+					"default": 1,
+					"description": "The print's height in millimeters, rounded to a whole millimeter. Only GLB input has a known up direction (any `input_task_id`, or a `.glb` `model_url`); a height for another `model_url` format returns `400`, so use `intended_print_longest_side_mm` there.",
+					"typeOptions": {
+						"minValue": 1,
+						"maxValue": 1000,
+						"numberPrecision": 2
+					}
 				},
-			],
-		},
-	],
+				{
+					"displayName": "Intended Print Longest Side (Mm)",
+					"name": "intendedPrintLongestSideMm",
+					"type": "number",
+					"default": 1,
+					"description": "The print's longest side in millimeters, rounded to a whole millimeter, for any input format. Send this or `intended_print_height_mm`, not both (`400`).",
+					"typeOptions": {
+						"minValue": 1,
+						"maxValue": 1000,
+						"numberPrecision": 2
+					}
+				},
+				{
+					"displayName": "Printer Type",
+					"name": "printerType",
+					"type": "options",
+					"default": "fdm",
+					"description": "The printer, which sets the thinnest wall that prints: `fdm` (1.0 mm), `sla` (0.8 mm) or `full_color` (2.0 mm). Any other value returns `400` (`unknown printer type \"&lt;value&gt;\"`).",
+					"options": [
+						{
+							"name": "Fdm",
+							"value": "fdm"
+						},
+						{
+							"name": "Full_color",
+							"value": "full_color"
+						},
+						{
+							"name": "Sla",
+							"value": "sla"
+						}
+					]
+				}
+			]
+		}
+	]
 };
 
 export const bodyFields: Record<string, BodyField[]> = {
-	textTo3d: [
+	"textTo3d": [
 		{
-			param: 'shouldTexture',
-			api: 'should_texture',
-			kind: 'boolean',
-			top: false,
+			"param": "shouldTexture",
+			"api": "should_texture",
+			"kind": "boolean",
+			"top": false
 		},
 		{
-			param: 'textureModel',
-			api: 'texture_model',
-			kind: 'options',
-			top: true,
+			"param": "textureModel",
+			"api": "texture_model",
+			"kind": "options",
+			"top": true
 		},
 		{
-			param: 'prompt',
-			api: 'prompt',
-			kind: 'string',
-			top: true,
+			"param": "prompt",
+			"api": "prompt",
+			"kind": "string",
+			"top": true
 		},
 		{
-			param: 'previewTaskId',
-			api: 'preview_task_id',
-			kind: 'string',
-			top: true,
+			"param": "previewTaskId",
+			"api": "preview_task_id",
+			"kind": "string",
+			"top": true
 		},
 		{
-			param: 'aiModel',
-			api: 'ai_model',
-			kind: 'options',
-			top: true,
-			allowCustom: true,
+			"param": "aiModel",
+			"api": "ai_model",
+			"kind": "options",
+			"top": true,
+			"allowCustom": true
 		},
 		{
-			param: 'geometryResolution',
-			api: 'geometry_resolution',
-			kind: 'options',
-			top: false,
+			"param": "geometryResolution",
+			"api": "geometry_resolution",
+			"kind": "options",
+			"top": false
 		},
 		{
-			param: 'shouldRemesh',
-			api: 'should_remesh',
-			kind: 'boolean',
-			top: false,
+			"param": "shouldRemesh",
+			"api": "should_remesh",
+			"kind": "boolean",
+			"top": false
 		},
 		{
-			param: 'topology',
-			api: 'topology',
-			kind: 'options',
-			top: false,
+			"param": "topology",
+			"api": "topology",
+			"kind": "options",
+			"top": false
 		},
 		{
-			param: 'decimationMode',
-			api: 'decimation_mode',
-			kind: 'options',
-			top: false,
+			"param": "decimationMode",
+			"api": "decimation_mode",
+			"kind": "options",
+			"top": false
 		},
 		{
-			param: 'targetPolycount',
-			api: 'target_polycount',
-			kind: 'number',
-			top: false,
+			"param": "targetPolycount",
+			"api": "target_polycount",
+			"kind": "number",
+			"top": false
 		},
 		{
-			param: 'poseMode',
-			api: 'pose_mode',
-			kind: 'options',
-			top: false,
+			"param": "poseMode",
+			"api": "pose_mode",
+			"kind": "options",
+			"top": false
 		},
 		{
-			param: 'texturePrompt',
-			api: 'texture_prompt',
-			kind: 'string',
-			top: false,
+			"param": "texturePrompt",
+			"api": "texture_prompt",
+			"kind": "string",
+			"top": false
 		},
 		{
-			param: 'textureImageUrl',
-			api: 'texture_image_url',
-			kind: 'string',
-			top: false,
+			"param": "textureImageUrl",
+			"api": "texture_image_url",
+			"kind": "string",
+			"top": false
 		},
 		{
-			param: 'enablePbr',
-			api: 'enable_pbr',
-			kind: 'boolean',
-			top: false,
+			"param": "enablePbr",
+			"api": "enable_pbr",
+			"kind": "boolean",
+			"top": false
 		},
 		{
-			param: 'textureResolution',
-			api: 'texture_resolution',
-			kind: 'options',
-			top: false,
+			"param": "textureResolution",
+			"api": "texture_resolution",
+			"kind": "options",
+			"top": false
 		},
 		{
-			param: 'removeLighting',
-			api: 'remove_lighting',
-			kind: 'boolean',
-			top: false,
+			"param": "removeLighting",
+			"api": "remove_lighting",
+			"kind": "boolean",
+			"top": false
 		},
 		{
-			param: 'targetFormats',
-			api: 'target_formats',
-			kind: 'multiOptions',
-			top: false,
+			"param": "targetFormats",
+			"api": "target_formats",
+			"kind": "multiOptions",
+			"top": false
 		},
 		{
-			param: 'alphaThumbnail',
-			api: 'alpha_thumbnail',
-			kind: 'boolean',
-			top: false,
+			"param": "alphaThumbnail",
+			"api": "alpha_thumbnail",
+			"kind": "boolean",
+			"top": false
 		},
 		{
-			param: 'thumbnailResolution',
-			api: 'thumbnail_resolution',
-			kind: 'options',
-			top: false,
+			"param": "thumbnailResolution",
+			"api": "thumbnail_resolution",
+			"kind": "options",
+			"top": false
 		},
 		{
-			param: 'moderation',
-			api: 'moderation',
-			kind: 'boolean',
-			top: false,
+			"param": "moderation",
+			"api": "moderation",
+			"kind": "boolean",
+			"top": false
 		},
 		{
-			param: 'autoSize',
-			api: 'auto_size',
-			kind: 'boolean',
-			top: false,
+			"param": "autoSize",
+			"api": "auto_size",
+			"kind": "boolean",
+			"top": false
 		},
 		{
-			param: 'originAt',
-			api: 'origin_at',
-			kind: 'options',
-			top: false,
-		},
+			"param": "originAt",
+			"api": "origin_at",
+			"kind": "options",
+			"top": false
+		}
 	],
-	imageTo3d: [
+	"imageTo3d": [
 		{
-			param: 'aiModel',
-			api: 'ai_model',
-			kind: 'options',
-			top: true,
-			allowCustom: true,
+			"param": "aiModel",
+			"api": "ai_model",
+			"kind": "options",
+			"top": true,
+			"allowCustom": true
 		},
 		{
-			param: 'geometryResolution',
-			api: 'geometry_resolution',
-			kind: 'options',
-			top: false,
+			"param": "geometryResolution",
+			"api": "geometry_resolution",
+			"kind": "options",
+			"top": false
 		},
 		{
-			param: 'shouldTexture',
-			api: 'should_texture',
-			kind: 'boolean',
-			top: false,
+			"param": "shouldTexture",
+			"api": "should_texture",
+			"kind": "boolean",
+			"top": false
 		},
 		{
-			param: 'textureModel',
-			api: 'texture_model',
-			kind: 'options',
-			top: true,
+			"param": "textureModel",
+			"api": "texture_model",
+			"kind": "options",
+			"top": true
 		},
 		{
-			param: 'enablePbr',
-			api: 'enable_pbr',
-			kind: 'boolean',
-			top: false,
+			"param": "enablePbr",
+			"api": "enable_pbr",
+			"kind": "boolean",
+			"top": false
 		},
 		{
-			param: 'textureResolution',
-			api: 'texture_resolution',
-			kind: 'options',
-			top: false,
+			"param": "textureResolution",
+			"api": "texture_resolution",
+			"kind": "options",
+			"top": false
 		},
 		{
-			param: 'texturePrompt',
-			api: 'texture_prompt',
-			kind: 'string',
-			top: false,
+			"param": "texturePrompt",
+			"api": "texture_prompt",
+			"kind": "string",
+			"top": false
 		},
 		{
-			param: 'textureImageUrl',
-			api: 'texture_image_url',
-			kind: 'string',
-			top: false,
+			"param": "textureImageUrl",
+			"api": "texture_image_url",
+			"kind": "string",
+			"top": false
 		},
 		{
-			param: 'targetFormats',
-			api: 'target_formats',
-			kind: 'multiOptions',
-			top: false,
+			"param": "targetFormats",
+			"api": "target_formats",
+			"kind": "multiOptions",
+			"top": false
 		},
 		{
-			param: 'shouldRemesh',
-			api: 'should_remesh',
-			kind: 'boolean',
-			top: false,
+			"param": "shouldRemesh",
+			"api": "should_remesh",
+			"kind": "boolean",
+			"top": false
 		},
 		{
-			param: 'topology',
-			api: 'topology',
-			kind: 'options',
-			top: false,
+			"param": "topology",
+			"api": "topology",
+			"kind": "options",
+			"top": false
 		},
 		{
-			param: 'decimationMode',
-			api: 'decimation_mode',
-			kind: 'options',
-			top: false,
+			"param": "decimationMode",
+			"api": "decimation_mode",
+			"kind": "options",
+			"top": false
 		},
 		{
-			param: 'savePreRemeshedModel',
-			api: 'save_pre_remeshed_model',
-			kind: 'boolean',
-			top: false,
+			"param": "savePreRemeshedModel",
+			"api": "save_pre_remeshed_model",
+			"kind": "boolean",
+			"top": false
 		},
 		{
-			param: 'targetPolycount',
-			api: 'target_polycount',
-			kind: 'number',
-			top: false,
+			"param": "targetPolycount",
+			"api": "target_polycount",
+			"kind": "number",
+			"top": false
 		},
 		{
-			param: 'autoPolycount',
-			api: 'auto_polycount',
-			kind: 'boolean',
-			top: false,
+			"param": "autoPolycount",
+			"api": "auto_polycount",
+			"kind": "boolean",
+			"top": false
 		},
 		{
-			param: 'poseMode',
-			api: 'pose_mode',
-			kind: 'options',
-			top: false,
+			"param": "poseMode",
+			"api": "pose_mode",
+			"kind": "options",
+			"top": false
 		},
 		{
-			param: 'imageEnhancement',
-			api: 'image_enhancement',
-			kind: 'boolean',
-			top: false,
+			"param": "imageEnhancement",
+			"api": "image_enhancement",
+			"kind": "boolean",
+			"top": false
 		},
 		{
-			param: 'removeLighting',
-			api: 'remove_lighting',
-			kind: 'boolean',
-			top: false,
+			"param": "removeLighting",
+			"api": "remove_lighting",
+			"kind": "boolean",
+			"top": false
 		},
 		{
-			param: 'moderation',
-			api: 'moderation',
-			kind: 'boolean',
-			top: false,
+			"param": "moderation",
+			"api": "moderation",
+			"kind": "boolean",
+			"top": false
 		},
 		{
-			param: 'autoSize',
-			api: 'auto_size',
-			kind: 'boolean',
-			top: false,
+			"param": "autoSize",
+			"api": "auto_size",
+			"kind": "boolean",
+			"top": false
 		},
 		{
-			param: 'originAt',
-			api: 'origin_at',
-			kind: 'options',
-			top: false,
+			"param": "originAt",
+			"api": "origin_at",
+			"kind": "options",
+			"top": false
 		},
 		{
-			param: 'multiViewThumbnails',
-			api: 'multi_view_thumbnails',
-			kind: 'boolean',
-			top: false,
+			"param": "multiViewThumbnails",
+			"api": "multi_view_thumbnails",
+			"kind": "boolean",
+			"top": false
 		},
 		{
-			param: 'thumbnailResolution',
-			api: 'thumbnail_resolution',
-			kind: 'options',
-			top: false,
-		},
+			"param": "thumbnailResolution",
+			"api": "thumbnail_resolution",
+			"kind": "options",
+			"top": false
+		}
 	],
-	multiImageTo3d: [
+	"multiImageTo3d": [
 		{
-			param: 'aiModel',
-			api: 'ai_model',
-			kind: 'options',
-			top: true,
-			allowCustom: true,
+			"param": "aiModel",
+			"api": "ai_model",
+			"kind": "options",
+			"top": true,
+			"allowCustom": true
 		},
 		{
-			param: 'geometryResolution',
-			api: 'geometry_resolution',
-			kind: 'options',
-			top: false,
+			"param": "geometryResolution",
+			"api": "geometry_resolution",
+			"kind": "options",
+			"top": false
 		},
 		{
-			param: 'shouldTexture',
-			api: 'should_texture',
-			kind: 'boolean',
-			top: false,
+			"param": "shouldTexture",
+			"api": "should_texture",
+			"kind": "boolean",
+			"top": false
 		},
 		{
-			param: 'textureModel',
-			api: 'texture_model',
-			kind: 'options',
-			top: true,
+			"param": "textureModel",
+			"api": "texture_model",
+			"kind": "options",
+			"top": true
 		},
 		{
-			param: 'enablePbr',
-			api: 'enable_pbr',
-			kind: 'boolean',
-			top: false,
+			"param": "enablePbr",
+			"api": "enable_pbr",
+			"kind": "boolean",
+			"top": false
 		},
 		{
-			param: 'textureResolution',
-			api: 'texture_resolution',
-			kind: 'options',
-			top: false,
+			"param": "textureResolution",
+			"api": "texture_resolution",
+			"kind": "options",
+			"top": false
 		},
 		{
-			param: 'texturePrompt',
-			api: 'texture_prompt',
-			kind: 'string',
-			top: false,
+			"param": "texturePrompt",
+			"api": "texture_prompt",
+			"kind": "string",
+			"top": false
 		},
 		{
-			param: 'textureImageUrl',
-			api: 'texture_image_url',
-			kind: 'string',
-			top: false,
+			"param": "textureImageUrl",
+			"api": "texture_image_url",
+			"kind": "string",
+			"top": false
 		},
 		{
-			param: 'textureImageUrls',
-			api: 'texture_image_urls',
-			kind: 'stringList',
-			top: false,
+			"param": "textureImageUrls",
+			"api": "texture_image_urls",
+			"kind": "stringList",
+			"top": false
 		},
 		{
-			param: 'targetFormats',
-			api: 'target_formats',
-			kind: 'multiOptions',
-			top: false,
+			"param": "targetFormats",
+			"api": "target_formats",
+			"kind": "multiOptions",
+			"top": false
 		},
 		{
-			param: 'shouldRemesh',
-			api: 'should_remesh',
-			kind: 'boolean',
-			top: false,
+			"param": "shouldRemesh",
+			"api": "should_remesh",
+			"kind": "boolean",
+			"top": false
 		},
 		{
-			param: 'topology',
-			api: 'topology',
-			kind: 'options',
-			top: false,
+			"param": "topology",
+			"api": "topology",
+			"kind": "options",
+			"top": false
 		},
 		{
-			param: 'targetPolycount',
-			api: 'target_polycount',
-			kind: 'number',
-			top: false,
+			"param": "targetPolycount",
+			"api": "target_polycount",
+			"kind": "number",
+			"top": false
 		},
 		{
-			param: 'decimationMode',
-			api: 'decimation_mode',
-			kind: 'options',
-			top: false,
+			"param": "decimationMode",
+			"api": "decimation_mode",
+			"kind": "options",
+			"top": false
 		},
 		{
-			param: 'savePreRemeshedModel',
-			api: 'save_pre_remeshed_model',
-			kind: 'boolean',
-			top: false,
+			"param": "savePreRemeshedModel",
+			"api": "save_pre_remeshed_model",
+			"kind": "boolean",
+			"top": false
 		},
 		{
-			param: 'poseMode',
-			api: 'pose_mode',
-			kind: 'options',
-			top: false,
+			"param": "poseMode",
+			"api": "pose_mode",
+			"kind": "options",
+			"top": false
 		},
 		{
-			param: 'imageEnhancement',
-			api: 'image_enhancement',
-			kind: 'boolean',
-			top: false,
+			"param": "imageEnhancement",
+			"api": "image_enhancement",
+			"kind": "boolean",
+			"top": false
 		},
 		{
-			param: 'removeLighting',
-			api: 'remove_lighting',
-			kind: 'boolean',
-			top: false,
+			"param": "removeLighting",
+			"api": "remove_lighting",
+			"kind": "boolean",
+			"top": false
 		},
 		{
-			param: 'moderation',
-			api: 'moderation',
-			kind: 'boolean',
-			top: false,
+			"param": "moderation",
+			"api": "moderation",
+			"kind": "boolean",
+			"top": false
 		},
 		{
-			param: 'autoSize',
-			api: 'auto_size',
-			kind: 'boolean',
-			top: false,
+			"param": "autoSize",
+			"api": "auto_size",
+			"kind": "boolean",
+			"top": false
 		},
 		{
-			param: 'originAt',
-			api: 'origin_at',
-			kind: 'options',
-			top: false,
+			"param": "originAt",
+			"api": "origin_at",
+			"kind": "options",
+			"top": false
 		},
 		{
-			param: 'multiViewThumbnails',
-			api: 'multi_view_thumbnails',
-			kind: 'boolean',
-			top: false,
+			"param": "multiViewThumbnails",
+			"api": "multi_view_thumbnails",
+			"kind": "boolean",
+			"top": false
 		},
 		{
-			param: 'thumbnailResolution',
-			api: 'thumbnail_resolution',
-			kind: 'options',
-			top: false,
-		},
+			"param": "thumbnailResolution",
+			"api": "thumbnail_resolution",
+			"kind": "options",
+			"top": false
+		}
 	],
-	retexture: [
+	"retexture": [
 		{
-			param: 'textStylePrompt',
-			api: 'texture_prompt',
-			kind: 'string',
-			top: true,
+			"param": "textStylePrompt",
+			"api": "texture_prompt",
+			"kind": "string",
+			"top": true
 		},
 		{
-			param: 'imageStyleUrl',
-			api: 'texture_image_url',
-			kind: 'string',
-			top: false,
+			"param": "imageStyleUrl",
+			"api": "texture_image_url",
+			"kind": "string",
+			"top": false
 		},
 		{
-			param: 'multiviewImageUrls',
-			api: 'multiview_image_urls',
-			kind: 'stringList',
-			top: false,
+			"param": "multiviewImageUrls",
+			"api": "multiview_image_urls",
+			"kind": "stringList",
+			"top": false
 		},
 		{
-			param: 'aiModel',
-			api: 'texture_model',
-			kind: 'options',
-			top: true,
-			allowCustom: true,
+			"param": "aiModel",
+			"api": "texture_model",
+			"kind": "options",
+			"top": true,
+			"allowCustom": true
 		},
 		{
-			param: 'uvMode',
-			api: 'uv_mode',
-			kind: 'options',
-			top: false,
+			"param": "uvMode",
+			"api": "uv_mode",
+			"kind": "options",
+			"top": false
 		},
 		{
-			param: 'enablePbr',
-			api: 'enable_pbr',
-			kind: 'boolean',
-			top: false,
+			"param": "enablePbr",
+			"api": "enable_pbr",
+			"kind": "boolean",
+			"top": false
 		},
 		{
-			param: 'textureResolution',
-			api: 'texture_resolution',
-			kind: 'options',
-			top: false,
+			"param": "textureResolution",
+			"api": "texture_resolution",
+			"kind": "options",
+			"top": false
 		},
 		{
-			param: 'removeLighting',
-			api: 'remove_lighting',
-			kind: 'boolean',
-			top: false,
+			"param": "removeLighting",
+			"api": "remove_lighting",
+			"kind": "boolean",
+			"top": false
 		},
 		{
-			param: 'targetFormats',
-			api: 'target_formats',
-			kind: 'multiOptions',
-			top: false,
+			"param": "targetFormats",
+			"api": "target_formats",
+			"kind": "multiOptions",
+			"top": false
 		},
 		{
-			param: 'thumbnailResolution',
-			api: 'thumbnail_resolution',
-			kind: 'options',
-			top: false,
-		},
+			"param": "thumbnailResolution",
+			"api": "thumbnail_resolution",
+			"kind": "options",
+			"top": false
+		}
 	],
-	remesh: [
+	"remesh": [
 		{
-			param: 'topology',
-			api: 'topology',
-			kind: 'options',
-			top: false,
+			"param": "topology",
+			"api": "topology",
+			"kind": "options",
+			"top": false
 		},
 		{
-			param: 'targetPolycount',
-			api: 'target_polycount',
-			kind: 'number',
-			top: false,
+			"param": "targetPolycount",
+			"api": "target_polycount",
+			"kind": "number",
+			"top": false
 		},
 		{
-			param: 'decimationMode',
-			api: 'decimation_mode',
-			kind: 'options',
-			top: false,
+			"param": "decimationMode",
+			"api": "decimation_mode",
+			"kind": "options",
+			"top": false
 		},
 		{
-			param: 'targetFormats',
-			api: 'target_formats',
-			kind: 'multiOptions',
-			top: false,
+			"param": "targetFormats",
+			"api": "target_formats",
+			"kind": "multiOptions",
+			"top": false
 		},
 		{
-			param: 'thumbnailResolution',
-			api: 'thumbnail_resolution',
-			kind: 'options',
-			top: false,
-		},
+			"param": "thumbnailResolution",
+			"api": "thumbnail_resolution",
+			"kind": "options",
+			"top": false
+		}
 	],
-	convert: [
+	"convert": [
 		{
-			param: 'targetFormats',
-			api: 'target_formats',
-			kind: 'multiOptions',
-			top: true,
-		},
+			"param": "targetFormats",
+			"api": "target_formats",
+			"kind": "multiOptions",
+			"top": true
+		}
 	],
-	resize: [
+	"resize": [
 		{
-			param: 'resizeHeight',
-			api: 'resize_height',
-			kind: 'number',
-			top: false,
+			"param": "resizeHeight",
+			"api": "resize_height",
+			"kind": "number",
+			"top": false
 		},
 		{
-			param: 'resizeLongestSide',
-			api: 'resize_longest_side',
-			kind: 'number',
-			top: false,
+			"param": "resizeLongestSide",
+			"api": "resize_longest_side",
+			"kind": "number",
+			"top": false
 		},
 		{
-			param: 'autoSize',
-			api: 'auto_size',
-			kind: 'boolean',
-			top: false,
+			"param": "autoSize",
+			"api": "auto_size",
+			"kind": "boolean",
+			"top": false
 		},
 		{
-			param: 'originAt',
-			api: 'origin_at',
-			kind: 'options',
-			top: false,
-		},
+			"param": "originAt",
+			"api": "origin_at",
+			"kind": "options",
+			"top": false
+		}
 	],
-	uvUnwrap: [],
-	rigging: [
+	"uvUnwrap": [],
+	"rigging": [
 		{
-			param: 'animationType',
-			api: 'animation_type',
-			kind: 'options',
-			top: false,
+			"param": "animationType",
+			"api": "animation_type",
+			"kind": "options",
+			"top": false
 		},
 		{
-			param: 'heightMeters',
-			api: 'height_meters',
-			kind: 'number',
-			top: false,
+			"param": "heightMeters",
+			"api": "height_meters",
+			"kind": "number",
+			"top": false
 		},
 		{
-			param: 'skeletonTemplate',
-			api: 'skeleton_template',
-			kind: 'options',
-			top: false,
+			"param": "skeletonTemplate",
+			"api": "skeleton_template",
+			"kind": "options",
+			"top": false
 		},
 		{
-			param: 'includeFingers',
-			api: 'include_fingers',
-			kind: 'boolean',
-			top: false,
-		},
+			"param": "includeFingers",
+			"api": "include_fingers",
+			"kind": "boolean",
+			"top": false
+		}
 	],
-	animation: [
+	"riggingCheck": [],
+	"animation": [
 		{
-			param: 'rigTaskId',
-			api: 'rig_task_id',
-			kind: 'string',
-			top: true,
+			"param": "rigTaskId",
+			"api": "rig_task_id",
+			"kind": "string",
+			"top": true
 		},
 		{
-			param: 'actionId',
-			api: 'action_id',
-			kind: 'number',
-			top: true,
+			"param": "actionId",
+			"api": "action_id",
+			"kind": "number",
+			"top": true
 		},
 		{
-			param: 'actionIds',
-			api: 'action_ids',
-			kind: 'numberList',
-			top: false,
+			"param": "actionIds",
+			"api": "action_ids",
+			"kind": "numberList",
+			"top": false
 		},
 		{
-			param: 'motionTaskId',
-			api: 'motion_task_id',
-			kind: 'string',
-			top: false,
+			"param": "motionTaskId",
+			"api": "motion_task_id",
+			"kind": "string",
+			"top": false
 		},
 		{
-			param: 'postProcess',
-			api: 'post_process',
-			kind: 'object',
-			top: false,
-			children: [
+			"param": "postProcess",
+			"api": "post_process",
+			"kind": "object",
+			"top": false,
+			"children": [
 				{
-					param: 'operationType',
-					api: 'operation_type',
-					kind: 'options',
-					top: false,
+					"param": "operationType",
+					"api": "operation_type",
+					"kind": "options",
+					"top": false
 				},
 				{
-					param: 'fps',
-					api: 'fps',
-					kind: 'options',
-					top: false,
-				},
-			],
-		},
+					"param": "fps",
+					"api": "fps",
+					"kind": "options",
+					"top": false
+				}
+			]
+		}
 	],
-	textToImage: [
+	"textToImage": [
 		{
-			param: 'aiModel',
-			api: 'ai_model',
-			kind: 'options',
-			top: true,
-			allowCustom: true,
+			"param": "aiModel",
+			"api": "ai_model",
+			"kind": "options",
+			"top": true,
+			"allowCustom": true
 		},
 		{
-			param: 'prompt',
-			api: 'prompt',
-			kind: 'string',
-			top: true,
+			"param": "prompt",
+			"api": "prompt",
+			"kind": "string",
+			"top": true
 		},
 		{
-			param: 'aspectRatio',
-			api: 'aspect_ratio',
-			kind: 'options',
-			top: false,
+			"param": "aspectRatio",
+			"api": "aspect_ratio",
+			"kind": "options",
+			"top": false
 		},
 		{
-			param: 'background',
-			api: 'background',
-			kind: 'options',
-			top: false,
+			"param": "background",
+			"api": "background",
+			"kind": "options",
+			"top": false
 		},
 		{
-			param: 'generateMultiView',
-			api: 'generate_multi_view',
-			kind: 'boolean',
-			top: false,
+			"param": "generateMultiView",
+			"api": "generate_multi_view",
+			"kind": "boolean",
+			"top": false
 		},
 		{
-			param: 'poseMode',
-			api: 'pose_mode',
-			kind: 'options',
-			top: false,
-		},
+			"param": "poseMode",
+			"api": "pose_mode",
+			"kind": "options",
+			"top": false
+		}
 	],
-	imageToImage: [
+	"imageToImage": [
 		{
-			param: 'aiModel',
-			api: 'ai_model',
-			kind: 'options',
-			top: true,
-			allowCustom: true,
+			"param": "aiModel",
+			"api": "ai_model",
+			"kind": "options",
+			"top": true,
+			"allowCustom": true
 		},
 		{
-			param: 'prompt',
-			api: 'prompt',
-			kind: 'string',
-			top: true,
+			"param": "prompt",
+			"api": "prompt",
+			"kind": "string",
+			"top": true
 		},
 		{
-			param: 'aspectRatio',
-			api: 'aspect_ratio',
-			kind: 'options',
-			top: false,
+			"param": "aspectRatio",
+			"api": "aspect_ratio",
+			"kind": "options",
+			"top": false
 		},
 		{
-			param: 'background',
-			api: 'background',
-			kind: 'options',
-			top: false,
+			"param": "background",
+			"api": "background",
+			"kind": "options",
+			"top": false
 		},
 		{
-			param: 'generateMultiView',
-			api: 'generate_multi_view',
-			kind: 'boolean',
-			top: false,
-		},
+			"param": "generateMultiView",
+			"api": "generate_multi_view",
+			"kind": "boolean",
+			"top": false
+		}
 	],
-	printMultiColor: [
+	"printMultiColor": [
 		{
-			param: 'maxColors',
-			api: 'max_colors',
-			kind: 'number',
-			top: false,
+			"param": "maxColors",
+			"api": "max_colors",
+			"kind": "number",
+			"top": false
 		},
 		{
-			param: 'style',
-			api: 'style',
-			kind: 'options',
-			top: false,
+			"param": "style",
+			"api": "style",
+			"kind": "options",
+			"top": false
 		},
 		{
-			param: 'maxDepth',
-			api: 'max_depth',
-			kind: 'number',
-			top: false,
+			"param": "maxDepth",
+			"api": "max_depth",
+			"kind": "number",
+			"top": false
 		},
 		{
-			param: 'printerBrand',
-			api: 'printer_brand',
-			kind: 'options',
-			top: false,
-		},
+			"param": "printerBrand",
+			"api": "printer_brand",
+			"kind": "options",
+			"top": false
+		}
 	],
-	printSplit: [
+	"printSplit": [
 		{
-			param: 'inputTaskId',
-			api: 'input_task_id',
-			kind: 'string',
-			top: true,
+			"param": "inputTaskId",
+			"api": "input_task_id",
+			"kind": "string",
+			"top": true
 		},
 		{
-			param: 'mode',
-			api: 'mode',
-			kind: 'options',
-			top: false,
+			"param": "mode",
+			"api": "mode",
+			"kind": "options",
+			"top": false
 		},
 		{
-			param: 'prompt',
-			api: 'prompt',
-			kind: 'string',
-			top: false,
+			"param": "prompt",
+			"api": "prompt",
+			"kind": "string",
+			"top": false
 		},
 		{
-			param: 'targetFormats',
-			api: 'target_formats',
-			kind: 'multiOptions',
-			top: false,
+			"param": "targetFormats",
+			"api": "target_formats",
+			"kind": "multiOptions",
+			"top": false
 		},
 		{
-			param: 'layout',
-			api: 'layout',
-			kind: 'options',
-			top: false,
+			"param": "layout",
+			"api": "layout",
+			"kind": "options",
+			"top": false
 		},
 		{
-			param: 'keepTexture',
-			api: 'keep_texture',
-			kind: 'boolean',
-			top: false,
+			"param": "keepTexture",
+			"api": "keep_texture",
+			"kind": "boolean",
+			"top": false
 		},
 		{
-			param: 'connectors',
-			api: 'connectors',
-			kind: 'boolean',
-			top: false,
+			"param": "connectors",
+			"api": "connectors",
+			"kind": "boolean",
+			"top": false
 		},
 		{
-			param: 'connectorType',
-			api: 'connector_type',
-			kind: 'options',
-			top: false,
+			"param": "connectorType",
+			"api": "connector_type",
+			"kind": "options",
+			"top": false
 		},
 		{
-			param: 'connectorSize',
-			api: 'connector_size',
-			kind: 'number',
-			top: false,
+			"param": "connectorSize",
+			"api": "connector_size",
+			"kind": "number",
+			"top": false
 		},
 		{
-			param: 'connectorHeight',
-			api: 'connector_height',
-			kind: 'number',
-			top: false,
-		},
+			"param": "connectorHeight",
+			"api": "connector_height",
+			"kind": "number",
+			"top": false
+		}
 	],
-	relief: [
+	"relief": [
 		{
-			param: 'variant',
-			api: 'variant',
-			kind: 'options',
-			top: false,
+			"param": "variant",
+			"api": "variant",
+			"kind": "options",
+			"top": false
 		},
 		{
-			param: 'shouldGenerateModel',
-			api: 'should_generate_model',
-			kind: 'boolean',
-			top: false,
+			"param": "shouldGenerateModel",
+			"api": "should_generate_model",
+			"kind": "boolean",
+			"top": false
 		},
 		{
-			param: 'sizeMm',
-			api: 'size_mm',
-			kind: 'number',
-			top: false,
+			"param": "sizeMm",
+			"api": "size_mm",
+			"kind": "number",
+			"top": false
 		},
 		{
-			param: 'carvingMode',
-			api: 'carving_mode',
-			kind: 'options',
-			top: false,
+			"param": "carvingMode",
+			"api": "carving_mode",
+			"kind": "options",
+			"top": false
 		},
 		{
-			param: 'carvingDepthMm',
-			api: 'carving_depth_mm',
-			kind: 'number',
-			top: false,
+			"param": "carvingDepthMm",
+			"api": "carving_depth_mm",
+			"kind": "number",
+			"top": false
 		},
 		{
-			param: 'removeBase',
-			api: 'remove_base',
-			kind: 'boolean',
-			top: false,
+			"param": "removeBase",
+			"api": "remove_base",
+			"kind": "boolean",
+			"top": false
 		},
 		{
-			param: 'removalThreshold',
-			api: 'removal_threshold',
-			kind: 'number',
-			top: false,
+			"param": "removalThreshold",
+			"api": "removal_threshold",
+			"kind": "number",
+			"top": false
 		},
 		{
-			param: 'baseThicknessMm',
-			api: 'base_thickness_mm',
-			kind: 'number',
-			top: false,
+			"param": "baseThicknessMm",
+			"api": "base_thickness_mm",
+			"kind": "number",
+			"top": false
 		},
 		{
-			param: 'bendMode',
-			api: 'bend_mode',
-			kind: 'options',
-			top: false,
+			"param": "bendMode",
+			"api": "bend_mode",
+			"kind": "options",
+			"top": false
 		},
 		{
-			param: 'bendAxis',
-			api: 'bend_axis',
-			kind: 'options',
-			top: false,
+			"param": "bendAxis",
+			"api": "bend_axis",
+			"kind": "options",
+			"top": false
 		},
 		{
-			param: 'bendAngle',
-			api: 'bend_angle',
-			kind: 'number',
-			top: false,
+			"param": "bendAngle",
+			"api": "bend_angle",
+			"kind": "number",
+			"top": false
 		},
 		{
-			param: 'meshResolution',
-			api: 'mesh_resolution',
-			kind: 'number',
-			top: false,
+			"param": "meshResolution",
+			"api": "mesh_resolution",
+			"kind": "number",
+			"top": false
 		},
 		{
-			param: 'targetFormats',
-			api: 'target_formats',
-			kind: 'multiOptions',
-			top: false,
+			"param": "targetFormats",
+			"api": "target_formats",
+			"kind": "multiOptions",
+			"top": false
 		},
 		{
-			param: 'colorMapping',
-			api: 'color_mapping',
-			kind: 'boolean',
-			top: false,
-		},
+			"param": "colorMapping",
+			"api": "color_mapping",
+			"kind": "boolean",
+			"top": false
+		}
 	],
-	printRepair: [
+	"printRepair": [
 		{
-			param: 'thumbnailResolution',
-			api: 'thumbnail_resolution',
-			kind: 'options',
-			top: false,
+			"param": "thumbnailResolution",
+			"api": "thumbnail_resolution",
+			"kind": "options",
+			"top": false
 		},
 		{
-			param: 'printerType',
-			api: 'printer_type',
-			kind: 'options',
-			top: false,
+			"param": "printerType",
+			"api": "printer_type",
+			"kind": "options",
+			"top": false
 		},
 		{
-			param: 'intendedPrintHeightMm',
-			api: 'intended_print_height_mm',
-			kind: 'number',
-			top: false,
+			"param": "intendedPrintHeightMm",
+			"api": "intended_print_height_mm",
+			"kind": "number",
+			"top": false
 		},
 		{
-			param: 'intendedPrintLongestSideMm',
-			api: 'intended_print_longest_side_mm',
-			kind: 'number',
-			top: false,
-		},
+			"param": "intendedPrintLongestSideMm",
+			"api": "intended_print_longest_side_mm",
+			"kind": "number",
+			"top": false
+		}
 	],
-	printAnalyze: [
+	"printAnalyze": [
 		{
-			param: 'printerType',
-			api: 'printer_type',
-			kind: 'options',
-			top: false,
+			"param": "printerType",
+			"api": "printer_type",
+			"kind": "options",
+			"top": false
 		},
 		{
-			param: 'intendedPrintHeightMm',
-			api: 'intended_print_height_mm',
-			kind: 'number',
-			top: false,
+			"param": "intendedPrintHeightMm",
+			"api": "intended_print_height_mm",
+			"kind": "number",
+			"top": false
 		},
 		{
-			param: 'intendedPrintLongestSideMm',
-			api: 'intended_print_longest_side_mm',
-			kind: 'number',
-			top: false,
-		},
-	],
+			"param": "intendedPrintLongestSideMm",
+			"api": "intended_print_longest_side_mm",
+			"kind": "number",
+			"top": false
+		}
+	]
 };

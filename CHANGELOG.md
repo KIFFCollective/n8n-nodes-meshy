@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### New features
+
+- New **Rigging Check** resource. Creates a task that checks whether Meshy can rig and animate a model, and which animation type it fits. Returns `rigging_check` with `riggable`, `animation_type`, `animatable` and `reasons` (code + message). Download is not available for this resource.
+
 ### Meshy API v2
 
 Meshy's v1 endpoints stop working on 15 March 2027. The node now uses Meshy API v2 for everything (#3).

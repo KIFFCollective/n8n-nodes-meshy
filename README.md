@@ -13,7 +13,7 @@ These items are not verified yet, or are not covered:
 - Get Usage needs a Studio or Enterprise team key. It is not tested live.
 - The move to Meshy API v2 is tested against Meshy's v2 spec and docs examples only. The live tests have not been run against v2 yet.
 - Meshy's docs say `Retry-After` is sent with a create and while a task is PENDING or IN_PROGRESS. The node uses it when present and waits 5 seconds when it is absent.
-- Creative Lab is not covered, because it is not part of Meshy API v2. Text to Motion and Rigging Check are not covered yet. Animation still accepts a `motion_task_id`.
+- Creative Lab is not covered, because it is not part of Meshy API v2. Text to Motion is not covered yet. Animation still accepts a `motion_task_id`.
 
 ## Installation
 
@@ -23,7 +23,7 @@ Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes
 
 The **Meshy** node has one resource per Meshy task type:
 
-Text to 3D, Image to 3D, Multi-Image to 3D, Retexture, Remesh, Convert, Resize, UV Unwrap, Rigging, Animation, Text to Image, Image to Image, Print: Multi-Color, Print: Auto Split, Print: Relief, Print: Repair and Print: Analyze.
+Text to 3D, Image to 3D, Multi-Image to 3D, Retexture, Remesh, Convert, Resize, UV Unwrap, Rigging, Rigging Check, Animation, Text to Image, Image to Image, Print: Multi-Color, Print: Auto Split, Print: Relief, Print: Repair and Print: Analyze.
 
 Each of these resources has the same operations:
 
@@ -34,7 +34,7 @@ Each of these resources has the same operations:
 | Get Many | Lists tasks of this type, newest first. |
 | Cancel | Cancels a task that is still PENDING: Meshy deletes it and refunds the credits. A task that is running or finished is left alone, and Cancel fails with its status. |
 | Wait | Checks the task until it succeeds or fails. |
-| Download | Saves a result file (GLB, FBX, OBJ, USDZ, STL, 3MF and others) as n8n binary data. |
+| Download | Saves a result file (GLB, FBX, OBJ, USDZ, STL, 3MF and others) as n8n binary data. (Not available for Rigging Check.) |
 
 Animation also has **Get Library**, which lists the preset animations and their IDs. This call is free.
 
@@ -80,7 +80,7 @@ Get, Wait and Get Many return the same fields for every task type:
 }
 ```
 
-Timestamps are ISO strings. The original epoch milliseconds are still in `raw`. `expires_at` is when the file links stop working. `name` is always null for tasks read through Meshy API v2. Errors have `message`, and `code`, `type` and `doc_url` when Meshy sends them. For Rigging and Animation, the rigged and animated files are copied into `model_urls`, so Download works the same way for every task type. Text to Image and Image to Image also return `image_urls`.
+Timestamps are ISO strings. The original epoch milliseconds are still in `raw`. `expires_at` is when the file links stop working. `name` is always null for tasks read through Meshy API v2. Errors have `message`, and `code`, `type` and `doc_url` when Meshy sends them. For Rigging and Animation, the rigged and animated files are copied into `model_urls`, so Download works the same way for every task type. Text to Image and Image to Image also return `image_urls`. Rigging Check returns `rigging_check` with the rigging analysis.
 
 ## Credentials
 

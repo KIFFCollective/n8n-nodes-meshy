@@ -31,7 +31,7 @@ export interface SourceDef {
  * How a task's `output` is shaped. Each kind has a mapper in normalize.ts that turns
  * it into the normalised fields (model_urls, image_urls and so on).
  */
-export type OutputKind = 'model' | 'image' | 'rig' | 'animation' | 'analyze';
+export type OutputKind = 'model' | 'image' | 'rig' | 'animation' | 'analyze' | 'rigCheck';
 
 export interface FamilyDef {
 	/** Resource value in the node UI. */
@@ -168,6 +168,21 @@ export const FAMILIES: FamilyDef[] = [
 		output: 'rig',
 		taskTypes: ['rig'],
 		source: modelInput(),
+	},
+	{
+		value: 'riggingCheck',
+		name: 'Rigging Check',
+		noun: 'rigging check',
+		createPath: '/v2/rig-check',
+		listType: 'rig-check',
+		requestSchema: 'RiggingCheckRequest',
+		output: 'rigCheck',
+		taskTypes: ['rig-check'],
+		source: {
+			modes: ['taskId'],
+			taskIdField: 'input_task_id',
+			asset: 'model',
+		},
 	},
 	{
 		value: 'animation',
