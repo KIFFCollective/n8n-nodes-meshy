@@ -173,7 +173,7 @@ export const FAMILIES: FamilyDef[] = [
 		value: 'riggingCheck',
 		name: 'Rigging Check',
 		noun: 'rigging check',
-		createPath: '/v2/rig-check',
+		createPath: '/v2/rigging/check',
 		listType: 'rig-check',
 		requestSchema: 'RiggingCheckRequest',
 		output: 'rigCheck',
