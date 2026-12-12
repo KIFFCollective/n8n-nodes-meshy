@@ -114,6 +114,11 @@ describe('Meshy node description', () => {
 		expect(create).toEqual(expect.arrayContaining(['textStylePrompt', 'aiModel']));
 	});
 
+	it('riggingCheck createPath matches the OpenAPI spec', () => {
+		const riggingCheck = FAMILIES.find((f) => f.value === 'riggingCheck');
+		expect(riggingCheck?.createPath).toBe('/v2/rigging/check');
+	});
+
 	it('contains no em dashes in user-facing text', () => {
 		expect(JSON.stringify(description)).not.toMatch(/—/);
 	});
