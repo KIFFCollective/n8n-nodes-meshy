@@ -65,6 +65,17 @@ describe('normalizeTask with v2 fixtures', () => {
 		expect(task.model_urls.glb).toContain('.glb');
 	});
 
+	it('maps rig-check output into rigging_check', () => {
+		const task = normalizeTask(loadFixture('rigging-check', 'get'), 'riggingCheck', 'rigCheck');
+		expect(task.rigging_check).toBeDefined();
+		expect(task.rigging_check.riggable).toBe(false);
+		expect(task.rigging_check.animation_type).toBe('biped');
+		expect(task.rigging_check.animatable).toBe(false);
+		expect(task.rigging_check.reasons).toHaveLength(1);
+		expect(task.rigging_check.reasons[0].code).toBe('limbs_not_separated');
+		expect(task.rigging_check.reasons[0].message).toContain('T-pose');
+	});
+
 	it('reads model_urls, thumbnail and textures from output', () => {
 		const raw = loadFixture('image-to-3d', 'get');
 		const output = raw.output as IDataObject;

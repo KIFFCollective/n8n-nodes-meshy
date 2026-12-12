@@ -28,6 +28,7 @@ export interface NormalizedTask extends IDataObject {
 	thumbnail_url: string | null;
 	texture_urls: IDataObject[];
 	image_urls?: string[];
+	rigging_check?: RiggingCheckResult;
 	error: TaskError | null;
 	created_at: string | null;
 	finished_at: string | null;
@@ -68,6 +69,15 @@ interface MappedOutput {
 	thumbnail_url: string | null;
 	texture_urls: IDataObject[];
 	image_urls?: string[];
+	rigging_check?: RiggingCheckResult;
+}
+
+/** Normalised shape for a rig-check result. */
+interface RiggingCheckResult {
+	riggable: boolean;
+	animation_type: string | null;
+	animatable: boolean;
+	reasons: Array<{ code: string; message: string }>;
 }
 
 /**
@@ -109,6 +119,22 @@ export const OUTPUT_MAPPERS: Record<OutputKind, (results: IDataObject) => Mapped
 		thumbnail_url: asString(r.thumbnail_url),
 		texture_urls: [],
 	}),
+	rigCheck: (r) => ({
+		model_urls: {},
+		thumbnail_url: null,
+		texture_urls: [],
+		rigging_check: {
+			riggable: Boolean(r.riggable),
+			animation_type: asString(r.animation_type),
+			animatable: Boolean(r.animatable),
+			reasons: Array.isArray(r.reasons)
+				? (r.reasons as IDataObject[]).map((r: IDataObject) => ({
+						code: asString(r.code) ?? '',
+						message: asString(r.message) ?? '',
+				  }))
+				: [],
+		},
+	}),
 };
 
 /** True for a v2 task object, which has `input` and `output` keys. */
@@ -122,7 +148,8 @@ export function isV2Task(raw: IDataObject): boolean {
  */
 export function taskResults(raw: IDataObject, output: OutputKind): IDataObject {
 	if (isV2Task(raw)) return asObject(raw.output);
-	if (output === 'rig' || output === 'animation') return asObject(raw.result);
+	if (output === 'rig' || output === 'animation' || output === 'rigCheck')
+		return asObject(raw.result);
 	return raw;
 }
 
@@ -161,6 +188,7 @@ export function normalizeTask(
 		raw,
 	};
 	if (mapped.image_urls) task.image_urls = mapped.image_urls;
+	if (mapped.rigging_check) task.rigging_check = mapped.rigging_check;
 	return task;
 }
 

@@ -45,13 +45,18 @@ function taskOperations(family: FamilyDef): INodePropertyOptions[] {
 				'Start a task and return its ID right away. Credits are charged now. Do not turn on Retry On Fail: Meshy has no idempotency key, so a retry can create and bill a second task.',
 			action: `Create a ${n}`,
 		},
-		{
+	];
+	// Rigging Check has no downloadable files; only return its assessment.
+	if (family.value !== 'riggingCheck') {
+		ops.push({
 			name: 'Download',
 			value: 'download',
 			description:
 				'Download a result file into binary data. Meshy keeps generated files for 3 days on non-Enterprise plans, so download soon after the task succeeds.',
 			action: `Download a ${n} result`,
-		},
+		});
+	}
+	ops.push(
 		{ name: 'Get', value: 'get', description: 'Get a task by ID', action: `Get a ${n}` },
 		{
 			name: 'Get Many',
@@ -65,7 +70,7 @@ function taskOperations(family: FamilyDef): INodePropertyOptions[] {
 			description: 'Poll a task until it succeeds, fails, or is canceled',
 			action: `Wait for a ${n}`,
 		},
-	];
+	);
 	if (family.value === 'animation') {
 		ops.splice(4, 0, {
 			name: 'Get Library',
@@ -408,6 +413,29 @@ const createStop = (stopAfter: string[], resource: string[] = taskResources) => 
 const WAITING = ['finished', 'downloaded'];
 
 const stopAfterProperties: INodeProperties[] = [
+	// Rigging Check has no downloadable files; only Task Created and Task Finished.
+	{
+		displayName: 'Stop After',
+		name: 'stopAfter',
+		type: 'options',
+		noDataExpression: true,
+		options: [
+			{
+				name: 'Task Created',
+				value: 'created',
+				description: 'Return the task ID right away. Use Wait or the Meshy Trigger later.',
+			},
+			{
+				name: 'Task Finished',
+				value: 'finished',
+				description: 'Wait until the task succeeds, fails or is canceled, then return it',
+			},
+		],
+		default: 'created',
+		description:
+			'How far this node goes. With several items, every task is created first, then all are checked together. Credits are charged when a task is created. Do not turn on Retry On Fail: Meshy has no idempotency key, so a retry can create and bill a second task. For jobs that take many minutes, Task Created plus the Meshy Trigger avoids holding the execution open.',
+		displayOptions: { show: { resource: ['riggingCheck'], operation: ['create'] } },
+	},
 	{
 		displayName: 'Stop After',
 		name: 'stopAfter',
@@ -433,7 +461,7 @@ const stopAfterProperties: INodeProperties[] = [
 		default: 'created',
 		description:
 			'How far this node goes. With several items, every task is created first, then all are checked together. Credits are charged when a task is created. Do not turn on Retry On Fail: Meshy has no idempotency key, so a retry can create and bill a second task. For jobs that take many minutes, Task Created plus the Meshy Trigger avoids holding the execution open.',
-		displayOptions: { show: { resource: taskResources, operation: ['create'] } },
+		displayOptions: { show: { resource: taskResources.filter((r) => r !== 'riggingCheck'), operation: ['create'] } },
 	},
 	{
 		displayName: 'Timeout (Minutes)',
