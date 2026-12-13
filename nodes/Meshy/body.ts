@@ -5,6 +5,9 @@ import { bodyFields, type BodyField } from './generated/fields';
 /** Images over this size are rejected by Meshy, so fail early with a clear message. */
 export const MAX_IMAGE_BYTES = 20 * 1024 * 1024;
 
+/** Meshy's limit for Video to Motion input. */
+export const MAX_VIDEO_BYTES = 200_000_000;
+
 /**
  * The small slice of n8n's execute context that body building needs. Keeping it
  * narrow makes the body logic easy to unit test without a full n8n runtime.
@@ -13,7 +16,7 @@ export interface ParamReader {
 	/** Returns null when the parameter is absent or hidden in the UI. */
 	get(name: string): unknown;
 	/** Reads an input binary property and returns it as a base64 data URI. */
-	binaryToDataUri(propertyName: string, asset: 'image' | 'model'): Promise<string>;
+	binaryToDataUri(propertyName: string, asset: 'image' | 'model' | 'video'): Promise<string>;
 }
 
 export class InputError extends Error {}

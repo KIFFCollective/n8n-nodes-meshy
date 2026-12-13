@@ -63,3 +63,4 @@ One line per decision: date, decision, reason.
 - 2026-12-03: Fixtures now come from the v2 docs examples. A few v1 task objects stay in test/fixtures/v1 for the v1-shape code.
 - 2026-12-03: Live tests were updated for v2 but not run: no key on this machine, and they spend credits.
 - 2026-12-09: D16 Rigging Check (`riggingCheck` family, `rigCheck` output kind) maps `output.rigging_check` into `rigging_check` on the normalised task. Download and File Downloaded are hidden for this resource, because a rigging check has no file to download.
+- 2026-12-13: Model Edit and Video to Motion (#13) are ordinary families. Video to Motion maps `motion_url` into `model_urls.glb` (new `motion` output kind). Its test fixtures and Model Edit's are written by hand from the spec schemas.

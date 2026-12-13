@@ -1,0 +1,23 @@
+{
+	"id": "00000000-0000-4000-8000-000000000002",
+	"type": "model-edit",
+	"status": "SUCCEEDED",
+	"progress": 100,
+	"created_at": 1790640079880,
+	"started_at": 1790640079886,
+	"finished_at": 1790640131664,
+	"expires_at": 1790899331664,
+	"preceding_tasks": 0,
+	"consumed_credits": 20,
+	"task_error": null,
+	"input": {
+		"input_task_id": "00000000-0000-4000-8000-000000000001",
+		"prompt": "add two small horns"
+	},
+	"output": {
+		"model_urls": {
+			"glb": "https://assets.meshy.ai/***/output/model.glb?Expires=***"
+		},
+		"thumbnail_url": "https://assets.meshy.ai/***/output/preview.png?Expires=***"
+	}
+}

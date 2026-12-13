@@ -38,7 +38,7 @@ describe('normalizeTask with v2 fixtures', () => {
 			expect(task.finished_at).toMatch(/^\d{4}-\d\d-\d\dT/);
 			for (const key of STABLE_KEYS) expect(task).toHaveProperty(key);
 			if (family.output === 'image') expect(task.image_urls?.length).toBeGreaterThan(0);
-			if (['model', 'rig', 'animation'].includes(family.output)) {
+			if (['model', 'rig', 'animation', 'motion'].includes(family.output)) {
 				// Every model family's example has at least one downloadable model URL.
 				expect(Object.keys(task.model_urls).length).toBeGreaterThan(0);
 			}
@@ -63,6 +63,12 @@ describe('normalizeTask with v2 fixtures', () => {
 		const task = normalizeTask(loadFixture('animations', 'get'), 'animation', 'animation');
 		expect(task.model_urls.fbx).toContain('.fbx');
 		expect(task.model_urls.glb).toContain('.glb');
+	});
+
+	it('maps the motion clip into model_urls.glb', () => {
+		const task = normalizeTask(loadFixture('video-to-motion', 'get'), 'videoToMotion', 'motion');
+		expect(Object.keys(task.model_urls)).toEqual(['glb']);
+		expect(task.model_urls.glb).toContain('motion.glb');
 	});
 
 	it('maps rig-check output into rigging_check', () => {

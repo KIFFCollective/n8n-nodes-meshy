@@ -40,6 +40,37 @@ describe('runOperation', () => {
 		);
 	});
 
+	for (const [resource, path, params, body] of [
+		[
+			'modelEdit',
+			'/v2/model-edit',
+			{ inputType: 'taskId', inputTaskId: 'abc', prompt: 'add horns', additionalFields: {} },
+			{ input_task_id: 'abc', prompt: 'add horns' },
+		],
+		[
+			'videoToMotion',
+			'/v2/video-to-motion',
+			{ inputType: 'url', sourceUrl: 'https://example.com/a.mp4' },
+			{ video_url: 'https://example.com/a.mp4' },
+		],
+	] as const) {
+		it(`${resource}: Create posts to ${path}`, async () => {
+			const fixture = resource === 'modelEdit' ? 'model-edit' : 'video-to-motion';
+			const { ctx, httpRequestWithAuthentication } = ctxWith({ ...params }, [
+				{ statusCode: 202, body: loadFixture(fixture, 'create') },
+			]);
+			await runOperation(ctx, resource, 'create', 0);
+			expect(httpRequestWithAuthentication).toHaveBeenCalledWith(
+				'meshyApi',
+				expect.objectContaining({
+					method: 'POST',
+					url: `https://api.meshy.ai/openapi${path}`,
+					body,
+				}),
+			);
+		});
+	}
+
 	it("Create takes the ID from Text to 3D's `result` when `id` is missing", async () => {
 		const { ctx } = ctxWith({ taskType: 'textTo3d', requestBody: '{"prompt":"a chair"}' }, [
 			{ statusCode: 202, body: { result: 'legacy-id' } },

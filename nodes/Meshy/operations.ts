@@ -9,6 +9,7 @@ import {
 	buildCreateBody,
 	InputError,
 	MAX_IMAGE_BYTES,
+	MAX_VIDEO_BYTES,
 	splitList,
 	toDataUri,
 	type ParamReader,
@@ -57,6 +58,11 @@ function reader(ctx: IExecuteFunctions, i: number): ParamReader {
 			if (asset === 'image' && buffer.length > MAX_IMAGE_BYTES) {
 				throw new InputError(
 					`The image in "${prop}" is ${(buffer.length / 1048576).toFixed(1)} MB. Meshy accepts at most 20 MB.`,
+				);
+			}
+			if (asset === 'video' && buffer.length > MAX_VIDEO_BYTES) {
+				throw new InputError(
+					`The video in "${prop}" is ${(buffer.length / 1_000_000).toFixed(1)} MB. Meshy accepts at most 200 MB.`,
 				);
 			}
 			return toDataUri(buffer.toString('base64'), meta.mimeType);

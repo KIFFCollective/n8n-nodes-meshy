@@ -1,0 +1,18 @@
+{
+	"id": "00000000-0000-4000-8000-000000000002",
+	"type": "model-edit",
+	"status": "PENDING",
+	"progress": 0,
+	"created_at": 1790640079880,
+	"started_at": null,
+	"finished_at": null,
+	"expires_at": null,
+	"preceding_tasks": 0,
+	"consumed_credits": 20,
+	"task_error": null,
+	"input": {
+		"input_task_id": "00000000-0000-4000-8000-000000000001",
+		"prompt": "add two small horns"
+	},
+	"output": null
+}

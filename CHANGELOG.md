@@ -4,6 +4,10 @@
 
 ### New features
 
+- New **Model Edit** resource (`/v2/model-edit`): change the shape of a model from a prompt.
+- New **Video to Motion** resource (`/v2/video-to-motion`): turn a video of a person into a motion clip, returned as `model_urls.glb`.
+- New **Add Low Poly**, **Low Poly Detail** and **Low Poly Target Formats** fields for Text to 3D, Image to 3D and Multi-Image to 3D. New model choices `meshy-7.5` and `meshy-t3-preview`, and `4k` geometry for Multi-Image to 3D.
+- Changes on Meshy's side that can affect existing workflows: `latest` (and no model) now means Meshy 7.5; Rigging a model that cannot be rigged now creates a task that fails with `model_not_riggable` instead of refusing the request; Get Usage rows now include `source`, `task_type` and `user.email`, and include past team members' tasks.
 - New **Rigging Check** resource. Creates a task that checks whether Meshy can rig and animate a model, and which animation type it fits. Returns `rigging_check` with `riggable`, `animation_type`, `animatable` and `reasons` (code + message). Download is not available for this resource.
 
 ### Meshy API v2

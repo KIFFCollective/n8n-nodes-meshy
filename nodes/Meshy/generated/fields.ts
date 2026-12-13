@@ -1377,6 +1377,57 @@ export const createFields: Record<string, INodeProperties[]> = {
 			],
 		},
 	],
+	modelEdit: [
+		{
+			displayName: 'Prompt',
+			name: 'prompt',
+			type: 'string',
+			default: '',
+			description:
+				'The change of shape to make, in one sentence. To change color or material, use Retexture.',
+			typeOptions: {
+				rows: 3,
+			},
+			required: true,
+			displayOptions: {
+				show: {
+					resource: ['modelEdit'],
+					operation: ['create'],
+				},
+			},
+		},
+		{
+			displayName: 'Additional Fields',
+			name: 'additionalFields',
+			type: 'collection',
+			placeholder: 'Add Field',
+			default: {},
+			displayOptions: {
+				show: {
+					resource: ['modelEdit'],
+					operation: ['create'],
+				},
+			},
+			options: [
+				{
+					displayName: 'Reference Image URLs',
+					name: 'referenceImageUrls',
+					type: 'string',
+					default: '',
+					description:
+						'Public URLs of up to 5 images of what the change should look like. Separate several values with commas.',
+				},
+				{
+					displayName: 'Selection Face Indices',
+					name: 'selectionFaceIndices',
+					type: 'string',
+					default: '',
+					description:
+						'Triangle indices of the faces to edit, numbered from 0. Leave empty to let any part of the model change. Separate several values with commas.',
+				},
+			],
+		},
+	],
 	retexture: [
 		{
 			displayName: 'Texture Prompt',
@@ -2054,6 +2105,7 @@ export const createFields: Record<string, INodeProperties[]> = {
 			],
 		},
 	],
+	videoToMotion: [],
 	textToImage: [
 		{
 			displayName: 'AI Model',
@@ -3552,6 +3604,26 @@ export const bodyFields: Record<string, BodyField[]> = {
 			top: false,
 		},
 	],
+	modelEdit: [
+		{
+			param: 'prompt',
+			api: 'prompt',
+			kind: 'string',
+			top: true,
+		},
+		{
+			param: 'selectionFaceIndices',
+			api: 'selection_face_indices',
+			kind: 'numberList',
+			top: false,
+		},
+		{
+			param: 'referenceImageUrls',
+			api: 'reference_image_urls',
+			kind: 'stringList',
+			top: false,
+		},
+	],
 	retexture: [
 		{
 			param: 'textStylePrompt',
@@ -3755,6 +3827,7 @@ export const bodyFields: Record<string, BodyField[]> = {
 			],
 		},
 	],
+	videoToMotion: [],
 	textToImage: [
 		{
 			param: 'aiModel',

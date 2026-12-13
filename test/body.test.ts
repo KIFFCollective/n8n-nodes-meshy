@@ -30,6 +30,63 @@ function defaults(family: string): IDataObject {
 }
 
 describe('buildCreateBody', () => {
+	it('Model Edit sends the prompt, faces and references for an earlier task', async () => {
+		const body = await buildCreateBody(
+			'modelEdit',
+			reader({
+				inputType: 'taskId',
+				inputTaskId: 'abc',
+				prompt: 'add two horns',
+				additionalFields: {
+					selectionFaceIndices: '0, 1, 2',
+					referenceImageUrls: 'https://example.com/a.png',
+				},
+			}),
+		);
+		expect(body).toEqual({
+			input_task_id: 'abc',
+			prompt: 'add two horns',
+			selection_face_indices: [0, 1, 2],
+			reference_image_urls: ['https://example.com/a.png'],
+		});
+	});
+
+	it('Video to Motion sends only video_url, from a URL or a binary file', async () => {
+		const fromUrl = await buildCreateBody(
+			'videoToMotion',
+			reader({ inputType: 'url', sourceUrl: 'https://example.com/a.mp4' }),
+		);
+		expect(fromUrl).toEqual({ video_url: 'https://example.com/a.mp4' });
+		const fromBinary = await buildCreateBody(
+			'videoToMotion',
+			reader(
+				{ inputType: 'binary', binaryPropertyName: 'clip' },
+				{ clip: 'data:video/mp4;base64,AAAA' },
+			),
+		);
+		expect(fromBinary).toEqual({ video_url: 'data:video/mp4;base64,AAAA' });
+	});
+
+	it('Image to 3D sends the low-poly fields when set', async () => {
+		const body = await buildCreateBody(
+			'imageTo3d',
+			reader({
+				inputType: 'url',
+				sourceUrl: 'https://example.com/a.png',
+				additionalFields: {
+					addLowPoly: true,
+					lowPolyDetail: 'high',
+					lowPolyTargetFormats: ['glb', 'fbx'],
+				},
+			}),
+		);
+		expect(body).toMatchObject({
+			add_low_poly: true,
+			low_poly_detail: 'high',
+			low_poly_target_formats: ['glb', 'fbx'],
+		});
+	});
+
 	it('image to 3D from a URL', async () => {
 		const body = await buildCreateBody(
 			'imageTo3d',
