@@ -119,6 +119,10 @@ export const createFields: Record<string, INodeProperties[]> = {
 					value: 'meshy-7.1',
 				},
 				{
+					name: 'Meshy-7.5',
+					value: 'meshy-7.5',
+				},
+				{
 					name: 'Meshy-Smart-Topology-Latest',
 					value: 'meshy-smart-topology-latest',
 				},
@@ -133,6 +137,10 @@ export const createFields: Record<string, INodeProperties[]> = {
 				{
 					name: 'Meshy-t2.5',
 					value: 'meshy-t2.5',
+				},
+				{
+					name: 'Meshy-T3-Preview',
+					value: 'meshy-t3-preview',
 				},
 			],
 			displayOptions: {
@@ -171,6 +179,14 @@ export const createFields: Record<string, INodeProperties[]> = {
 				},
 			},
 			options: [
+				{
+					displayName: 'Add Low Poly',
+					name: 'addLowPoly',
+					type: 'boolean',
+					default: false,
+					description:
+						"Whether to also make a low-poly model of the result, returned in `output.low_poly`, for 10 more credits, which Meshy refunds if it can't make the low-poly model. One-call and preview tasks only: a refine with it returns 400 (`parameter_invalid_value`, `add_low_poly is not supported for mode=refine`).",
+				},
 				{
 					displayName: 'Alpha Thumbnail',
 					name: 'alphaThumbnail',
@@ -226,7 +242,7 @@ export const createFields: Record<string, INodeProperties[]> = {
 					type: 'options',
 					default: 'standard',
 					description:
-						'Geometry detail. `2k` adds the Ultra pass, and `4k` adds a super-resolution pass after it. Both need `meshy-7.1` or `latest`; another model returns `400`. One-call and preview tasks only: a refine returns `400` for any value, `standard` included.',
+						'Geometry detail. `2k` adds the Ultra pass, and `4k` adds a super-resolution pass after it. Both need `meshy-7.5`, `meshy-7.1` or `latest`; another model returns `400`. One-call and preview tasks only: a refine returns `400` for any value, `standard` included.',
 					options: [
 						{
 							name: '2k',
@@ -239,6 +255,46 @@ export const createFields: Record<string, INodeProperties[]> = {
 						{
 							name: 'Standard',
 							value: 'standard',
+						},
+					],
+				},
+				{
+					displayName: 'Low Poly Detail',
+					name: 'lowPolyDetail',
+					type: 'options',
+					default: 'low',
+					description:
+						'How many faces the low-poly model keeps: `high` more, `low` fewer. Defaults to `low`. Neither sets an exact face count. Sending it without `add_low_poly: true` returns 400 (`parameters_conflict`).',
+					options: [
+						{
+							name: 'High',
+							value: 'high',
+						},
+						{
+							name: 'Low',
+							value: 'low',
+						},
+					],
+				},
+				{
+					displayName: 'Low Poly Target Formats',
+					name: 'lowPolyTargetFormats',
+					type: 'multiOptions',
+					default: ['glb'],
+					description:
+						'File formats of the low-poly model. `glb` is always included, and repeated values count once. The task succeeds only after every low-poly file is ready, so `fbx` and `usdz` can make it finish later, sometimes by a minute or more. Sending a non-empty list without `add_low_poly: true` returns 400 (`parameters_conflict`).',
+					options: [
+						{
+							name: 'Fbx',
+							value: 'fbx',
+						},
+						{
+							name: 'Glb',
+							value: 'glb',
+						},
+						{
+							name: 'Usdz',
+							value: 'usdz',
 						},
 					],
 				},
@@ -291,7 +347,7 @@ export const createFields: Record<string, INodeProperties[]> = {
 					type: 'boolean',
 					default: true,
 					description:
-						'Whether to remove highlights and shadows from the base color texture. Applies to `meshy-6`, is ignored with Meshy 7 (`latest`, `meshy-7.1`) and Smart Topology models, and returns `400` with `meshy-6-lite` for any value. Refine and textured one-call tasks.',
+						"Whether to remove highlights and shadows from the base color texture. The texture models that `texture_model` takes don't use this setting, so Meshy ignores it on a one-call task.",
 				},
 				{
 					displayName: 'Should Remesh',
@@ -299,7 +355,7 @@ export const createFields: Record<string, INodeProperties[]> = {
 					type: 'boolean',
 					default: false,
 					description:
-						'Whether to whether to remesh the mesh after generation. Defaults to `true` for `meshy-6-lite` and `false` for every other model. `topology` and `decimation_mode` apply only when the remesh runs. One-call and preview tasks only. Ignored with Smart Topology.',
+						'Whether to whether to remesh the mesh after generation. Defaults to `true` for `meshy-6-lite` and `false` for every other model. `decimation_mode` applies only when the remesh runs, and `topology` when the remesh runs or with `meshy-t3-preview`. One-call and preview tasks only. Ignored with Smart Topology.',
 				},
 				{
 					displayName: 'Should Texture',
@@ -315,7 +371,7 @@ export const createFields: Record<string, INodeProperties[]> = {
 					type: 'multiOptions',
 					default: ['glb', 'obj', 'fbx', 'stl', 'usdz'],
 					description:
-						"The files to produce. Unlike other v2 endpoints, Text to 3D produces every format but `3mf` by default, and doesn't apply the 150 mm print cap: STL files keep the model's size, and a `3mf` file is scaled to 75 mm tall.",
+						"The files to produce. Unlike other v2 endpoints, Text to 3D produces every format but `3mf` by default, and doesn't apply the 150 mm print cap: STL files keep the model's size, and a `3mf` file is scaled to 75 mm tall. A quad mesh keeps its quads in OBJ and FBX; GLB, STL, USDZ and 3MF hold triangles.",
 					options: [
 						{
 							name: '3mf',
@@ -349,7 +405,7 @@ export const createFields: Record<string, INodeProperties[]> = {
 					type: 'number',
 					default: 100,
 					description:
-						"Target face count. With a remesh: 100 to 300,000, default 30,000. With `meshy-t2.5` or `meshy-smart-topology-latest`: 100 to 30,000, default 15,000. With `meshy-t2`: 100 to 15,000, default 4,000. A value out of the model's range returns `400`. One-call and preview tasks only.",
+						'Target face count. With a remesh: 100 to 300,000, default 30,000. With `meshy-t2.5` or `meshy-smart-topology-latest`: 100 to 30,000, default 15,000. With `meshy-t2`: 100 to 15,000, default 4,000.',
 					typeOptions: {
 						minValue: 100,
 						maxValue: 300000,
@@ -380,7 +436,7 @@ export const createFields: Record<string, INodeProperties[]> = {
 					type: 'options',
 					default: '2k',
 					description:
-						"Base color texture size. `4k` and `8k` aren't available with `meshy-6-lite` (`400`). `8k` on a `quad` mesh that wasn't remeshed returns `400`. Refine and textured one-call tasks; a preview returns `400` for any value.",
+						"Base color texture size. `4k` and `8k` aren't available with `meshy-6-lite` (`400`). `8k` on a `quad` mesh that wasn't remeshed returns `400`, except on a `meshy-t3-preview` quad mesh. Refine and textured one-call tasks; a preview returns `400` for any value.",
 					options: [
 						{
 							name: '2k',
@@ -420,7 +476,7 @@ export const createFields: Record<string, INodeProperties[]> = {
 					type: 'options',
 					default: 'triangle',
 					description:
-						"The remesh's faces: `triangle` or `quad`. Smart Topology makes triangles only, so `quad` with a Smart Topology model returns `400`. One-call and preview tasks only.",
+						'The faces of the remeshed model, or of the `meshy-t3-preview` mesh: `triangle` or `quad`. Defaults to `quad` with `meshy-t3-preview` and `triangle` with every other model. A standard model ignores it without a remesh.',
 					options: [
 						{
 							name: 'Quad',
@@ -465,6 +521,10 @@ export const createFields: Record<string, INodeProperties[]> = {
 					value: 'meshy-7.1',
 				},
 				{
+					name: 'Meshy-7.5',
+					value: 'meshy-7.5',
+				},
+				{
 					name: 'Meshy-Smart-Topology-Latest',
 					value: 'meshy-smart-topology-latest',
 				},
@@ -479,6 +539,10 @@ export const createFields: Record<string, INodeProperties[]> = {
 				{
 					name: 'Meshy-t2.5',
 					value: 'meshy-t2.5',
+				},
+				{
+					name: 'Meshy-T3-Preview',
+					value: 'meshy-t3-preview',
 				},
 			],
 			displayOptions: {
@@ -546,12 +610,20 @@ export const createFields: Record<string, INodeProperties[]> = {
 			},
 			options: [
 				{
+					displayName: 'Add Low Poly',
+					name: 'addLowPoly',
+					type: 'boolean',
+					default: false,
+					description:
+						"Whether to also make a low-poly model of the result, returned in `output.low_poly`, for 10 more credits, which Meshy refunds if it can't make the low-poly model",
+				},
+				{
 					displayName: 'Auto Polycount',
 					name: 'autoPolycount',
 					type: 'boolean',
 					default: false,
 					description:
-						"Whether to let Meshy choose the face count from the input image, within `meshy-t2.5`'s range. Only with `meshy-t2.5` or `meshy-smart-topology-latest`; any other `ai_model`, or `target_polycount` as well, returns `400` (`parameters_conflict`). Without a recommendation the task uses `meshy-t2.5`'s default face count.",
+						"Whether to let Meshy choose the face count from the input image, within the model's range. Only with `meshy-t2.5`, `meshy-smart-topology-latest` or `meshy-t3-preview` (a count of quads with `topology: quad`); any other `ai_model`, or `target_polycount` as well, returns `400` (`parameters_conflict`).",
 				},
 				{
 					displayName: 'Auto Size',
@@ -601,7 +673,7 @@ export const createFields: Record<string, INodeProperties[]> = {
 					type: 'options',
 					default: 'standard',
 					description:
-						'Geometry detail. `2k` adds the Ultra pass, and `4k` adds a super-resolution pass after it. Both need `meshy-7.1` or `latest`; with another model they return `400`.',
+						'Geometry detail. `2k` adds the Ultra pass, and `4k` adds a super-resolution pass after it. Both need `meshy-7.5`, `meshy-7.1` or `latest`; with another model they return `400`.',
 					options: [
 						{
 							name: '2k',
@@ -624,6 +696,46 @@ export const createFields: Record<string, INodeProperties[]> = {
 					default: true,
 					description:
 						'Whether to clean up the input image first. Set it to `false` to keep the image exactly as it is. Ignored with `meshy-6-lite` and Smart Topology models.',
+				},
+				{
+					displayName: 'Low Poly Detail',
+					name: 'lowPolyDetail',
+					type: 'options',
+					default: 'low',
+					description:
+						'How many faces the low-poly model keeps: `high` more, `low` fewer. Defaults to `low`. Neither sets an exact face count. Sending it without `add_low_poly: true` returns 400 (`parameters_conflict`).',
+					options: [
+						{
+							name: 'High',
+							value: 'high',
+						},
+						{
+							name: 'Low',
+							value: 'low',
+						},
+					],
+				},
+				{
+					displayName: 'Low Poly Target Formats',
+					name: 'lowPolyTargetFormats',
+					type: 'multiOptions',
+					default: ['glb'],
+					description:
+						'File formats of the low-poly model. `glb` is always included, and repeated values count once. The task succeeds only after every low-poly file is ready, so `fbx` and `usdz` can make it finish later, sometimes by a minute or more. Sending a non-empty list without `add_low_poly: true` returns 400 (`parameters_conflict`).',
+					options: [
+						{
+							name: 'Fbx',
+							value: 'fbx',
+						},
+						{
+							name: 'Glb',
+							value: 'glb',
+						},
+						{
+							name: 'Usdz',
+							value: 'usdz',
+						},
+					],
 				},
 				{
 					displayName: 'Moderation',
@@ -689,7 +801,7 @@ export const createFields: Record<string, INodeProperties[]> = {
 					type: 'boolean',
 					default: false,
 					description:
-						'Whether to also keep the GLB from before the remesh, as `output.model_urls.pre_remeshed_glb`. Needs `should_remesh: true`. Ignored with Smart Topology models.',
+						'Whether to also keep the GLB from before the remesh, as `output.model_urls.pre_remeshed_glb`. Needs `should_remesh: true`. Ignored with Smart Topology models. This GLB keeps the generated size and a centered origin, because `auto_size` and `origin_at` apply only to the remeshed model.',
 				},
 				{
 					displayName: 'Should Remesh',
@@ -713,7 +825,7 @@ export const createFields: Record<string, INodeProperties[]> = {
 					type: 'multiOptions',
 					default: ['glb'],
 					description:
-						'The files to produce. Only these formats are generated. Leaving it out, or sending `null` or an empty list, gives `["glb"]`. STL and 3MF files are scaled down to at most 150 mm on the longest side; a smaller model keeps its size.',
+						'The files to produce. Only these formats are generated. Leaving it out, or sending `null` or an empty list, gives `["glb"]`. STL and 3MF files are scaled down to at most 150 mm on the longest side; a smaller model keeps its size. A quad mesh keeps its quads in OBJ and FBX; GLB, STL, USDZ and 3MF hold triangles.',
 					options: [
 						{
 							name: '3mf',
@@ -747,7 +859,7 @@ export const createFields: Record<string, INodeProperties[]> = {
 					type: 'number',
 					default: 100,
 					description:
-						"Target face count. With a remesh: 100 to 300,000, default 30,000. With `meshy-t2.5` or `meshy-smart-topology-latest`: 100 to 30,000, default 15,000. With `meshy-t2`: 100 to 15,000, default 4,000. A value out of the model's range returns `400`.",
+						'Target face count. With a remesh: 100 to 300,000, default 30,000. With `meshy-t2.5` or `meshy-smart-topology-latest`: 100 to 30,000, default 15,000. With `meshy-t2`: 100 to 15,000, default 4,000.',
 					typeOptions: {
 						minValue: 100,
 						maxValue: 300000,
@@ -778,7 +890,7 @@ export const createFields: Record<string, INodeProperties[]> = {
 					type: 'options',
 					default: '2k',
 					description:
-						'Base color texture size. `4k` and `8k` need `texture_model: meshy-7`, and return `400` with `meshy-n1` or `meshy-6-lite`. `8k` with `topology: quad` needs `should_remesh: true`, or it returns `400`.',
+						'Base color texture size. `4k` and `8k` need `texture_model: meshy-7`, and return `400` with `meshy-n1` or `meshy-6-lite`. `8k` with `topology: quad` needs `should_remesh: true` or `meshy-t3-preview`, or it returns `400`.',
 					options: [
 						{
 							name: '2k',
@@ -818,7 +930,7 @@ export const createFields: Record<string, INodeProperties[]> = {
 					type: 'options',
 					default: 'triangle',
 					description:
-						'Mesh topology of the remeshed model. Smart Topology makes triangles only, so `quad` with a Smart Topology model returns `400`. A `quad` remesh with `texture_model` `meshy-n1` also returns `400`.',
+						'Mesh topology of the remeshed model, or of the `meshy-t3-preview` mesh. Defaults to `quad` with `meshy-t3-preview` and `triangle` with every other model. `meshy-t2.5`, `meshy-t2` and `meshy-smart-topology-latest` make triangles only, so `quad` with them returns `400`.',
 					options: [
 						{
 							name: 'Quad',
@@ -861,6 +973,10 @@ export const createFields: Record<string, INodeProperties[]> = {
 				{
 					name: 'Meshy-7.1',
 					value: 'meshy-7.1',
+				},
+				{
+					name: 'Meshy-7.5',
+					value: 'meshy-7.5',
 				},
 				{
 					name: 'Meshy-Standard-Latest',
@@ -928,6 +1044,14 @@ export const createFields: Record<string, INodeProperties[]> = {
 			},
 			options: [
 				{
+					displayName: 'Add Low Poly',
+					name: 'addLowPoly',
+					type: 'boolean',
+					default: false,
+					description:
+						"Whether to also make a low-poly model of the result, returned in `output.low_poly`, for 10 more credits, which Meshy refunds if it can't make the low-poly model",
+				},
+				{
 					displayName: 'Auto Size',
 					name: 'autoSize',
 					type: 'boolean',
@@ -975,11 +1099,15 @@ export const createFields: Record<string, INodeProperties[]> = {
 					type: 'options',
 					default: 'standard',
 					description:
-						"Geometry detail. `2k` adds the Ultra pass, and needs `meshy-7.1` or `latest`; with another model it returns `400`. `4k` isn't available for Multi-Image to 3D and returns `400`.",
+						'Geometry detail. `2k` adds the Ultra pass, and `4k` adds a super-resolution pass after it. `2k` needs `meshy-7.5`, `meshy-7.1` or `latest`. `4k` needs `meshy-7.5` or `latest`. With another model they return `400`.',
 					options: [
 						{
 							name: '2k',
 							value: '2k',
+						},
+						{
+							name: '4k',
+							value: '4k',
 						},
 						{
 							name: 'Standard',
@@ -994,6 +1122,46 @@ export const createFields: Record<string, INodeProperties[]> = {
 					default: true,
 					description:
 						'Whether to clean up the input images first. Set it to `false` to keep the images exactly as they are. Ignored with `meshy-6-lite`.',
+				},
+				{
+					displayName: 'Low Poly Detail',
+					name: 'lowPolyDetail',
+					type: 'options',
+					default: 'low',
+					description:
+						'How many faces the low-poly model keeps: `high` more, `low` fewer. Defaults to `low`. Neither sets an exact face count. Sending it without `add_low_poly: true` returns 400 (`parameters_conflict`).',
+					options: [
+						{
+							name: 'High',
+							value: 'high',
+						},
+						{
+							name: 'Low',
+							value: 'low',
+						},
+					],
+				},
+				{
+					displayName: 'Low Poly Target Formats',
+					name: 'lowPolyTargetFormats',
+					type: 'multiOptions',
+					default: ['glb'],
+					description:
+						'File formats of the low-poly model. `glb` is always included, and repeated values count once. The task succeeds only after every low-poly file is ready, so `fbx` and `usdz` can make it finish later, sometimes by a minute or more. Sending a non-empty list without `add_low_poly: true` returns 400 (`parameters_conflict`).',
+					options: [
+						{
+							name: 'Fbx',
+							value: 'fbx',
+						},
+						{
+							name: 'Glb',
+							value: 'glb',
+						},
+						{
+							name: 'Usdz',
+							value: 'usdz',
+						},
+					],
 				},
 				{
 					displayName: 'Moderation',
@@ -1059,7 +1227,7 @@ export const createFields: Record<string, INodeProperties[]> = {
 					type: 'boolean',
 					default: false,
 					description:
-						'Whether to also keep the GLB from before the remesh, as `output.model_urls.pre_remeshed_glb`. Needs `should_remesh: true`.',
+						'Whether to also keep the GLB from before the remesh, as `output.model_urls.pre_remeshed_glb`. Needs `should_remesh: true`. This GLB keeps the generated size and a centered origin, because `auto_size` and `origin_at` apply only to the remeshed model.',
 				},
 				{
 					displayName: 'Should Remesh',
@@ -1710,7 +1878,7 @@ export const createFields: Record<string, INodeProperties[]> = {
 					type: 'boolean',
 					default: false,
 					description:
-						"Whether to whether to add finger bones to the character's hands. A quadruped rig or a quad-topology input task returns 400.",
+						"Whether to whether to add finger bones to the character's hands. A quadruped rig or a quad-topology input task (other than a Convert task, or a Resize task without `auto_size`, which is rigged as triangles) returns 400.",
 				},
 				{
 					displayName: 'Skeleton Template',
@@ -1823,7 +1991,7 @@ export const createFields: Record<string, INodeProperties[]> = {
 					type: 'string',
 					default: '',
 					description:
-						'A `SUCCEEDED` Text to Motion task of yours, to play its clip on the character. The rig must be a `biped`. Use it within 3 days of the Text to Motion task finishing: after that its clip is deleted, like other task files, and this returns 404. Enterprise accounts keep their files.',
+						'A `SUCCEEDED` Text to Motion or Video to Motion task of yours, to play its clip on the character. The rig must be a `biped`. Use it within 3 days of the motion task finishing: after that its clip is deleted, like other task files, and this returns 404. Enterprise accounts keep their files.',
 				},
 				{
 					displayName: 'Post Process',
@@ -3047,6 +3215,24 @@ export const bodyFields: Record<string, BodyField[]> = {
 			kind: 'options',
 			top: false,
 		},
+		{
+			param: 'addLowPoly',
+			api: 'add_low_poly',
+			kind: 'boolean',
+			top: false,
+		},
+		{
+			param: 'lowPolyDetail',
+			api: 'low_poly_detail',
+			kind: 'options',
+			top: false,
+		},
+		{
+			param: 'lowPolyTargetFormats',
+			api: 'low_poly_target_formats',
+			kind: 'multiOptions',
+			top: false,
+		},
 	],
 	imageTo3d: [
 		{
@@ -3188,6 +3374,24 @@ export const bodyFields: Record<string, BodyField[]> = {
 			kind: 'options',
 			top: false,
 		},
+		{
+			param: 'addLowPoly',
+			api: 'add_low_poly',
+			kind: 'boolean',
+			top: false,
+		},
+		{
+			param: 'lowPolyDetail',
+			api: 'low_poly_detail',
+			kind: 'options',
+			top: false,
+		},
+		{
+			param: 'lowPolyTargetFormats',
+			api: 'low_poly_target_formats',
+			kind: 'multiOptions',
+			top: false,
+		},
 	],
 	multiImageTo3d: [
 		{
@@ -3327,6 +3531,24 @@ export const bodyFields: Record<string, BodyField[]> = {
 			param: 'thumbnailResolution',
 			api: 'thumbnail_resolution',
 			kind: 'options',
+			top: false,
+		},
+		{
+			param: 'addLowPoly',
+			api: 'add_low_poly',
+			kind: 'boolean',
+			top: false,
+		},
+		{
+			param: 'lowPolyDetail',
+			api: 'low_poly_detail',
+			kind: 'options',
+			top: false,
+		},
+		{
+			param: 'lowPolyTargetFormats',
+			api: 'low_poly_target_formats',
+			kind: 'multiOptions',
 			top: false,
 		},
 	],
