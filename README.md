@@ -13,7 +13,9 @@ These items are not verified yet, or are not covered:
 - Get Usage needs a Studio or Enterprise team key. It is not tested live.
 - The move to Meshy API v2 is tested against Meshy's v2 spec and docs examples only. The live tests have not been run against v2 yet.
 - Meshy's docs say `Retry-After` is sent with a create and while a task is PENDING or IN_PROGRESS. The node uses it when present and waits 5 seconds when it is absent.
-- Creative Lab is not covered, because it is not part of Meshy API v2. Text to Motion is not covered yet. Animation still accepts a `motion_task_id`.
+- Creative Lab is not covered, because it is not part of Meshy API v2. Text to Motion is not covered yet. Animation accepts the ID of a Text to Motion or Video to Motion task as its `motion_task_id`.
+- Model Edit and Video to Motion are tested against Meshy's v2 spec only. They have not been run live.
+- Get Usage does not offer Meshy's `sources` filter, so it lists API tasks only.
 
 ## Installation
 
@@ -23,7 +25,7 @@ Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes
 
 The **Meshy** node has one resource per Meshy task type:
 
-Text to 3D, Image to 3D, Multi-Image to 3D, Retexture, Remesh, Convert, Resize, UV Unwrap, Rigging, Rigging Check, Animation, Text to Image, Image to Image, Print: Multi-Color, Print: Auto Split, Print: Relief, Print: Repair and Print: Analyze.
+Text to 3D, Image to 3D, Multi-Image to 3D, Retexture, Remesh, Convert, Resize, UV Unwrap, Model Edit, Rigging, Rigging Check, Animation, Video to Motion, Text to Image, Image to Image, Print: Multi-Color, Print: Auto Split, Print: Relief, Print: Repair and Print: Analyze.
 
 Each of these resources has the same operations:
 
@@ -80,7 +82,7 @@ Get, Wait and Get Many return the same fields for every task type:
 }
 ```
 
-Timestamps are ISO strings. The original epoch milliseconds are still in `raw`. `expires_at` is when the file links stop working. `name` is always null for tasks read through Meshy API v2. Errors have `message`, and `code`, `type` and `doc_url` when Meshy sends them. For Rigging and Animation, the rigged and animated files are copied into `model_urls`, so Download works the same way for every task type. Text to Image and Image to Image also return `image_urls`. Rigging Check returns `rigging_check` with the rigging analysis.
+Timestamps are ISO strings. The original epoch milliseconds are still in `raw`. `expires_at` is when the file links stop working. `name` is always null for tasks read through Meshy API v2. Errors have `message`, and `code`, `type` and `doc_url` when Meshy sends them. For Rigging and Animation, the rigged and animated files are copied into `model_urls`, so Download works the same way for every task type. Text to Image and Image to Image also return `image_urls`. Rigging Check returns `rigging_check` with the rigging analysis. Video to Motion puts its motion clip in `model_urls.glb`.
 
 ## Credentials
 
@@ -140,6 +142,14 @@ The `examples/` folder has this workflow and several others. You can import them
 ### Image inputs
 
 Image fields take a public URL, or an n8n binary property. The node sends binary data as a base64 data URI. Meshy accepts JPG, PNG and WebP images up to 20 MB.
+
+### Model Edit, Video to Motion and low-poly models
+
+Model Edit changes the shape of an untextured, watertight model from a one-sentence prompt. Meshy's docs list which earlier tasks it accepts, for example an Image to 3D task made with **Should Texture** off.
+
+Video to Motion takes a video URL or an n8n binary file (200 MB at most). To play the clip on a biped rig, create an Animation task and set **Motion Task ID** to the Video to Motion task's `id`.
+
+**Add Low Poly** (Text to 3D, Image to 3D and Multi-Image to 3D, under Additional Fields) costs extra credits. The low-poly model is in `raw.output.low_poly`. Use its `id` as a task ID to get or download it.
 
 ### Do not turn on Retry On Fail for Create
 

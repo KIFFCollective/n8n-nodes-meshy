@@ -21,8 +21,8 @@ export interface SourceDef {
 	urlsField?: string;
 	/** Body field for taskId mode. */
 	taskIdField?: string;
-	/** What the URL points at. Images get a 20 MB limit on binary input. */
-	asset: 'image' | 'model';
+	/** What the URL points at. Images and videos have a size limit on binary input. */
+	asset: 'image' | 'model' | 'video';
 	/** Max number of items for list modes. */
 	maxItems?: number;
 }
@@ -31,7 +31,8 @@ export interface SourceDef {
  * How a task's `output` is shaped. Each kind has a mapper in normalize.ts that turns
  * it into the normalised fields (model_urls, image_urls and so on).
  */
-export type OutputKind = 'model' | 'image' | 'rig' | 'animation' | 'analyze' | 'rigCheck';
+export type OutputKind =
+	'model' | 'image' | 'rig' | 'animation' | 'analyze' | 'rigCheck' | 'motion';
 
 export interface FamilyDef {
 	/** Resource value in the node UI. */
@@ -102,6 +103,17 @@ export const FAMILIES: FamilyDef[] = [
 			asset: 'image',
 			maxItems: 4,
 		},
+	},
+	{
+		value: 'modelEdit',
+		name: 'Model Edit',
+		noun: 'model edit task',
+		createPath: '/v2/model-edit',
+		listType: 'model-edit',
+		requestSchema: 'ModelEditRequest',
+		output: 'model',
+		taskTypes: ['model-edit'],
+		source: modelInput(),
 	},
 	{
 		value: 'retexture',
@@ -193,6 +205,17 @@ export const FAMILIES: FamilyDef[] = [
 		requestSchema: 'AnimationRequest',
 		output: 'animation',
 		taskTypes: ['animate'],
+	},
+	{
+		value: 'videoToMotion',
+		name: 'Video to Motion',
+		noun: 'video to motion task',
+		createPath: '/v2/video-to-motion',
+		listType: 'video-to-motion',
+		requestSchema: 'VideoToMotionRequest',
+		output: 'motion',
+		taskTypes: ['video-to-motion'],
+		source: { modes: ['url', 'binary'], urlField: 'video_url', asset: 'video' },
 	},
 	{
 		value: 'textToImage',
@@ -352,6 +375,20 @@ export const FIELD_OVERRIDES: Record<string, Record<string, FieldOverride>> = {
 			default: 'meshy-7',
 			description:
 				'Model that paints the textures. Pick Custom to type any name Meshy accepts. See https://docs.meshy.ai/api/v2/models.',
+		},
+	},
+	modelEdit: {
+		prompt: {
+			description:
+				'The change of shape to make, in one sentence. To change color or material, use Retexture.',
+		},
+		selection_face_indices: {
+			description:
+				'Triangle indices of the faces to edit, numbered from 0. Leave empty to let any part of the model change.',
+		},
+		// Data URIs contain commas, so they cannot go in a comma-separated list.
+		reference_image_urls: {
+			description: 'Public URLs of up to 5 images of what the change should look like.',
 		},
 	},
 	animation: {

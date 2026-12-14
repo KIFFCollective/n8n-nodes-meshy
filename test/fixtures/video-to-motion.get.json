@@ -1,0 +1,21 @@
+{
+	"id": "00000000-0000-4000-8000-000000000003",
+	"type": "video-to-motion",
+	"status": "SUCCEEDED",
+	"progress": 100,
+	"created_at": 1790640079880,
+	"started_at": 1790640079886,
+	"finished_at": 1790640131664,
+	"expires_at": 1790899331664,
+	"preceding_tasks": 0,
+	"consumed_credits": 25,
+	"task_error": null,
+	"input": {
+		"video_url": "https://example.com/dance.mp4"
+	},
+	"output": {
+		"motion_url": "https://assets.meshy.ai/***/output/motion.glb?Expires=***",
+		"motion_format": "glb",
+		"duration_ms": 5000
+	}
+}

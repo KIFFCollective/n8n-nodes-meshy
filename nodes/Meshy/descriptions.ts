@@ -139,7 +139,19 @@ function sourceProperties(family: FamilyDef): INodeProperties[] {
 	const src = family.source;
 	if (!src) return [];
 	const show = { resource: [family.value], operation: ['create'] };
-	const what = src.asset === 'image' ? 'image' : 'model';
+	const what = src.asset;
+	const urlText = {
+		image: {
+			name: 'Image URL',
+			description: 'Public http(s) URL or data URI of a JPG, PNG or WebP image (20 MB max)',
+		},
+		model: { name: 'Model URL', description: 'Public http(s) URL or data URI of the model file' },
+		video: {
+			name: 'Video URL',
+			description:
+				'Public http(s) URL or data URI of an MP4, MOV or AVI video of a person moving, 2 to 60 seconds long (200 MB max)',
+		},
+	}[what];
 	const defaultMode: string = src.modes[0];
 	const props: INodeProperties[] = [
 		{
@@ -157,16 +169,13 @@ function sourceProperties(family: FamilyDef): INodeProperties[] {
 
 	if (src.modes.includes('url')) {
 		props.push({
-			displayName: what === 'image' ? 'Image URL' : 'Model URL',
+			displayName: urlText.name,
 			name: 'sourceUrl',
 			type: 'string',
 			required: true,
 			default: '',
-			placeholder: 'https://example.com/input.png',
-			description:
-				what === 'image'
-					? 'Public http(s) URL or data URI of a JPG, PNG or WebP image (20 MB max)'
-					: 'Public http(s) URL or data URI of the model file',
+			placeholder: `https://example.com/input.${{ image: 'png', model: 'glb', video: 'mp4' }[what]}`,
+			description: urlText.description,
 			displayOptions: forMode('url'),
 		});
 	}

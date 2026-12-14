@@ -114,6 +114,11 @@ export const OUTPUT_MAPPERS: Record<OutputKind, (results: IDataObject) => Mapped
 		thumbnail_url: asString(r.thumbnail_url),
 		texture_urls: [],
 	}),
+	motion: (r) => ({
+		model_urls: stringRecord({ glb: r.motion_url }),
+		thumbnail_url: null,
+		texture_urls: [],
+	}),
 	analyze: (r) => ({
 		model_urls: stringRecord(r.model_urls),
 		thumbnail_url: asString(r.thumbnail_url),

@@ -43,6 +43,11 @@ import f37 from './fixtures/text-to-image.get.json';
 import f38 from './fixtures/usage.list.json';
 import f39 from './fixtures/uv-unwrap.create.json';
 import f40 from './fixtures/uv-unwrap.get.json';
+// Written by hand from the response schemas in openapi.yaml: the vendored docs have no example.
+import f41 from './fixtures/model-edit.create.json';
+import f42 from './fixtures/model-edit.get.json';
+import f43 from './fixtures/video-to-motion.create.json';
+import f44 from './fixtures/video-to-motion.get.json';
 import v0 from './fixtures/v1/animations.get.json';
 import v1 from './fixtures/v1/image-to-3d.get.json';
 import v2 from './fixtures/v1/relief.get.json';
@@ -92,6 +97,10 @@ const ALL: Record<string, unknown> = {
 	'usage.list': f38,
 	'uv-unwrap.create': f39,
 	'uv-unwrap.get': f40,
+	'model-edit.create': f41,
+	'model-edit.get': f42,
+	'video-to-motion.create': f43,
+	'video-to-motion.get': f44,
 };
 
 const V1: Record<string, unknown> = {
@@ -108,7 +117,9 @@ export const FIXTURE_NAMES: Record<string, string> = {
 	textTo3d: 'text-to-3d',
 	imageTo3d: 'image-to-3d',
 	multiImageTo3d: 'multi-image-to-3d',
+	modelEdit: 'model-edit',
 	retexture: 'retexture',
+	videoToMotion: 'video-to-motion',
 	remesh: 'remesh',
 	convert: 'convert',
 	resize: 'resize',
